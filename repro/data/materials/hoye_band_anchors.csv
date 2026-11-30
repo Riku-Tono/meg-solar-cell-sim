@@ -1,0 +1,5 @@
+mg_fraction,cbm_ev,offset_ev,voc_v,jsc_ma_cm2,ff,pce_percent,provenance
+0,-3.70,0,0.332,17.44,0.288,1.70,Fig. 1c CBM estimated from UPS and optical gap; Fig. 2b/c digitized group means
+0.15,-3.62,0.08,,,,,Fig. 1c CBM estimated from UPS and optical gap
+0.21,-3.55,0.15,0.503,19.38,0.318,3.11,Fig. 1c CBM estimated from UPS and optical gap; Fig. 2b/c digitized group means
+0.42,-3.47,0.23,0.599,11.01,0.292,1.93,Fig. 1c CBM estimated from UPS and optical gap; Fig. 2b/c digitized group means; rocksalt onset

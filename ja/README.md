@@ -1,18 +1,20 @@
 # MEG太陽電池のAM1.5G数値シミュレーション
 
-同一バンドギャップの通常型に対して、多重励起子生成（MEG）で増える短絡電流が、開放電圧とフィルファクターの低下を補える条件を求める。全ての図と表は再生成できる。[実装前の研究設計](research-design.md)
+[English README](../README.md) · [再現用 ZIP](../zip/meg-solar-cell-sim-repro.zip?raw=true)
 
-PbSe量子ドットとナノロッドの6条件について、実測EQEと光学モデルをAM1.5Gで積分し、出力改善に必要な閾値・追加対回収・電圧×FFを求めた。実在材料の図と表は `python -m meg_sim.materials` で再生成できる。 [実在材料との照合](materials-study.md)
+同一バンドギャップの通常型に対して、多重励起子生成（MEG）で増える短絡電流が、開放電圧とフィルファクターの低下を補える条件を求める。全ての図と表は再生成できる。[実装前の研究設計](../repro/research-design.md)
 
-PbSeナノロッドの3条件について、短絡のMEG生成と電荷移動を速度方程式で比較した。分光情報から同定できる速度の組、5%と10%の電圧×FF損失を補う条件、材料開発の改善順位は `python -m meg_sim.kinetics` で再計算できる。 [ナノロッドの速度モデルと改善優先順位](kinetics-study.md)
+PbSe量子ドットとナノロッドの6条件について、実測EQEと光学モデルをAM1.5Gで積分し、出力改善に必要な閾値・追加対回収・電圧×FFを求めた。実在材料の図と表は `python -m meg_sim.materials` で再生成できる。 [実在材料との照合](../repro/materials-study.md)
 
-Davisの明暗J–Vを等価回路で比較し、速度モデルによる追加電流を明J–Vへ接続した。0.80 eVセルのPCE目標1.61%・2.52%と、0.95 eV・1.05 eVを含む各モデルの比較は `python -m meg_sim.davis_jv` で再計算できる。 [明暗J–Vと絶対PCEの改善条件](davis-jv-study.md)
+PbSeナノロッドの3条件について、短絡のMEG生成と電荷移動を速度方程式で比較した。分光情報から同定できる速度の組、5%と10%の電圧×FF損失を補う条件、材料開発の改善順位は `python -m meg_sim.kinetics` で再計算できる。 [ナノロッドの速度モデルと改善優先順位](../repro/kinetics-study.md)
 
-0.80 eVセルについて、MEG生成確率・各段の抽出時間・$V_{\rm oc}FF$ を同時に走査した。1.61%と2.52%の目標領域、相互依存と不確実性の影響、改善順位の逆転境界は `python -m meg_sim.three_axis` で再生成できる。 [三軸交差解析](three-axis-study.md)
+Davisの明暗J–Vを等価回路で比較し、速度モデルによる追加電流を明J–Vへ接続した。0.80 eVセルのPCE目標1.61%・2.52%と、0.95 eV・1.05 eVを含む各モデルの比較は `python -m meg_sim.davis_jv` で再計算できる。 [明暗J–Vと絶対PCEの改善条件](../repro/davis-jv-study.md)
 
-Davisの公開明暗J–Vと補足対照から損失候補を絞り、ZnO界面とPbSe膜の処理報告を0.80 eVセルへ条件付きで反映した。損失診断は `python -m meg_sim.loss_diagnostics`、仮想J–Vと感度解析は `python -m meg_sim.virtual_treatments` で再現できる。 [公開実験に基づく損失診断と仮想改質](loss-intervention-study.md)
+0.80 eVセルについて、MEG生成確率・各段の抽出時間・$V_{\rm oc}FF$ を同時に走査した。1.61%と2.52%の目標領域、相互依存と不確実性の影響、改善順位の逆転境界は `python -m meg_sim.three_axis` で再生成できる。 [三軸交差解析](../repro/three-axis-study.md)
 
-ZnO伝導帯端、界面トラップ、PbSe膜欠陥、局所移動を結び、開放電圧と抽出の競合およびMEGあり・なしの目標領域を求めた。`python -m meg_sim.band_tradeoff` で再生成できる。 [帯端と抽出のトレードオフ](band-tradeoff-study.md)
+Davisの公開明暗J–Vと補足対照から損失候補を絞り、ZnO界面とPbSe膜の処理報告を0.80 eVセルへ条件付きで反映した。損失診断は `python -m meg_sim.loss_diagnostics`、仮想J–Vと感度解析は `python -m meg_sim.virtual_treatments` で再現できる。 [公開実験に基づく損失診断と仮想改質](../repro/loss-intervention-study.md)
+
+ZnO伝導帯端、界面トラップ、PbSe膜欠陥、局所移動を結び、開放電圧と抽出の競合およびMEGあり・なしの目標領域を求めた。`python -m meg_sim.band_tradeoff` で再生成できる。 [帯端と抽出のトレードオフ](../repro/band-tradeoff-study.md)
 
 ## 理想モデルの再現
 
@@ -46,12 +48,12 @@ $$
 
 $2.5E_g$ では、回収100%でも許容できる $V_{\rm oc}\times FF$ の低下は **5.283%**、回収50%では **2.713%**。この簡易モデルでは $p$ と $c$ は積として効く。両者の物理的な改善余地を評価するには、別々の測定や速度モデルが必要になる。
 
-- [閾値・電圧×FF低下率の勝敗ヒートマップ](results/threshold_vs_loss.png)。実線が同点で、下側がMEGの勝ち。3パネルに生成確率と回収率の組み合わせを表示する。
-- [生成確率・回収率と許容損失の等高線図](results/generation_vs_collection.png)。各曲線の数値は、同点になる $V_{\rm oc}\times FF$ の相対低下率。等高線はその閾値で到達できる水準だけを表示する。
+- [閾値・電圧×FF低下率の勝敗ヒートマップ](../repro/results/threshold_vs_loss.png)。実線が同点で、下側がMEGの勝ち。3パネルに生成確率と回収率の組み合わせを表示する。
+- [生成確率・回収率と許容損失の等高線図](../repro/results/generation_vs_collection.png)。各曲線の数値は、同点になる $V_{\rm oc}\times FF$ の相対低下率。等高線はその閾値で到達できる水準だけを表示する。
 
 ## 検証結果
 
-**31項目すべて合格**。[検証の数値と許容誤差](results/validation.json)
+**31項目すべて合格**。[検証の数値と許容誤差](../repro/results/validation.json)
 
 | 確認項目 | 結果 |
 | --- | --- |
@@ -62,11 +64,11 @@ $2.5E_g$ では、回収100%でも許容できる $V_{\rm oc}\times FF$ の低�
 
 ## 仮定と適用範囲
 
-[`meg_sim/ideal.py`](meg_sim/ideal.py) は放射項から電流–電圧曲線と最大出力を計算する。[`meg_sim/loss.py`](meg_sim/loss.py) は同一ギャップの通常型を基準に、追加対の短絡電流と外部指定の $\delta$ を組み合わせる。簡易モデルの電圧・FFは個別に予測できず、吸収と第1対の回収は双方で同一、追加生成確率と追加回収率は閾値上で一定としている。時間分解測定、電荷輸送、非放射再結合などから $\delta$ を求めるモデルと実測校正は、研究設計の後段に当たる。
+[`meg_sim/ideal.py`](../repro/meg_sim/ideal.py) は放射項から電流–電圧曲線と最大出力を計算する。[`meg_sim/loss.py`](../repro/meg_sim/loss.py) は同一ギャップの通常型を基準に、追加対の短絡電流と外部指定の $\delta$ を組み合わせる。簡易モデルの電圧・FFは個別に予測できず、吸収と第1対の回収は双方で同一、追加生成確率と追加回収率は閾値上で一定としている。時間分解測定、電荷輸送、非放射再結合などから $\delta$ を求めるモデルと実測校正は、研究設計の後段に当たる。
 
 ## 再実行
 
-このディレクトリからPowerShellで実行する。検証時のPythonは3.13.17。依存パッケージの実行時バージョンは検証JSONに記録される。
+リポジトリをクローンした場合は [`repro/`](../repro/) で PowerShell を開く。[再現用 ZIP](../zip/meg-solar-cell-sim-repro.zip?raw=true) を使う場合は、展開先で `requirements.txt` があるフォルダを開いて実行する。検証時のPythonは3.13.17。依存パッケージの実行時バージョンは検証JSONに記録される。
 
 ```powershell
 python -m venv .venv
@@ -77,7 +79,7 @@ python -m venv .venv
 
 `--gap 0.70 --output-dir results-0.70` で同一ギャップ比較と勝敗図のギャップを変更できる。理想効率の検証に使うギャップ走査は0.50–1.60 eV。`--spectrum` には同じG173-03のZIPや展開済みCSVを指定できる。
 
-- [理想効率の再現値](results/ideal_benchmarks.csv) · [全ギャップの走査](results/ideal_scan.csv) · [同一ギャップの比較](results/same_gap.csv)
-- [勝敗境界の数表](results/loss_boundary.csv) · [閾値と回収率の例](results/loss_examples.csv)。`break_even_extra_collection` は割合で、1を超えると実現可能範囲外、`inf` は追加電流を得られない条件で正の補償が必要な場合。
+- [理想効率の再現値](../repro/results/ideal_benchmarks.csv) · [全ギャップの走査](../repro/results/ideal_scan.csv) · [同一ギャップの比較](../repro/results/same_gap.csv)
+- [勝敗境界の数表](../repro/results/loss_boundary.csv) · [閾値と回収率の例](../repro/results/loss_examples.csv)。`break_even_extra_collection` は割合で、1を超えると実現可能範囲外、`inf` は追加電流を得られない条件で正の補償が必要な場合。
 
-スペクトルは米国エネルギー省、National Laboratory of the Rockies、Alliance for Energy Innovationの公開データを使用した。[取得元](https://www.nlr.gov/grid/solar-resource/spectra-am1.5) · [付属のデータ利用条件](data/NLR-data-notice.txt)
+スペクトルは米国エネルギー省、National Laboratory of the Rockies、Alliance for Energy Innovationの公開データを使用した。[取得元](https://www.nlr.gov/grid/solar-resource/spectra-am1.5) · [付属のデータ利用条件](../repro/data/NLR-data-notice.txt)

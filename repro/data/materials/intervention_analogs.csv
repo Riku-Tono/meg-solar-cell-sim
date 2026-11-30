@@ -1,0 +1,6 @@
+id,label,donor,location,url,statistic,jsc_before,jsc_after,voc_before,voc_after,ff_before,ff_after,pce_before,pce_after,rounded_voc_gain_v
+he_f_zno,F-passivated ZnO,He et al. 2023,Fig. 5c,https://doi.org/10.1007/s12200-023-00082-3,representative curves,25.8,26.9,0.553,0.569,0.644,0.656,9.18,10.04,
+hoye_mg_zno,Mg alloyed ZnO,Hoye et al. 2014,Fig. 2d x=0 vs x=0.21,https://doi.org/10.1002/aenm.201301544,champion curves,18,22,0.408,0.482,0.31,0.35,2.3,3.7,
+kolay_nr_edt,NR ligand change,Kolay et al. 2025,Table 2 B vs C,https://doi.org/10.1002/admi.202500127,means of 4 to 6 devices,6.87,12.28,0.27,0.44,0.2929,0.3111,0.52,1.69,
+marshall_cd_stress,Post-film Cd salt,Marshall et al. 2015,Fig. 1,https://doi.org/10.1021/acs.jpclett.5b01214,reported lower bound of voltage gain only,,,,,,,,,0.10
+davis_tio2_control_analogy,ZnO to TiO2 control,Davis et al. 2015,Supplementary Fig. 5b,https://doi.org/10.17863/CAM.69060,author curves PCHIP with an archival duplicate,20.9924,11.9126,0.292448,0.354757,0.409648,0.266083,2.51490,1.12449,
