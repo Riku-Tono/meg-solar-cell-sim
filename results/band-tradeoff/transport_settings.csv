@@ -1,0 +1,4 @@
+label,onset_ev,direct_energy_ev,tail_energy_ev,tail_share,film_exponent
+moderate_onset,0.13,0.043,0.135,0.24,0.4
+early_barrier,0.0,0.048,0.125,0.3,0.0
+delayed_barrier,0.165,0.052,0.16,0.12,0.7

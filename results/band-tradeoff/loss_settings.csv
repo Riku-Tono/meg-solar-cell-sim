@@ -1,0 +1,4 @@
+label,selectivity_energy_ev,diode_residual,shunt_residual,shunt_offset_strength,interface_share
+central_loss,0.048,0.035,0.1,0.5,0.65
+persistent_loss,0.067,0.1,0.32,0.1,0.45
+selective_loss,0.034,0.012,0.045,0.75,0.77

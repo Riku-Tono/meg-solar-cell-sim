@@ -1,0 +1,12 @@
+check,passed
+reproduce integrated MEG short circuit and champion component PCE,True
+all fitted circuits anchored to rounded champion Voc times FF,True
+central transfer result agrees with previous 2-step model,True
+nominal threshold is nested within scenario extrema,True
+shared worst case includes a vanishing link for both target surfaces,True
+slower transfer does not improve the target threshold,True
+better junction does not make the target harder in any reported envelope,True
+equal relative improvement of p and inverse time at the analytic crossover,True
+fitted junction response rises with current within the modeled physical envelope,True
+inverse boundary reproduces forward PCE and terminal Voc times FF,True
+zero link reproduces independent model at the same actual junction,True

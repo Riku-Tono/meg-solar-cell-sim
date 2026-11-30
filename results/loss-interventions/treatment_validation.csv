@@ -1,0 +1,8 @@
+check,passed
+baseline reproduces Jsc and Voc from Davis Table 1,True
+scaled circuits reproduce every requested open circuit voltage,True
+fixed-optics first-pair current stays within photon budget,True
+alternative circuit matches transferred FF when feasible,True
+kinetic hypotheses retain only physical generation probabilities,True
+MEG-off simulation lowers power at positive additional current,True
+diagnostic limits agree at zero MEG current,True

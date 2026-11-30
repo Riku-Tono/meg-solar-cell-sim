@@ -1,0 +1,231 @@
+{
+  "spectrum_file": "astmg173.zip",
+  "spectrum_sha256": "de6ed831cd7426d9a7147d5c0a48b1e67a483cb7f8ecd6d3ae846848154a5657",
+  "spectrum_source": "https://www.nlr.gov/grid/solar-resource/spectra-am1.5",
+  "wavelength_samples": 2002,
+  "incident_power_w_m2": 1000.3706555734398,
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "checks": [
+    {
+      "name": "G173-03 global incident power",
+      "error": 2.2737367544323206e-12,
+      "limit": 1e-07,
+      "unit": "W/m2",
+      "passed": true
+    },
+    {
+      "name": "Constant-density spectrum cut inside interval, optical power",
+      "error": 0.0,
+      "limit": 1e-11,
+      "unit": "W/m2",
+      "passed": true
+    },
+    {
+      "name": "Analytic photon flux of a constant-density spectrum",
+      "error": 0.0,
+      "limit": 1e-13,
+      "unit": "fraction",
+      "passed": true
+    },
+    {
+      "name": "500 nm photon energy",
+      "error": 0.0,
+      "limit": 1e-12,
+      "unit": "eV",
+      "passed": true
+    },
+    {
+      "name": "Wavelength integral vs independent energy-axis photon integral",
+      "error": 8.881784197001252e-16,
+      "limit": 1e-10,
+      "unit": "relative",
+      "passed": true
+    },
+    {
+      "name": "Wavelength integral vs independent energy-axis power integral",
+      "error": 2.3874235921539366e-12,
+      "limit": 1e-07,
+      "unit": "W/m2",
+      "passed": true
+    },
+    {
+      "name": "No illumination and no bias at thermal equilibrium",
+      "error": 0.0,
+      "limit": 1e-12,
+      "unit": "A/m2",
+      "passed": true
+    },
+    {
+      "name": "Current at open circuit",
+      "error": 2.4659811970195733e-09,
+      "limit": 1e-05,
+      "unit": "A/m2",
+      "passed": true
+    },
+    {
+      "name": "Solar energy budget closure",
+      "error": 1.1368683772161603e-13,
+      "limit": 1e-09,
+      "unit": "W/m2",
+      "passed": true
+    },
+    {
+      "name": "Negative prompt heat across generation channels",
+      "error": 0.0,
+      "limit": 1e-09,
+      "unit": "W/m2",
+      "passed": true
+    },
+    {
+      "name": "Monochromatic threshold and m-pair photocurrent",
+      "error": 0.0,
+      "limit": 1e-12,
+      "unit": "pairs/photon",
+      "passed": true
+    },
+    {
+      "name": "Monochromatic line energy available for generated pairs",
+      "error": 0.0,
+      "limit": 1e-12,
+      "unit": "eV",
+      "passed": true
+    },
+    {
+      "name": "Ideal reference, cap 1 pair(s)",
+      "error": 0.0025755130649685043,
+      "limit": 0.005,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "Ideal reference, cap 2 pair(s)",
+      "error": 0.002729111441169607,
+      "limit": 0.005,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "Ideal reference, cap 20 pair(s)",
+      "error": 0.0017449721323004042,
+      "limit": 0.005,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "Ruhle ordinary cell, 298.15 K and two faces",
+      "error": 0.0026739513035280993,
+      "limit": 0.005,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "Planck integral, series vs adaptive quadrature",
+      "error": 8.865852496597881e-11,
+      "limit": 2e-10,
+      "unit": "relative",
+      "passed": true
+    },
+    {
+      "name": "Planck integral, tighten series tolerance from 1e-6 to 1e-10",
+      "error": 7.300968412060627e-07,
+      "limit": 1.1e-06,
+      "unit": "relative",
+      "passed": true
+    },
+    {
+      "name": "PCE, linear vs quadratic photon interpolation",
+      "error": 8.024004277684682e-06,
+      "limit": 0.002,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE, increase multiplication cap from 12 to 20",
+      "error": 0.0,
+      "limit": 1e-08,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "No MEG output gain at p=0, c=0, or no available photons",
+      "error": 0.0,
+      "limit": 1e-15,
+      "unit": "fraction",
+      "passed": true
+    },
+    {
+      "name": "No MEG with external loss returns just the penalty",
+      "error": 0.0,
+      "limit": 1e-15,
+      "unit": "fraction",
+      "passed": true
+    },
+    {
+      "name": "Break-even output equality",
+      "error": 0.0,
+      "limit": 1e-15,
+      "unit": "fraction",
+      "passed": true
+    },
+    {
+      "name": "Inverting break-even yields original conditional collection",
+      "error": 0.0,
+      "limit": 1e-14,
+      "unit": "fraction",
+      "passed": true
+    },
+    {
+      "name": "Simplified model rejects two-pair thresholds below 2 Eg",
+      "error": 0.0,
+      "limit": 0,
+      "unit": "violations",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 4 meV to 1 meV, cap 1",
+      "error": 0.0,
+      "limit": 0.01,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 1 meV to 0.25 meV locally, cap 1",
+      "error": 0.0006651536820889703,
+      "limit": 0.002,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 4 meV to 1 meV, cap 2",
+      "error": 0.00452866240783778,
+      "limit": 0.01,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 1 meV to 0.25 meV locally, cap 2",
+      "error": 0.0006439841146510528,
+      "limit": 0.002,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 4 meV to 1 meV, cap 20",
+      "error": 0.0021039155422786227,
+      "limit": 0.01,
+      "unit": "percentage point",
+      "passed": true
+    },
+    {
+      "name": "PCE gap grid 1 meV to 0.25 meV locally, cap 20",
+      "error": 0.00016937032361052928,
+      "limit": 0.002,
+      "unit": "percentage point",
+      "passed": true
+    }
+  ]
+}

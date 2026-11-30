@@ -1,0 +1,13 @@
+device,metric,absolute_difference_ma_cm2
+QD 0.72,delta_jsc_ma_cm2,2.41157675939796e-06
+QD 0.72,jsc_total_ma_cm2,0.0007350619018140492
+QD 0.83,delta_jsc_ma_cm2,4.566502803671213e-07
+QD 0.83,jsc_total_ma_cm2,6.266076724159575e-07
+QD 0.98,delta_jsc_ma_cm2,5.834241113000793e-07
+QD 0.98,jsc_total_ma_cm2,2.351770316266766e-06
+NR 0.80,delta_jsc_ma_cm2,0.00022375177069200447
+NR 0.80,jsc_total_ma_cm2,0.0008325676852685149
+NR 0.95,delta_jsc_ma_cm2,0.0001004409130753725
+NR 0.95,jsc_total_ma_cm2,0.0007350037230828832
+NR 1.05,delta_jsc_ma_cm2,0.00027061456787702554
+NR 1.05,jsc_total_ma_cm2,0.0008715866569026787

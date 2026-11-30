@@ -1,0 +1,10 @@
+check,passed
+reference reproduces Davis terminal Jsc and previous fitted PCE,True
+reference reproduces calibrated separate transfer times,True
+Davis reference Voc equals published rounded champion,True
+ordinary current is nonnegative and inside model photon budget,True
+positive MEG current increases power in every central grid cell,True
+scenario envelope contains the central prediction,True
+all central Voc values remain below the observed fit ceiling,True
+modified junction agrees with the original scalar circuit solver,True
+coupled and separable variants agree when only band offset is changed,True

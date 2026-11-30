@@ -1,0 +1,5 @@
+first_panel,first_condition,second_panel,second_condition,illumination,first_points,second_points,common_points,identical_points,max_absolute_delta_ma_cm2
+a,EDT_hydrazine,b,ZnO,dark,41,41,41,41,0.0
+b,TiO2,c,CdCl2,dark,41,41,41,41,0.0
+a,EDT_hydrazine,b,ZnO,light,41,41,41,41,0.0
+b,TiO2,c,CdCl2,light,41,41,41,41,0.0

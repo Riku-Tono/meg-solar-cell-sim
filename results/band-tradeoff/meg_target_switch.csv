@@ -1,0 +1,5 @@
+domain,target_pce_percent,tested,both_reach,only_meg_on_reaches,neither_reaches
+proxy_box,1.61,15624,3545,2284,9795
+proxy_box,2.52,15624,0,0,15624
+full_sensitivity,1.61,131130,84669,13808,32653
+full_sensitivity,2.52,131130,17491,17262,96377

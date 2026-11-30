@@ -1,0 +1,85 @@
+device,check,error,tolerance
+NR 0.80,minimal ODE branch at excess 0.0,0.0,1e-08
+NR 0.80,minimal population balance at excess 0.0,4.440892098500626e-16,1e-08
+NR 0.80,minimal ODE branch at excess 0.25,5.551115123125783e-17,1e-08
+NR 0.80,minimal population balance at excess 0.25,4.440892098500626e-16,1e-08
+NR 0.80,minimal ODE branch at excess 1.0,2.220446049250313e-16,1e-08
+NR 0.80,minimal population balance at excess 1.0,0.0,1e-08
+NR 0.80,minimal ODE branch at excess 2.0,1.1102230246251565e-16,1e-08
+NR 0.80,minimal population balance at excess 2.0,0.0,1e-08
+NR 0.80,extended ODE branch at excess 0.0,0.0,1e-08
+NR 0.80,extended population balance at excess 0.0,1.1102230246251565e-16,1e-08
+NR 0.80,extended ODE branch at excess 0.25,4.163336342344337e-17,1e-08
+NR 0.80,extended population balance at excess 0.25,2.220446049250313e-16,1e-08
+NR 0.80,extended ODE branch at excess 1.0,3.0531133177191805e-16,1e-08
+NR 0.80,extended population balance at excess 1.0,2.6645352591003757e-15,1e-08
+NR 0.80,extended ODE branch at excess 2.0,1.4988010832439613e-15,1e-08
+NR 0.80,extended population balance at excess 2.0,7.549516567451064e-15,1e-08
+NR 0.80,minimal inverse collection at 0.05,0.0,1e-10
+NR 0.80,minimal inverse collection at 0.25,0.0,1e-10
+NR 0.80,minimal inverse collection at 0.5,0.0,1e-10
+NR 0.80,minimal inverse collection at 0.75,0.0,1e-10
+NR 0.80,minimal inverse collection at 0.99,0.0,1e-10
+NR 0.80,extended inverse collection at 0.05,0.0,1e-10
+NR 0.80,extended inverse collection at 0.25,0.0,1e-10
+NR 0.80,extended inverse collection at 0.5,0.0,1e-10
+NR 0.80,extended inverse collection at 0.75,0.0,1e-10
+NR 0.80,extended inverse collection at 0.99,0.0,1e-10
+NR 0.80,AM1.5G calibration closure,0.0,1e-08
+NR 0.80,AM1.5G step 0.25 to 0.125 nm,0.0001641994730550156,0.001
+NR 0.95,minimal ODE branch at excess 0.0,0.0,1e-08
+NR 0.95,minimal population balance at excess 0.0,4.440892098500626e-16,1e-08
+NR 0.95,minimal ODE branch at excess 0.25,1.6653345369377348e-16,1e-08
+NR 0.95,minimal population balance at excess 0.25,1.1102230246251565e-16,1e-08
+NR 0.95,minimal ODE branch at excess 1.0,1.1102230246251565e-16,1e-08
+NR 0.95,minimal population balance at excess 1.0,0.0,1e-08
+NR 0.95,minimal ODE branch at excess 2.0,1.1102230246251565e-16,1e-08
+NR 0.95,minimal population balance at excess 2.0,1.1102230246251565e-16,1e-08
+NR 0.95,extended ODE branch at excess 0.0,0.0,1e-08
+NR 0.95,extended population balance at excess 0.0,1.1102230246251565e-16,1e-08
+NR 0.95,extended ODE branch at excess 0.25,2.7755575615628914e-16,1e-08
+NR 0.95,extended population balance at excess 0.25,2.6645352591003757e-15,1e-08
+NR 0.95,extended ODE branch at excess 1.0,1.5543122344752192e-15,1e-08
+NR 0.95,extended population balance at excess 1.0,7.771561172376096e-15,1e-08
+NR 0.95,extended ODE branch at excess 2.0,1.3322676295501878e-15,1e-08
+NR 0.95,extended population balance at excess 2.0,6.8833827526759706e-15,1e-08
+NR 0.95,minimal inverse collection at 0.05,0.0,1e-10
+NR 0.95,minimal inverse collection at 0.25,0.0,1e-10
+NR 0.95,minimal inverse collection at 0.5,0.0,1e-10
+NR 0.95,minimal inverse collection at 0.75,0.0,1e-10
+NR 0.95,minimal inverse collection at 0.99,0.0,1e-10
+NR 0.95,extended inverse collection at 0.05,0.0,1e-10
+NR 0.95,extended inverse collection at 0.25,0.0,1e-10
+NR 0.95,extended inverse collection at 0.5,0.0,1e-10
+NR 0.95,extended inverse collection at 0.75,0.0,1e-10
+NR 0.95,extended inverse collection at 0.99,0.0,1e-10
+NR 0.95,AM1.5G calibration closure,1.7763568394002505e-15,1e-08
+NR 0.95,AM1.5G step 0.25 to 0.125 nm,0.00018070579581808133,0.001
+NR 1.05,minimal ODE branch at excess 0.0,0.0,1e-08
+NR 1.05,minimal population balance at excess 0.0,4.440892098500626e-16,1e-08
+NR 1.05,minimal ODE branch at excess 0.25,2.220446049250313e-16,1e-08
+NR 1.05,minimal population balance at excess 0.25,2.220446049250313e-16,1e-08
+NR 1.05,minimal ODE branch at excess 1.0,2.220446049250313e-16,1e-08
+NR 1.05,minimal population balance at excess 1.0,2.220446049250313e-16,1e-08
+NR 1.05,minimal ODE branch at excess 2.0,1.1102230246251565e-16,1e-08
+NR 1.05,minimal population balance at excess 2.0,0.0,1e-08
+NR 1.05,extended ODE branch at excess 0.0,0.0,1e-08
+NR 1.05,extended population balance at excess 0.0,1.1102230246251565e-16,1e-08
+NR 1.05,extended ODE branch at excess 0.25,2.498001805406602e-16,1e-08
+NR 1.05,extended population balance at excess 0.25,2.3314683517128287e-15,1e-08
+NR 1.05,extended ODE branch at excess 1.0,1.3877787807814457e-15,1e-08
+NR 1.05,extended population balance at excess 1.0,6.217248937900877e-15,1e-08
+NR 1.05,extended ODE branch at excess 2.0,1.3211653993039363e-14,1e-08
+NR 1.05,extended population balance at excess 2.0,4.796163466380676e-14,1e-08
+NR 1.05,minimal inverse collection at 0.05,0.0,1e-10
+NR 1.05,minimal inverse collection at 0.25,0.0,1e-10
+NR 1.05,minimal inverse collection at 0.5,0.0,1e-10
+NR 1.05,minimal inverse collection at 0.75,0.0,1e-10
+NR 1.05,minimal inverse collection at 0.99,0.0,1e-10
+NR 1.05,extended inverse collection at 0.05,0.0,1e-10
+NR 1.05,extended inverse collection at 0.25,0.0,1e-10
+NR 1.05,extended inverse collection at 0.5,0.0,1e-10
+NR 1.05,extended inverse collection at 0.75,0.0,1e-10
+NR 1.05,extended inverse collection at 0.99,0.0,1e-10
+NR 1.05,AM1.5G calibration closure,3.3306690738754696e-16,1e-08
+NR 1.05,AM1.5G step 0.25 to 0.125 nm,0.00017318424151591127,0.001
