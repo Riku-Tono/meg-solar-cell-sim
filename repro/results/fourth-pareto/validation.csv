@@ -1,0 +1,7 @@
+check,passed
+112 original robust designs and 720 cases,True
+unchanged 100 percent collection reproduces original paired power,True
+zero linked intervention reproduces independent state at every retention,True
+independent established J-V solver reproduces requested own-MPP retention and power,True
+grid predecessor test agrees with direct dominance,True
+refined witness retains base gates and reaches target,True

@@ -16,6 +16,22 @@ Davisの公開明暗J–Vと補足対照から損失候補を絞り、ZnO界面�
 
 ZnO伝導帯端、界面トラップ、PbSe膜欠陥、局所移動を結び、開放電圧と抽出の競合およびMEGあり・なしの目標領域を求めた。`python -m meg_sim.band_tradeoff` で再生成できる。 [帯端と抽出のトレードオフ](../repro/band-tradeoff-study.md)
 
+0.80 eV PbSeロッド／ZnO界面に限定し、720通りで同一条件のMEGあり・なしを比較した。`python -m meg_sim.interface_map` で材料設計地図とデータを再生成できる。 [材料設計地図と文献根拠](../repro/interface-map-study.md)
+
+比較範囲1,344設計点について、MEGの効率増分を制限する要因、複合改善、三つの目標への逆算条件、処理候補の根拠を調べた。`python -m meg_sim.meg_constraints` で再計算できる。 [制約の切り分け](../repro/meg-constraints-study.md)
+
+均質界面と機能分離型界面について、順方向損失半減、第2移動50 ps以下、初期MEG生成維持の同時成立を720通りで比較した。`python -m meg_sim.interface_architecture` で再計算できる。 [界面構造の比較](../repro/interface-architecture-study.md)
+
+三条件を満たす112設計について、短絡と最大電力点での回収、残存損失、MEGによるPCE増分+0.10ポイントに必要な改善量を求めた。`python -m meg_sim.fourth_condition` で再計算できる。 [第四条件の解析](../repro/fourth-condition-study.md)
+
+5つの物性改善を組み合わせ、最大電力点での回収保持率を固定したときの、四つのMEG増分目標のパレート境界を求めた。`python -m meg_sim.fourth_pareto` で再計算できる。 [複合改善の成立境界](../repro/fourth-pareto-study.md)
+
+## PbSe／ZnO界面の主な結果
+
+0.80 eV PbSeナノロッドセルでは、仮想的に広げた探索範囲の112設計が、720通りすべてで順方向損失半減、第2移動50 ps以下、初期MEG生成確率の維持を満たした。追加改善前のMEGによるPCE増分は、720通りの最小値が最も高い設計で、均質界面が **+0.0803ポイント**、機能分離型が **+0.0789ポイント** だった。 [界面構造の比較](../repro/interface-architecture-study.md) · [第四条件の解析](../repro/fourth-condition-study.md)
+
+複合改善を加えると、最大電力点での回収保持率を80%と仮定しても、両構造で全720通りに対して **+0.10、+0.15ポイント** を達成する組み合わせがあった。回収保持率は、最大電力点での内部MEG追加光電流源を短絡時で割った値。物性の連動を入れたモデルで90%保持を仮定した場合、最良下限は均質界面で **+0.20132ポイント**、機能分離型で **+0.19678ポイント** だった。80%保持では、探索した格子内に+0.20ポイントに届く設計はなかった。対象セルでの最大電力点の回収保持率と改質後の物性の同時応答は未測定で、数値はモデルの仮定に依存する。 [複合改善の成立境界](../repro/fourth-pareto-study.md) · [境界図](../repro/results/fourth-pareto/pareto_boundaries.png) · [モデルと目標別の数表](../repro/results/fourth-pareto/boundary_summary.csv)
+
 ## 理想モデルの再現
 
 ASTM G173-03のAM1.5G Global Tiltを積分した入射電力は **1000.370656 W/m²**。セル温度300 K、前面から1半球に放射、完全背面反射、ギャップ以上での完全吸収・完全回収を仮定した。整数 $m$ 対を生成する光子帯域は、放射の逆過程でも1光子あたり $m$ 対を失うとし、放射の化学ポテンシャルを $mqV$ とした。同温度の周囲からの入射熱放射を含む。最大20対の計算ではこのギャップ範囲で太陽光による生成は最大8対で、暗時の放射項は12対に変えても収束した。[NLRの基準スペクトル](https://www.nlr.gov/grid/solar-resource/spectra-am1.5) · [理想MEGの詳細釣り合い](https://www.mdpi.com/2076-3417/10/16/5558)
@@ -68,14 +84,28 @@ $2.5E_g$ では、回収100%でも許容できる $V_{\rm oc}\times FF$ の低�
 
 ## 再実行
 
-リポジトリをクローンした場合は [`repro/`](../repro/) で PowerShell を開く。[再現用 ZIP](../zip/meg-solar-cell-sim-repro.zip?raw=true) を使う場合は、展開先で `requirements.txt` があるフォルダを開いて実行する。検証時のPythonは3.13.17。依存パッケージの実行時バージョンは検証JSONに記録される。
+クローン先の [`repro/`](../repro/) または再現用ZIPを展開したプロジェクトフォルダから、PowerShellで順に実行する。後半の解析は、先に生成したDavisのJ–Vフィットや界面の結果表を使用する。初回のコア検証にはPython 3.13.17を使用した。依存パッケージの実行時バージョンは検証JSONに記録される。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m meg_sim
+.\.venv\Scripts\python.exe -m meg_sim.materials
+.\.venv\Scripts\python.exe -m meg_sim.kinetics
+.\.venv\Scripts\python.exe -m meg_sim.davis_jv
+.\.venv\Scripts\python.exe -m meg_sim.three_axis
+.\.venv\Scripts\python.exe -m meg_sim.loss_diagnostics
+.\.venv\Scripts\python.exe -m meg_sim.virtual_treatments
+.\.venv\Scripts\python.exe -m meg_sim.band_tradeoff
+.\.venv\Scripts\python.exe -m meg_sim.interface_map
+.\.venv\Scripts\python.exe -m meg_sim.meg_constraints
+.\.venv\Scripts\python.exe -m meg_sim.interface_architecture
+.\.venv\Scripts\python.exe -m meg_sim.fourth_condition
+.\.venv\Scripts\python.exe -m meg_sim.fourth_pareto
 .\.venv\Scripts\python.exe -m meg_sim --verify-only
 ```
+
+同梱図の描画には、PbSe／ZnO界面の5解析でMatplotlib 3.10.9、それ以前の解析で3.11.2を使用した。MatplotlibのバージョンによってPNGの描画に差が出ることがある。
 
 `--gap 0.70 --output-dir results-0.70` で同一ギャップ比較と勝敗図のギャップを変更できる。理想効率の検証に使うギャップ走査は0.50–1.60 eV。`--spectrum` には同じG173-03のZIPや展開済みCSVを指定できる。
 

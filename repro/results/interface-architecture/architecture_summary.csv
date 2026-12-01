@@ -1,0 +1,11 @@
+evidence_tier,architecture,designs,best_design,max_joint_pass_count,max_electrical_pass_count,max_practical_pass_count,max_joint_gain_0p10_pass_count,all720_voltage_designs,all720_electrical_designs,all720_joint_designs,all720_practical_designs,all720_joint_gain_0p10_designs
+analogue,f_cl,6,6,80,80,80,52,6,0,0,0,0
+analogue,low_mg,3,9,240,240,240,160,3,0,0,0,0
+analogue,ligand,18,22,160,320,320,92,18,0,0,0,0
+analogue,uniform,108,112,180,360,360,164,108,0,0,0,0
+analogue,separated,648,239,60,120,120,48,648,0,0,0,0
+hypothetical,f_cl,9,792,80,80,80,56,9,0,0,0,0
+hypothetical,low_mg,3,794,240,240,240,184,3,0,0,0,0
+hypothetical,ligand,72,844,480,480,480,424,72,0,0,0,0
+hypothetical,uniform,648,868,720,720,720,680,576,32,8,32,0
+hypothetical,separated,3888,2886,720,720,720,684,3888,416,104,416,0

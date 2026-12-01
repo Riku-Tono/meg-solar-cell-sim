@@ -1,0 +1,8 @@
+check,passed
+exact original design selection and scenario counts,True
+bias-independent minimum and case index reproduce interface analysis,True
+short-circuit source and paired collection reproduce original results,True
+"loss ledger, kinetic allocation, and terminal allocation close",True
+inverse target source re-solves optimized power,True
+"zero intervention reproduces all nominal sources, transfer, generation, and circuit quantities",True
+MPP stress leaves short-circuit extra current unchanged,True

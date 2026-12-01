@@ -1,0 +1,3 @@
+model,vectors,screen_cases,screened_design_vectors,full_verified_design_vectors,refinement_ray_vectors,full_verified_refinement_ray_vectors
+independent,3125,9,350000,546,496,70
+linked,3125,9,350000,302,496,68

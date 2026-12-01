@@ -1,0 +1,5 @@
+evidence_tier,criterion,shared_material_settings,both,uniform_only,separated_only,neither,separated_joint_designs_that_require_lower_dark_access
+analogue,joint,108,0,0,0,108,0
+analogue,practical,108,0,0,0,108,0
+hypothetical,joint,648,5,3,31,609,59
+hypothetical,practical,648,20,12,124,492,59

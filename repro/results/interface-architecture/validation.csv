@@ -1,0 +1,8 @@
+check,passed
+same ordered 720 prior scenarios,True
+Davis baseline reproduces previous model for all cases,True
+threshold masks are nested,True
+"nonnegative paired gain, escape resistance and photon-channel yield",True
+buried stage cannot shorten its local second-transfer time,True
+buried suppression can only reduce the modeled forward branch,True
+all-case pass agrees with individual worst-case gates,True

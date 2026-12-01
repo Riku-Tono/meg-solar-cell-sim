@@ -1,0 +1,9 @@
+domain,gain_threshold_pp,grid_cells,all_in_voltage_window_cells,central_pass_cells,all_cases_pass_cells,all_cases_pass_and_on_pce_at_least_1_61_cells,all_cases_gain_survives_5pct_penalty_cells,all_cases_pass_5pct_penalty_cells
+analogue_comparison,0.03,1344,1344,1344,597,0,563,0
+analogue_comparison,0.05,1344,1344,1344,3,0,563,0
+analogue_comparison,0.1,1344,1344,1251,0,0,563,0
+analogue_comparison,0.2,1344,1344,398,0,0,563,0
+entire_scan,0.03,11520,9660,11194,4195,0,2629,0
+entire_scan,0.05,11520,9660,10699,1566,0,2629,0
+entire_scan,0.1,11520,9660,9232,0,0,2629,0
+entire_scan,0.2,11520,9660,5568,0,0,2629,0

@@ -1,0 +1,9 @@
+check,passed
+all accepted optical and kinetic combinations match Jsc and Voc at own reference,True
+p=0 switches MEG off at unchanged first-pair current and J-V,True
+central case reproduces the prior solver,True
+faster transfer recovers more additional current at fixed optics,True
+ordinary plus extra current remains inside the photon budget,True
+central paired gain lies inside the same-case envelope,True
+worst paired gain is nonnegative in the additive-current model,True
+penalized paired gain is bounded above by unpenalized gain,True

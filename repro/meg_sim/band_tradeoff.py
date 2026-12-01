@@ -89,23 +89,28 @@ def _junctions(fit_path, optical):
     return primary, next(model for model in models if model.label == primary.label), models
 
 
-def _rates(offset, interface, film, time, transport, defect_model, rates):
+def _rates(offset, interface, film, time, transport, defect_model, rates, *, tail_overlap=1.0):
     excess = np.maximum(offset - transport.onset_ev, 0)
     direct = np.exp(-excess / transport.direct_energy_ev)
     tail = np.exp(-excess / transport.tail_energy_ev)
     share = transport.tail_share
+    tail_retained = (1 - tail_overlap) + tail_overlap * interface
     if defect_model == "coupled":
-        injection = (1 - share) * direct + share * interface * tail
+        injection = (1 - share) * direct + share * tail_retained * tail
     else:
         injection = ((1 - share) * direct + share * tail) * (1 - share + share * interface)
 
     k1 = np.power(film, -transport.film_exponent) / time
     k2 = np.power(film, -transport.film_exponent / 2) * injection / time
-    trap = rates.trap_loss_per_ps
-    loss_b = 1 / rates.tau_auger_ps + trap * (.25 * interface + .75 * film)
-    loss_i = 1 / rates.tau_trion_ps + trap * (.75 * interface + .25 * film)
+    loss_b, loss_i = _stage_losses(interface, film, rates)
     collection = (k1 / (k1 + loss_b)) * (k2 / (k2 + loss_i))
     return k1, k2, collection
+
+
+def _stage_losses(interface, film, rates):
+    trap = rates.trap_loss_per_ps
+    return (1 / rates.tau_auger_ps + trap * (.25 * interface + .75 * film),
+            1 / rates.tau_trion_ps + trap * (.75 * interface + .25 * film))
 
 
 def _retained_losses(offset, interface, film, loss, defect_model):
@@ -160,14 +165,11 @@ def _electrical(jsc, diode, shunt, junction):
     return power, voc, power / (voc * jsc)
 
 
-def _evaluate(offset, interface, film, time, transport, loss, junction, sun, kind="coupled", rates=RATE_REFERENCE):
-    k1, k2, c2 = _rates(offset, interface, film, time, transport, kind, rates)
+def _evaluate(offset, interface, film, time, transport, loss, junction, sun, kind="coupled", rates=RATE_REFERENCE,
+              *, reference_time=REFERENCE_TIME, tail_overlap=1.0):
+    k1, k2, c2 = _rates(offset, interface, film, time, transport, kind, rates, tail_overlap=tail_overlap)
     diode, shunt, ordinary_loss = _retained_losses(offset, interface, film, loss, kind)
-    # Harmonic mean of the two transfer rates controls the first-pair channel.
-    effective = 2 * k1 * k2 / (k1 + k2)
-    first_baseline_collection = sun.baseline_first_pair / sun.first_photon_current
-    first_loss = (1 / first_baseline_collection - 1) / REFERENCE_TIME
-    j_first = sun.first_photon_current * effective / (effective + first_loss * ordinary_loss)
+    j_first = _first_current(k1, k2, ordinary_loss, sun, reference_time)
     j_extra = sun.eligible_meg * sun.probability * c2
     pce_on, voc_on, ff_on = _electrical(j_first + j_extra, diode, shunt, junction)
     pce_off, voc_off, ff_off = _electrical(j_first, diode, shunt, junction)
@@ -177,6 +179,14 @@ def _evaluate(offset, interface, film, time, transport, loss, junction, sun, kin
             "tau1_ps": np.broadcast_to(1 / k1, full), "tau2_ps": np.broadcast_to(1 / k2, full),
             "diode_retained": np.broadcast_to(diode, full), "shunt_retained": np.broadcast_to(shunt, full),
             "voc_in_fit_window": voc_on <= junction.fit_vmax}
+
+
+def _first_current(k1, k2, ordinary_loss, sun, reference_time):
+    # Harmonic mean of the two transfer rates controls the first-pair channel.
+    effective = 2 * k1 * k2 / (k1 + k2)
+    first_baseline_collection = sun.baseline_first_pair / sun.first_photon_current
+    first_loss = (1 / first_baseline_collection - 1) / reference_time
+    return sun.first_photon_current * effective / (effective + first_loss * ordinary_loss)
 
 
 def _additive(axes, transport, loss, junction, sun):
