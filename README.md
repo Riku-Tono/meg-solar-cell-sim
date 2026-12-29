@@ -1,5 +1,7 @@
 # MEG Solar Cell Simulation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25771111.svg)](https://doi.org/10.5281/zenodo.25771111)
+
 [Reproduction ZIP](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/download/v1.0.0/meg-solar-cell-sim-v1.0.0.zip) · [How to cite](#citation-and-license) · [Japanese overview](https://github.com/Riku-Tono/meg-solar-cell-sim/blob/main/ja/README.md)
 
 When does multiple exciton generation (MEG) improve the power conversion efficiency (PCE) of a single-junction solar cell? These Python simulations test whether the extra short-circuit current from collecting additional electron–hole pairs can offset a loss of open-circuit voltage or fill factor under AM1.5G illumination. The analyses span ideal detailed balance, published lead selenide (PbSe) device data, and simulations of how material changes could affect device performance. [Research design](repro/research-design.md)
@@ -138,6 +140,6 @@ The circuit fits estimate effective losses. The available steady-state J–V and
 
 ## Citation and license
 
-Riku Tono (2026). *MEG Solar Cell Simulation* (version 1.0.0) [Software]. [GitHub release](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/tag/v1.0.0) · [Citation metadata](CITATION.cff)
+Riku Tono (2026). *MEG Solar Cell Simulation* (version 1.0.0) [Software]. Zenodo. [10.5281/zenodo.25771111](https://doi.org/10.5281/zenodo.25771111) · [GitHub release](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/tag/v1.0.0) · [Citation metadata](CITATION.cff)
 
 The simulation code is available under the [MIT License](LICENSE.txt). Please cite the original sources for any third-party data you use. Their terms are listed in [Data sources and terms](#data-sources-and-terms).
