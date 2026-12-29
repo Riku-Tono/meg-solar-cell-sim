@@ -1,103 +1,105 @@
-# 0.80 eV PbSeナノロッド太陽電池の三軸交差解析
+# Joint generation, extraction and junction targets for a 0.80 eV PbSe nanorod solar cell
 
-0.80 eVのDavisセルの最高実測PCEは **0.54%**。接合性能 $V_{\rm oc}FF$ を実測成分の積 **22.4 mV** に保つと、中央条件でMEG生成と抽出を理想化しても **0.760%** が上限となる。生成70%、抽出50 ps/段で両方の目標に必要な接合性能は、独立モデルで **62.1 / 97.2 mV**、トラップと接合損失が連動する中央モデルで **60.5 / 93.9 mV**。分光・速度・回路の設定範囲全体に対する閾値は **75.3 / 117.8 mV**。1.61%と2.52%はDavisの別ギャップのセルで測ったPCEで、0.80 eVには設計目標として適用した。 [Davis原著、図2・表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [数値境界](results/three-axis/junction_requirements.csv)
+The best 0.80 eV cell reported by Davis et al. reached a measured power conversion efficiency (PCE) of **0.54%**. Holding junction performance $C=V_{\rm oc}FF$ at the product of the reported voltage and fill factor, **22.4 mV**, limits the central model to **0.760%** even with ideal multiple exciton generation (MEG) and extraction. We use the **1.61%** and **2.52%** efficiencies that Davis et al. measured at other band gaps as design targets for the 0.80 eV cell. At 70% generation and 50 ps per extraction step, the two targets require **62.1 / 97.2 mV** in the independent model and **60.5 / 93.9 mV** in the central model that couples trapping to junction losses. Meeting the targets across the full set of spectral, kinetic and circuit assumptions requires **75.3 / 117.8 mV**, respectively. [Davis et al., Figure 2 and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Numerical thresholds](results/three-axis/junction_requirements.csv)
 
-## 目標領域
+## Target regions
 
-![独立・相互依存モデルの目標領域](results/three-axis/target_regions.png)
+![PCE target regions in the independent and coupled models](results/three-axis/target_regions.png)
 
-横軸はMEG閾値以上で吸収された光子の追加対生成確率 $\bar p$。縦軸は等しいと仮定した2段階の局所電荷移動の**各段**時定数 $\tau$。各列は実際の端子量 $C=V_{\rm oc}FF$ の断面。各線の右側が達成領域で、色は達成する高い方の目標を表す。破線が中央条件、実線と濃色が全シナリオで達成する領域。線が無い場合でも、全面が着色されていればその断面の全域で達成する。菱形は過去のモデルを積分電流に合わせた生成50.05%、100 ps/段を示す。70.3、118.9 mVは他ギャップで測った接合性能の投影。 [三次元の境界表](results/three-axis/target_surfaces.csv) · [断面の数値](results/three-axis/target_examples.csv)
+The horizontal axis gives the mean probability $\bar p$ that a photon absorbed at or above the MEG threshold generates an extra pair. The vertical axis gives the time constant $\tau$ for **each** of two local charge-transfer steps, assumed equal. Each column shows a slice at a fixed value of the actual terminal quantity $C=V_{\rm oc}FF$. The region to the right of a boundary meets that target. Color indicates the higher target attained. Dashed lines show the central conditions, while solid lines and darker shading identify regions that pass every scenario. A fully shaded panel with no boundary line meets the target throughout. Diamonds mark the earlier model calibrated to integrated current at 50.05% generation and 100 ps per step. The 70.3 and 118.9 mV slices project junction performance measured at other gaps. [Three-dimensional boundaries](results/three-axis/target_surfaces.csv) · [Values for selected slices](results/three-axis/target_examples.csv)
 
-| 目標PCE | 指定する条件 | 抽出上限・独立 | 抽出上限・相互依存 | 抽出上限・全シナリオ |
+| Target PCE | Generation and $C$ | Maximum time, independent | Maximum time, coupled | Maximum time, all scenarios |
 | --- | --- | ---: | ---: | ---: |
-| 1.61% | 生成70%、60.0 mV | 34.3 ps | 45.4 ps | 達成不可 |
-| 1.61% | 生成70%、70.3 mV | 198.5 ps | 277.4 ps | 14.5 ps |
-| 2.52% | 生成70%、95.0 mV | 39.1 ps | 57.2 ps | 達成不可 |
-| 2.52% | 生成70%、118.9 mV | 制限なし | 制限なし | 59.3 ps |
+| 1.61% | 70%, 60.0 mV | 34.3 ps | 45.4 ps | Unattainable |
+| 1.61% | 70%, 70.3 mV | 198.5 ps | 277.4 ps | 14.5 ps |
+| 2.52% | 70%, 95.0 mV | 39.1 ps | 57.2 ps | Unattainable |
+| 2.52% | 70%, 118.9 mV | No limit | No limit | 59.3 ps |
 
-時定数は各段の値。「達成不可」は表の生成確率では瞬時抽出でも全シナリオの達成ができない条件。「制限なし」は中央条件の第1対電流だけで目標を上回る条件。生成70%、50 ps/段、95 mVで2.52%を狙う例は、相互依存の中央条件では達成し、独立モデルと全シナリオの基準では下回る。 [抽出時間の上限](results/three-axis/target_examples.csv)
+All times are per step. “Unattainable” means that even instantaneous extraction at the specified generation probability fails in at least one scenario. “No limit” means that the central first-pair current alone exceeds the target. For example, 70% generation, 50 ps per step and 95 mV meet the 2.52% target in the central coupled model. The independent model and the criterion requiring success in every scenario both fall short. [Extraction time limits](results/three-axis/target_examples.csv)
 
-## モデルの接続
+## Connecting the models
 
-公称100 mW/cm²照射で、PCEの%表示は $J_{\rm sc}[\mathrm{mA/cm^2}]\,C[\mathrm V]$。Davisの表1の丸め値と同じ換算を使う。光学入力は既存のDavis著者スペクトルとASTM G173-03。そのMEG閾値 $2.50E_g$ と第1対基準IQE 0.90で、閾値上の光子を1個ずつ電荷に換算した電流 $J_A=12.238$ mA/cm²、測定スペクトルの超過電流の推定値 $\Delta J_\mathrm{ref}=1.790$ mA/cm²。最高性能セルの $J_\mathrm{ref}=23.5$ mA/cm²を基準にして、通常電流を $J_0=J_\mathrm{ref}-\Delta J_\mathrm{ref}=21.710$ と置く。分光系列自体の通常電流22.807 mA/cm²とは標本が異なる。 [分光解析](materials-study.md) · [速度モデル](kinetics-study.md) · [AM1.5G基準スペクトル](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
+At a nominal irradiance of 100 mW/cm², PCE in percent equals $J_{\rm sc}[\mathrm{mA/cm^2}]\thinspace C[\mathrm V]$. We apply this convention to the rounded quantities in Table 1 of Davis et al. The optical inputs are the authors' published spectra and ASTM G173-03. With an MEG threshold of $2.50E_g$ and a first-pair reference internal quantum efficiency (IQE) of 0.90, counting one elementary charge per photon absorbed above threshold gives $J_A=12.238$ mA/cm². The estimated excess current from the measured spectrum is $\Delta J_\mathrm{ref}=1.790$ mA/cm². Using the best cell's $J_\mathrm{ref}=23.5$ mA/cm² as the reference gives an ordinary current $J_0=J_\mathrm{ref}-\Delta J_\mathrm{ref}=21.710$ mA/cm². The spectral series represents a different sample and yields an ordinary current of 22.807 mA/cm². [Spectral analysis](materials-study.md) · [Kinetic model](kinetics-study.md) · [AM1.5G reference spectrum](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
 
 $$
 \begin{aligned}
-J_{\rm sc} &= J_0+J_A\bar p\,c_2, \\
+J_{\rm sc} &= J_0+J_A\bar p\thinspace c_2, \\
 c_2(\tau,s) &= \frac{1}{[1+\tau(k_A+k_{t,\rm loss}(s))][1+\tau(k_{A,I}+k_{t,\rm loss}(s))]}.
 \end{aligned}
 $$
 
-- **独立モデル。** 中性二励起子、トリオン状態の中央寿命をそれぞれ300、150 psとし、実効トラップ損失を $0.00357$ ps⁻¹とする。$C$ を独立に入力し、目標 $T$ の境界を $C=T/J_{\rm sc}$ として求める。100 ps/段の $c_2=0.2923$ と分光超過電流に合わせた $\bar p=0.50046$ を中央基準とした。
-- **相互依存モデル。** 0.80 eVの明暗J–Vに合う `split_junction` の明時損失曲線に共通係数 $s$ を掛ける。直列抵抗と指数の傾きは固定し、$s=1$で基準 $J_{\rm sc}$ と $C$ を再現するよう係数の原点を校正した。中央では速度モデルの実効トラップ損失も $s^{0.5}$ 倍する。ショート時の端子電流を先に決め、対応する内部光源電流を逆算し、回路から $V_{\rm oc}$ とFFを計算する。これにより抽出で変わった短絡電流が $C$ にも影響し、同時に接合損失の変化が追加対回収に影響する。指数0.5は未測定の設計仮定。回路でフィットした損失の内訳や時定数は定常J–Vから一意には同定できない。 [明暗J–V解析とフィットの同定範囲](davis-jv-study.md)
+- **Independent model.** The central neutral biexciton and trion lifetimes are 300 and 150 ps, respectively. The effective trap loss rate is $0.00357$ ps⁻¹. We set $C$ independently and solve $C=T/J_{\rm sc}$ for the boundary of target $T$. The central reference uses $c_2=0.2923$ at 100 ps per step and $\bar p=0.50046$ calibrated to the excess spectral current.
+- **Coupled model.** A common factor $s$ scales the illuminated loss curve of the `split_junction` circuit fitted to the 0.80 eV light and dark J–V data. We hold the series resistance and exponential slopes fixed and calibrate the scale so that $s=1$ reproduces the reference $J_{\rm sc}$ and $C$. In the central case the effective kinetic trap loss also scales as $s^{0.5}$. We specify the terminal short-circuit current first, solve for the corresponding internal photocurrent source and use the circuit to calculate $V_{\rm oc}$ and FF. Changes in extraction then affect $C$ through short-circuit current, while changes in junction losses affect extra-pair collection. The exponent 0.5 is an unmeasured design assumption. Steady-state J–V data cannot uniquely identify the loss components or time constants in the circuit fit. [Light and dark J–V analysis and identifiability](davis-jv-study.md)
 
-相互依存の境界は同じ端子座標に投影した。指定した $C,T$ では $J^*=T/C$ を求め、回路に $J^*$ を固定して $C$ を再現する $s^*$ を逆算する。その $s^*$ で必要な確率は $(J^*-J_0)/(J_A c_2(\tau,s^*))$。同じ実際の $C$ で見た両モデルの境界の差は、共有トラップが変える $J_{\rm sc}$ から生じる。第1対の電流 $J_0$、吸収、局所移動後の外部回収率1を各シナリオ内で固定し、最大電力付近におけるMEG回収の電圧依存を独立には導入していない。追加生成は最大1対。 [計算コード](meg_sim/three_axis.py)
+We express both boundaries in the same terminal coordinates. Given $C$ and $T$, calculate $J^{\ast}=T/C$, fix the circuit current at $J^{\ast}$ and solve for the scale $s^{\ast}$ that reproduces $C$. The required probability is then $(J^{\ast}-J_0)/(J_A c_2(\tau,s^{\ast}))$. At a given actual $C$, the boundaries differ because shared trapping changes $J_{\rm sc}$. Within each scenario we hold first-pair current $J_0$ and absorption fixed and assume unit external collection after local transfer. The model allows at most one extra pair and has no separate voltage dependence for MEG collection near maximum power. [Implementation](meg_sim/three_axis.py)
 
-## 単独改善と三軸同時改善
+## Individual and combined improvements
 
-| 改善条件 | 独立PCE | 相互依存PCE |
+The three variables are extra-pair generation probability (A), extraction speed (B) and terminal junction performance (C).
+
+| Intervention | Independent PCE | Coupled PCE |
 | --- | ---: | ---: |
-| 基準。生成50.05%、100 ps/段、22.4 mV | 0.526% | 0.526% |
-| Aのみ。生成100%、100 ps/段、22.4 mV | 0.566% | 0.565% |
-| Bのみ。生成50.05%、瞬時抽出、22.4 mV | 0.623% | 0.623% |
-| AとBを理想化。生成100%、瞬時抽出、22.4 mV | 0.760% | 0.760% |
-| Cのみを70.3 mVへ指定。生成50.05%、100 ps/段 | 1.652% | 1.692% |
-| Cのみを118.9 mVへ指定。生成50.05%、100 ps/段 | 2.794% | 2.883% |
+| Reference at 50.05% generation, 100 ps per step, 22.4 mV | 0.526% | 0.526% |
+| A only, 100% generation, 100 ps per step, 22.4 mV | 0.566% | 0.565% |
+| B only, 50.05% generation, instantaneous extraction, 22.4 mV | 0.623% | 0.623% |
+| Ideal A and B, 100% generation, instantaneous extraction, 22.4 mV | 0.760% | 0.760% |
+| Set only C to 70.3 mV, 50.05% generation, 100 ps per step | 1.652% | 1.692% |
+| Set only C to 118.9 mV, 50.05% generation, 100 ps per step | 2.794% | 2.883% |
 
-基準0.526%は丸めた表1成分の積で、原著の報告値は0.54%。相互依存でCを上げると局所移動**時間**が同じでもトラップ回収損失が改善する。逆に接合の回路損失を基準のまま固定し、電流増によるCの上昇を許した場合でも、Aのみ、Bのみ、AとBの理想化はそれぞれ0.593%、0.692%、0.947%。Cだけで各目標を達成する独立中央モデルの必要値は68.5、107.2 mV。光学条件を固定してAとBを理想化した場合でもそれぞれ47.4、74.2 mVが必要。 [単独介入の計算](results/three-axis/single_axis_limits.csv) · [接合性能の下限](results/three-axis/junction_requirements.csv)
+The reference PCE of 0.526% comes from multiplying the rounded components in Table 1. The paper reports 0.54%. Increasing C in the coupled model reduces collection losses from trapping even at the same local transfer **time**. Alternatively, if we hold the circuit losses at their baseline values and allow C to rise with current, idealizing A alone, B alone or both yields 0.593%, 0.692% and 0.947%, respectively. In the central independent model, changing C alone requires 68.5 and 107.2 mV to meet the two targets. Even ideal A and B at fixed optical inputs still require 47.4 and 74.2 mV. [Individual interventions](results/three-axis/single_axis_limits.csv) · [Minimum junction performance](results/three-axis/junction_requirements.csv)
 
-| 生成70%、50 ps/段で指定するC | 独立PCE | 相互依存PCE | 単独改善の増分を足した値を上回る量、独立 / 相互依存 |
+| C at 70% generation and 50 ps per step | Independent PCE | Coupled PCE | Gain above the sum of individual gains, independent / coupled |
 | --- | ---: | ---: | ---: |
-| 65 mV | 1.685% | 1.732% | +0.114 / +0.128ポイント |
-| 100 mV | 2.592% | 2.687% | +0.199 / +0.225ポイント |
+| 65 mV | 1.685% | 1.732% | +0.114 / +0.128 percentage points |
+| 100 mV | 2.592% | 2.687% | +0.199 / +0.225 percentage points |
 
-相乗効果は、基準からの同時改善の増分から、各軸を単独で改善した増分3個を引いて求めた。独立モデルでも、生成と回収の積で増えた電流に高いCが掛かる。100 mVの例で、2軸ずつの効果も差し引いた純粋な3軸交互作用は独立・相互依存とも約+0.038ポイント。上表の2計画はいずれも全シナリオに対する下限を下回る。 [8通りの介入](results/three-axis/interventions.csv) · [交互作用の内訳](results/three-axis/interactions.csv)
+We calculate the excess gain by subtracting the three individual gains from the gain achieved by changing all three variables together, each relative to the same baseline. Even in the independent model, a larger C multiplies the current gained through the product of generation and collection. At 100 mV, subtracting the pairwise interactions as well leaves a pure three-way interaction of about +0.038 percentage points in both models. Both designs in the table fall below the respective thresholds for success across all scenarios. [Eight intervention combinations](results/three-axis/interventions.csv) · [Interaction breakdown](results/three-axis/interactions.csv)
 
-## 実測の制約と予測の適用範囲
+## Experimental constraints and scope of the predictions
 
-![分光による校正曲線とDavisセルの実測投影](results/three-axis/empirical_constraints.png)
+![Spectral calibration curves and projections of measured Davis cell performance](results/three-axis/empirical_constraints.png)
 
-| 区分 | どこまで根拠があるか |
+| Evidence | Scope |
 | --- | --- |
-| **実測に基づく投影** | 0.80 eV最高性能セルは $J_{\rm sc}=23.5$ mA/cm²、$V_{\rm oc}=0.08$ V、FF 28%、$C=22.4$ mV。著者公開の平均J–VをPCHIP補間すると $C=22.62$ mV、PCE 0.534%。分光で測ったEQEにPbSe吸収モデルと非MEG基準を合わせると $\bar p c_2$ は中央14.63%、光学シナリオ全体で約5.6–36.1%。個別の $\bar p$ と $\tau$ の組は校正曲線上で交換できる。三軸を同一0.80 eVセルで同時測定した領域は確認できない。 [Davis原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [著者データ](https://doi.org/10.17863/CAM.69060) |
-| **材料の比較に支えられた条件付き予測** | Davisの0.95 eV、1.05 eVで $C=70.3$、118.9 mV。別構造のPbSeナノロッド／量子ドット二層セルでは配位子変化で $C$ は87.6→145.2 mV、$J_{\rm sc}$ は7.07→12.41 mA/cm²。別の配位子変化では $J_{\rm sc}$ が15.52へ増える一方、$C$ は108.9 mVへ低下した。0.97 eVロッドと1.0 eV量子ドットの混合セルではPCE 4.09%。この材料系で高いCを作れる事例はあるが、0.80 eVで同じ電流・生成・抽出を同時に保てる領域は未確立。 [Davis原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Kolayら、二層セルの表2](https://doi.org/10.1002/admi.202500127) · [Kolay & Asil、混合セル](https://doi.org/10.1016/j.mtcomm.2023.106064) |
-| **外挿** | 0.80 eVセル自身の接合性能を超える目標領域は全て同一ギャップに対する外挿。特に、同じDavis構造の比較上限118.9 mV超、数ps級の2段抽出、生成100%や瞬時抽出は強い外挿または理想極限。既存の中央スペクトルと $k_M^0/k_{\rm cool}\le80$ を使う範囲では、$\bar p$ の上端は94.2%。この上端は仮定した速度域による。J–Vの電圧がフィット窓内でも、電気損失の大幅な低下は介入の外挿に当たる。 [速度範囲](kinetics-study.md) · [J–Vのフィット窓](davis-jv-study.md) |
+| **Projections from measurements** | The best 0.80 eV cell had $J_{\rm sc}=23.5$ mA/cm², $V_{\rm oc}=0.08$ V, FF of 28% and $C=22.4$ mV. PCHIP interpolation of the authors' published mean J–V curve yields $C=22.62$ mV and 0.534% PCE. Combining measured external quantum efficiency (EQE) with a PbSe absorption model and a non-MEG baseline gives $\bar p c_2$ of 14.63% centrally and about 5.6–36.1% across optical scenarios. Different pairs of $\bar p$ and $\tau$ can satisfy the same calibration curve. We found no region in which all three variables were measured together on the same 0.80 eV cell. [Davis et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Authors' data](https://doi.org/10.17863/CAM.69060) |
+| **Conditional predictions informed by comparisons with related materials** | The 0.95 and 1.05 eV Davis cells had $C=70.3$ and 118.9 mV. In a different PbSe nanorod/quantum-dot bilayer architecture, a ligand change raised $C$ from 87.6 to 145.2 mV and $J_{\rm sc}$ from 7.07 to 12.41 mA/cm². With another ligand change, $J_{\rm sc}$ rose to 15.52 mA/cm² while $C$ fell to 108.9 mV. A mixed cell combining 0.97 eV rods with 1.0 eV quantum dots reached 4.09% PCE. These examples show that high C is possible in this material system. Whether the 0.80 eV cell can sustain its current, generation and extraction at those values remains unresolved. [Davis et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Kolay et al., bilayer cells, Table 2](https://doi.org/10.1002/admi.202500127) · [Kolay & Asil, mixed cells](https://doi.org/10.1016/j.mtcomm.2023.106064) |
+| **Extrapolations** | Every target region above the measured junction performance of the 0.80 eV cell requires extrapolation at that gap. Values above 118.9 mV (the highest comparator in the Davis architecture), two-step extraction in a few ps per step, 100% generation and instantaneous extraction are strong extrapolations or ideal limits. Under the central spectrum and $k_M^0/k_{\rm cool}\le80$, the upper limit of $\bar p$ is 94.2%. This limit depends on the assumed rate range. A large reduction in electrical loss extrapolates the intervention even when the J–V voltage remains inside the fit window. [Kinetic ranges](kinetics-study.md) · [J–V fit windows](davis-jv-study.md) |
 
-近い材料における時間の参考として、溶液中のPbSeナノロッドで中性二励起子のAuger寿命220 psと434 ± 22 ps、PbSe量子ドット/SnO₂の片側電子注入で約100–1000 ps、分子架橋した別界面で40 ± 10 psが報告されている。いずれも0.80 eV完成セルの各局所抽出段の測定値ではない。例えば70.3 mV、生成70%で1.61%を全シナリオで達成する14.5 ps/段は強い速度改善を要求する。118.9 mV、生成70%で2.52%の59.3 ps/段は類似界面の時間尺度に近いが、同じ接合・2段での同時達成は未検証。 [Padilhaら、寿命](https://doi.org/10.1021/nl304426y) · [Cánovasら、電子注入](https://pubmed.ncbi.nlm.nih.gov/22040524/) · [Pijpers、学位論文第6章](https://pure.uva.nl/ws/files/792848/76684_10.pdf)
+Related materials give some context for the time scales. Reported neutral biexciton Auger lifetimes in solution-phase PbSe nanorods are 220 ps and 434 ± 22 ps. One-sided electron injection at a PbSe quantum-dot/SnO₂ interface takes about 100–1000 ps, and a different molecularly bridged interface gives 40 ± 10 ps. None of these values measures the individual local extraction steps in the completed 0.80 eV cell. At 70.3 mV and 70% generation, reaching 1.61% in every scenario requires 14.5 ps per step, a substantial increase in speed. At 118.9 mV and 70% generation, the corresponding limit of 59.3 ps per step for 2.52% is closer to the time scales of related interfaces. Achieving both steps at that speed in the same junction remains unverified. [Padilha et al., lifetimes](https://doi.org/10.1021/nl304426y) · [Cánovas et al., electron injection](https://pubmed.ncbi.nlm.nih.gov/22040524/) · [Pijpers, dissertation, Chapter 6](https://pure.uva.nl/ws/files/792848/76684_10.pdf)
 
-既存の速度モデルは積分を再現する一方、0.80 eVの2.3 eV励起で追加回収推定0に対してモデル0.139、3.0 eVでは推定0.485に対してモデル0.219対/吸収光子。DavisのピークEQE 122%は波長ごとの端子量であり、AM1.5Gで平均した生成確率は直接得られない。相互依存の中央モデルで $0<\bar p_{\min}\le1$ の目標境界に対応する $V_{\rm oc}$ は0.150–0.256 Vで、主フィット窓の上限0.40 V以内にある。これらの電圧は損失を変えた仮想セルの値。 [既存モデルと分光の比較](results/kinetics/spectral_check.csv) · [Davis原著、図4・5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [目標境界の回路値](results/three-axis/target_surfaces.csv)
+The kinetic model reproduces the integrated current but misses some spectral features. For the 0.80 eV cell at 2.3 eV excitation, it predicts 0.139 extra pairs collected per absorbed photon against an estimate of zero. At 3.0 eV, it predicts 0.219 against an estimate of 0.485. The Davis peak EQE of 122% is a wavelength-specific terminal measurement and does not directly give the generation probability averaged over AM1.5G. In the central coupled model, boundaries with $0\lt \bar p_{\min}\le1$ have $V_{\rm oc}$ of 0.150–0.256 V, within the 0.40 V upper limit of the main fit window. These voltages belong to hypothetical cells with modified losses. [Model and spectral comparison](results/kinetics/spectral_check.csv) · [Davis et al., Figures 4 and 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Circuit quantities at the target boundaries](results/three-axis/target_surfaces.csv)
 
-## 頑健領域
+## Regions that meet the targets across all scenarios
 
-| 仮定した生成・抽出 | 1.61%に必要なC、中央独立 / 相互依存 / 全シナリオ | 2.52%に必要なC、中央独立 / 相互依存 / 全シナリオ |
+| Generation and extraction | C for 1.61%, central independent / central coupled / all scenarios | C for 2.52%, central independent / central coupled / all scenarios |
 | --- | ---: | ---: |
-| 50%、100 ps/段 | 68.5 / 67.0 / **78.3** mV | 107.2 / 104.1 / **122.5** mV |
-| 70%、50 ps/段 | 62.1 / 60.5 / **75.3** mV | 97.2 / 93.9 / **117.8** mV |
-| 70%、10 ps/段 | 55.6 / 55.1 / **68.7** mV | 87.0 / 85.9 / **107.5** mV |
+| 50%, 100 ps per step | 68.5 / 67.0 / **78.3** mV | 107.2 / 104.1 / **122.5** mV |
+| 70%, 50 ps per step | 62.1 / 60.5 / **75.3** mV | 97.2 / 93.9 / **117.8** mV |
+| 70%, 10 ps per step | 55.6 / 55.1 / **68.7** mV | 87.0 / 85.9 / **107.5** mV |
 
-各候補について、MEG閾値 $2.00/2.50/2.90E_g$、基準IQE $0.80/0.90/1.00$、吸収補正3種の27組で、$J_A$ と $\Delta J_\mathrm{ref}$ の対応を保った。中性寿命100–800 ps、トリオン寿命30–300 ps、トラップ捕獲0–0.020 ps⁻¹、脱離・トラップ再結合時定数各50–10,000 psを既存の感度範囲とした。回収率は各損失率に対して単調なので、保証線は最も不利な端点から算出できる。相互依存では標準・明暗別の2回路 × 2フィット窓と、連動指数0、0.5、1を評価した。連動ゼロを含むため、今回の全シナリオ合格線は両モデルで一致する。閾値を変えた場合の確率はそれぞれの閾値で定義し直した平均である。 [全シナリオ境界](results/three-axis/target_surfaces.csv) · [速度の設定範囲](kinetics-study.md)
+For each candidate we kept $J_A$ and $\Delta J_\mathrm{ref}$ paired across 27 combinations of MEG threshold ($2.00/2.50/2.90E_g$), baseline IQE ($0.80/0.90/1.00$) and three absorption corrections. The kinetic sensitivity ranges were 100–800 ps for the neutral biexciton lifetime, 30–300 ps for the trion lifetime, 0–0.020 ps⁻¹ for trap capture and 50–10,000 ps each for detrapping and trap recombination. Collection varies monotonically with each loss rate, so the least favorable endpoints determine the boundary that covers the entire range. For the coupled model we tested two circuits (standard and separate light/dark junctions), two fit windows and coupling exponents of 0, 0.5 and 1. Including zero coupling makes the all-scenario boundaries identical for the two models here. Each MEG threshold defines its own average generation probability. [All-scenario boundaries](results/three-axis/target_surfaces.csv) · [Kinetic settings](kinetics-study.md)
 
-連動の向きにも感度がある。逆方向のストレス例では指数 −0.5 として接合損失低下とともにトラップ損失が増える場合を試し、トラップ損失を上記範囲の上限で制限した。生成70%、50 ps/段で必要なCは **65.5 / 106.7 mV** に上がる。これは別途示した中央のストレス例。頑健領域は指定したパラメータ集合に対する保証であり、試料分布の信頼区間でも、処理に伴う通常光電流の変化まで含む保証でもない。 [逆方向ストレスの数値](results/three-axis/junction_requirements.csv)
+The sign of the coupling also matters. A separate stress test under otherwise central conditions used an exponent of −0.5, causing trap losses to rise as junction losses fell. We capped the trap loss at the upper bound of the range above. At 70% generation and 50 ps per step, the required C rises to **65.5 / 106.7 mV**. The robust region guarantees performance only within the specified parameter set. It provides neither a confidence interval for a population of samples nor a guarantee when treatment also changes the ordinary photocurrent. [Reverse-coupling stress test](results/three-axis/junction_requirements.csv)
 
-## 改善の優先順位が逆転する境界
+## When the priority switches between generation and extraction
 
-![等しい相対改善で優先順位が逆転する境界](results/three-axis/priority_reversal.png)
+![Priority crossover for equal fractional improvements](results/three-axis/priority_reversal.png)
 
-$\bar p$、抽出速度 $1/\tau$、端子の $C$ をそれぞれ微小に同じ割合だけ上げたときの、PCEの変化率を比較した。2段の合計損失率を $a=k_A+k_{t,\rm loss}$、$b=k_{A,I}+k_{t,\rm loss}$ とすると、抽出速度に対する回収率の弾性は $h=\tau a/(1+\tau a)+\tau b/(1+\tau b)$。生成・抽出の境界は $h=1$、すなわち $\tau^*=1/\sqrt{ab}$。**短い側では生成、長い側では抽出**が優先。独立の中央境界は118.9 ps/段。相互依存の中央境界は基準電流23.5 mA/cm²で、Cを22.4、70.3、118.9 mVへ変えると約119、167、186 ps/段。実際の電流を用いた境界もCSVに収録した。速度シナリオ全体では約25–490 ps/段に広がる。 [境界と感度](results/three-axis/priority_reversal.csv)
+We compare the fractional PCE response to equal, infinitesimal fractional increases in $\bar p$, extraction speed $1/\tau$ and terminal $C$. Let the total loss rates for the two steps be $a=k_A+k_{t,\rm loss}$ and $b=k_{A,I}+k_{t,\rm loss}$. The elasticity of collection with respect to extraction speed is $h=\tau a/(1+\tau a)+\tau b/(1+\tau b)$. Generation and extraction have equal priority at $h=1$, or $\tau^{\ast}=1/\sqrt{ab}$. **Generation gives the larger benefit at shorter times, and extraction at longer times.** The central independent crossover is 118.9 ps per step. In the central coupled model at the reference current of 23.5 mA/cm², the crossover moves through about 119, 167 and 186 ps per step as C rises through 22.4, 70.3 and 118.9 mV. The CSV also gives boundaries evaluated at the actual currents. Across the kinetic scenarios the crossover ranges from about 25 to 490 ps per step. [Boundaries and sensitivities](results/three-axis/priority_reversal.csv)
 
-独立モデルではPCE中のMEG電流比を $w=\Delta J/J_{\rm sc}$ とすると、A、B、Cの弾性は $w,wh,1$。全光学シナリオでも $w<0.5$、かつ $h<2$。相互依存の非負連動では実際のCを固定した際の回路フィードバックがA、Bの弾性に同じ抑制因子を掛け、Cは回収改善を加えるので弾性は1以上。従ってこの比較ではCが首位を保ち、逆転するのはAとBの間。前回の速度解析で比べたのは生成確率ではなく微視的MEG速度定数の2倍化であり、確率が飽和する分だけ改善幅が異なる。 [前回の介入比較](results/kinetics/priorities.csv) · [今回の判定式](meg_sim/three_axis.py)
+In the independent model let $w=\Delta J/J_{\rm sc}$ denote the MEG share of current. The PCE elasticities for A, B and C are $w,wh,1$, respectively. Across all optical scenarios $w\lt 0.5$, and $h\lt 2$. With nonnegative coupling, circuit feedback at fixed actual C reduces the elasticities for A and B by the same factor. Improving C also improves collection, so its elasticity is at least 1. C therefore retains first priority in this comparison. Only A and B exchange places. The separate kinetic analysis doubled the microscopic MEG rate constant. Saturation of generation probability changes the size of the resulting improvement. [Kinetic interventions](results/kinetics/priorities.csv) · [Priority calculation](meg_sim/three_axis.py)
 
-## 中学生向けの説明
+## In plain language
 
-この太陽電池では、強い光の粒が当たると、電気を運ぶ粒の組を2組つくれることがある。組を多くつくる力がA、消える前に取り出す速さがB。取り出した電流をどれだけ大きな電力にできるかを電圧と回路の働きで表したものがCだ。Davisの0.80 eVの電池は電流がよく流れたが、電圧が低く、電力は小さかった。計算ではAとBを理想的にしても効率は0.76%どまりだった。Cを高めて電圧や回路の働きも改善できると、AとBで増やした電流が目標達成に役立つ。
+A high-energy photon can sometimes create two pairs of charge carriers in this solar cell. A describes how often the extra pair forms, and B describes how quickly the cell gets it out before it disappears. C describes how well the cell's voltage and circuit turn the collected current into useful power. The Davis 0.80 eV cell delivered a large current at low voltage, so it produced little power. Even perfect A and B gave only 0.76% efficiency in the calculation. Improving voltage and circuit performance raises C and lets the extra current from A and B contribute more toward the target.
 
-## 再計算
+## Reproducing the analysis
 
-`meg` ディレクトリで実行する。既存の回路フィットCSVが必要で、再生成する場合は先に `python -m meg_sim.davis_jv` を実行する。
+Run these commands in the directory containing `requirements.txt` and `meg_sim/`. The analysis uses the bundled circuit-fit CSV. To regenerate that input, run `python -m meg_sim.davis_jv` after installing the dependencies and before running `three_axis`.
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m meg_sim.three_axis
 ```
 
-短絡校正、回路の基準点、目標境界の逆算と順算、連動ゼロの極限、単調性など11項目を確認した。境界表の `p_min=inf` は光電流上限を超える条件。1を超える有限値も到達不可を表す。抽出時間上限の `nan` は指定確率で達成不可、`inf` は時間制限なし。 [検証結果](results/three-axis/validation.csv)
+The 11 checks include short-circuit calibration, the circuit reference point, inverse and forward calculations at target boundaries, the zero-coupling limit and monotonicity. In the boundary tables, `p_min=inf` marks a required current above the photocurrent limit. Finite probabilities greater than 1 also indicate unattainable targets. For the maximum extraction time, `nan` means the target is unattainable at the specified probability and `inf` means no time limit applies. [Validation results](results/three-axis/validation.csv)

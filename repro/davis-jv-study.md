@@ -1,110 +1,114 @@
-# PbSeナノロッド太陽電池の明暗J–VとMEGによる電力改善
+# Light and dark J–V curves and MEG power gains in PbSe nanorod solar cells
 
-Davisの0.80 eV最高性能セルは、3群で短絡電流が最大の23.5 mA/cm²で、実測PCEは最低の0.54%だった。この電流を維持してPCEを1.61%、2.52%にするには、$V_{\rm oc}\times FF$ を現在の22.4 mVから **68.5、107.2 mV** に上げる必要がある。前段の速度モデルで2段の電荷移動を100から50 psへ速めても、同じ $V_{\rm oc}\times FF$ で増えるPCEは約0.027パーセントポイント。Davisの同一材料系では、電流の追加と、電圧・FFを保つための損失低減を別々に評価する必要がある。 [Davis原著、図2・表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [著者公開データ](https://doi.org/10.17863/CAM.69060)
+The best-performing 0.80 eV cell in Davis et al. had the highest short-circuit current density among the three groups, 23.5 mA/cm², and the lowest measured PCE, 0.54%. At this current, reaching PCEs of 1.61% and 2.52% requires raising $V_{\rm oc}\times FF$ from 22.4 mV to **68.5 and 107.2 mV**, respectively. In the preceding kinetic model, shortening both charge transfers from 100 to 50 ps increases PCE by only about 0.027 percentage points at unchanged $V_{\rm oc}\times FF$. In the Davis material system, it is important to evaluate additional current separately from the loss reductions needed to preserve voltage and fill factor. [Davis et al., Figure 2 and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Authors' data](https://doi.org/10.17863/CAM.69060)
 
-## 実測曲線とモデル比較
+## Comparing models with measured curves
 
-著者公開の図2cは各群の明暗J–Vの平均と帯で、0.80、0.95 eVは各5セル、1.05 eVは6セル。各条件に−1から+1 Vの41点がある。CSVは発電方向を正の電流とし、元の電圧を保存した。図の帯はアーカイブの `Error/2` に対応する半幅で、明暗に同一の系列が使われている。測定誤差・標準偏差や、同一セルの明暗曲線間の相関は復元できないため、帯を尤度の重みには使わない。表1の最高性能セル、図2cの平均曲線、先行段階の分光系列を区別する。 [Davis原著、図2・表1・Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [整形した著者データ](data/materials/davis_jv.csv)
+The authors' data for Figure 2c give mean light and dark J–V curves with bands for each group. The 0.80 and 0.95 eV groups each contain 5 cells, and the 1.05 eV group contains 6. Each condition has 41 points from −1 to +1 V. The CSV uses positive current for power generation and retains the original voltages. Band half-widths correspond to `Error/2` in the archive, with the same series for light and dark. We cannot recover measurement errors, standard deviations or within-cell correlations between light and dark curves, so we do not use the bands as likelihood weights. We distinguish the best cells in Table 1, the mean curves in Figure 2c and the spectral series used in the preceding analysis. [Davis et al., Figure 2, Table 1 and Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Reshaped data](data/materials/davis_jv.csv)
 
-| Eg | 図2cの $J_{\rm sc}$（mA/cm²） | 図2cの $V_{\rm oc}$（V、線形補間） | 図2cのFF | 図2cのPCE、線形 / PCHIP | 表1の最高PCE |
+| $E_g$ | Figure 2c $J_{\rm sc}$ (mA/cm²) | Figure 2c $V_{\rm oc}$ (V, linear interpolation) | Figure 2c FF | Figure 2c PCE, linear / PCHIP | Best PCE in Table 1 |
 |---:|---:|---:|---:|---:|---:|
 | 0.80 eV | 23.60 | 0.0798 | 27.9% | 0.525 / 0.534% | 0.54% |
 | 0.95 eV | 22.60 | 0.1884 | 37.1% | 1.582 / 1.608% | 1.61% |
 | 1.05 eV | 20.99 | 0.2914 | 40.6% | 2.483 / 2.515% | 2.52% |
 
-図2cの平均曲線から求めた量は補間値。0.80 eVの発電域は80 mV程度で、電圧点の間隔50 mVに近い。最大電力点付近の実測が粗く、線形・形状保存三次のPCE差は0.009ポイント。最適化による細かい桁はデバイス測定の精度を表さない。 [補間値](results/davis-jv/measured_metrics.csv)
+Values from the mean curves in Figure 2c are interpolated. For the 0.80 eV cell, the power-generating region spans about 80 mV, comparable to the voltage step of 50 mV. Measurements near maximum power are sparse. Linear and shape-preserving piecewise cubic Hermite interpolation (PCHIP) give PCEs differing by 0.009 percentage points. Extra digits from optimization carry no corresponding precision in the device measurements. [Interpolated values](results/davis-jv/measured_metrics.csv)
 
-### 等価回路
+### Equivalent circuits
 
-発電向きの端子電流密度 $J$ をmA/cm²、面積規格化直列抵抗 $R_s$ をΩcm²とする。接合電圧は $U=V+R_sJ/1000$。温度を300 Kと仮定し、$V_T=kT/q$ を用いた。最小の回路は光電流源と指数ダイオードで構成され、暗時は光源電流をゼロとする。
+Let $J$ be the terminal current density in mA/cm², positive for generation, and $R_s$ the area-normalized series resistance in Ω cm². The junction voltage is $U=V+R_sJ/1000$. We assume a temperature of 300 K and use $V_T=kT/q$. The minimal circuit consists of a photocurrent source and an exponential diode. The source current is zero in the dark.
 
 $$
 J=\mathbf 1_{\rm light}J_{\rm ph}-L(U),\qquad
-L(U)=J_s\operatorname{expm1}\!\left(\frac{U}{nV_T}\right)+G_{\rm sh}U.
+L(U)=J_s\operatorname{expm1}\left(\frac{U}{nV_T}\right)+G_{\rm sh}U.
 $$
 
-単一ダイオード、並列コンダクタンスを追加した型、直列抵抗も含む型の順に比較した。さらに、理想係数2の指数枝（トラップ支援再結合を表現し得る形）、逆方向のみの飽和型漏れ、照明時だけに加わる指数と線形の有効損失、それらの組み合わせ、明暗で独立に有効接合と抵抗を置いた型を試した。すべて定常式で、時間分解トラップ捕獲率を指数枝の係数に直接代入していない。 [等価回路の式、Sandia](https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/single-diode-equivalent-circuit-models/) · [各モデルの係数](results/davis-jv/fit_summary.csv)
+We compared a single diode, a version with shunt conductance and a standard version that also includes series resistance. Further models used an exponential branch with ideality factor 2 (a possible representation of trap-assisted recombination), saturating leakage under reverse bias alone, exponential and linear effective losses added only under illumination, combinations of those terms, or independent effective junctions and resistances for light and dark. All equations describe steady state. A time-resolved trap capture rate cannot be inserted directly as the coefficient of an exponential branch. [Equivalent-circuit equations, Sandia](https://pvpmc.sandia.gov/modeling-guide/2-dc-module-iv/single-diode-equivalent-circuit-models/) · [Model coefficients](results/davis-jv/fit_summary.csv)
 
-全ギャップで主フィットは−0.25～+0.40 V。残差を $1+|J_\mathrm{obs}|/25$ で割り、順方向の大電流だけが支配しないようにした。両条件とも同じ電圧点を交互に保留する2分割評価で加重誤差を算出し、最良値から0.15以内なら少ないパラメータを優先した。別セルへの外部妥当性とは区別する。−0.35～+0.50 Vでも再フィットし、窓外の精度も記録した。 [モデルの誤差](results/davis-jv/fit_summary.csv) · [電圧範囲の感度](results/davis-jv/window_sensitivity.csv)
+The main fit window was −0.25 to +0.40 V for all gaps. We divided residuals by $1+|J_\mathrm{obs}|/25$ to limit the influence of large forward currents. Two-fold evaluation held out alternating voltages, using the same held-out points in light and dark. Among models within 0.15 of the best weighted error, we preferred fewer parameters. This procedure assesses prediction at withheld voltages within the dataset. Generalization to other cells remains untested. We also refitted over −0.35 to +0.50 V and recorded accuracy outside the fit window. [Model errors](results/davis-jv/fit_summary.csv) · [Voltage-window sensitivity](results/davis-jv/window_sensitivity.csv)
 
-![3バンドギャップの明暗J–Vとモデル](results/davis-jv/davis_jv_fits.png)
+![Light and dark J–V data and fitted models at three band gaps](results/davis-jv/davis_jv_fits.png)
 
-### 曲線が示すこと
+### What the curves show
 
-| Eg | 保留電圧の加重RMSE、最小 → 標準 → 採用 | 採用モデル | 採用モデルのPCE |
+| $E_g$ | Weighted RMSE at held-out voltages, minimal → standard → selected | Selected model | PCE of selected model |
 |---:|---:|---|---:|
-| 0.80 eV | 2.71 → 1.25 → 0.113 | 明暗で有効接合・抵抗を別に推定 | 0.534% |
-| 0.95 eV | 7.87 → 6.00 → 0.048 | 照明時の有効損失を追加 | 1.601% |
-| 1.05 eV | 1.03 → 0.555 → 0.050 | 明暗で有効接合・抵抗を別に推定 | 2.509% |
+| 0.80 eV | 2.71 → 1.25 → 0.113 | Separate effective junctions and resistances in light and dark | 0.534% |
+| 0.95 eV | 7.87 → 6.00 → 0.048 | Additional effective losses under illumination | 1.601% |
+| 1.05 eV | 1.03 → 0.555 → 0.050 | Separate effective junctions and resistances in light and dark | 2.509% |
 
-- 0.80 eVでは単一ダイオードに直列抵抗を加えると、主範囲の加重RMSEは2.51から1.24に下がる。標準型の $V_{\rm oc}$、FF、PCEは0.0819 V、28.0%、0.548%で発電域の指標は平均曲線に近い。無加重RMSEは暗7.91、明6.74 mA/cm²。明暗で有効接合と抵抗を別にすると0.407、0.289 mA/cm²まで下がる。共有接合に理想係数2の枝を足しても加重誤差は実質変わらない。採用型でも主窓の外（−0.5～+0.6 Vのうちフィットした区間を除く範囲）のRMSEは4.77 mA/cm²。 [フィット比較](results/davis-jv/fit_summary.csv)
-- 0.95 eVでは0.20 Vで発電向きの明電流が−2.530、暗電流が−0.032 mA/cm²。照明下で一定の正の光電流源を足すだけの共有単調回路では、同じ端子電圧で明電流が暗電流を下回らないため、この実測平均の交差を説明できない。照明時の有効項を入れると曲線を再現できるが、照明による再結合・接触・収集の変化や、平均曲線の対応のしかたはここから特定できない。 [著者公開データ](https://doi.org/10.17863/CAM.69060) · [フィット比較](results/davis-jv/fit_summary.csv)
-- 1.05 eVの標準型は0.294 V、FF 42.1%、PCE 2.67%を与え、実測平均から補間したPCE 2.48–2.51%を上回る。照明時の有効項を入れた型も局所のPCEは2.48%に合うが、保留電圧での精度は標準型と同程度。明暗別の有効接合はPCE 2.51%で、主窓の明暗曲線の誤差も小さい。 [フィット比較](results/davis-jv/fit_summary.csv)
+- **0.80 eV.** Adding series resistance to the single-diode model reduces weighted RMSE in the main window from 2.51 to 1.24. The standard model gives $V_{\rm oc}$ of 0.0819 V, FF of 28.0% and PCE of 0.548%, close to the mean curve in the power-generating region. Its unweighted RMSE is 7.91 mA/cm² in the dark and 6.74 mA/cm² under illumination. Independent effective junctions and resistances reduce these values to 0.407 and 0.289 mA/cm². Adding an ideality-2 branch to the shared junction barely changes the weighted error. Even the selected model gives an RMSE of 4.77 mA/cm² outside the main window (−0.5 to +0.6 V excluding the fitted interval). [Fit comparison](results/davis-jv/fit_summary.csv)
+- **0.95 eV.** At 0.20 V, the generation-positive current densities are −2.530 mA/cm² under illumination and −0.032 mA/cm² in the dark. A shared monotone circuit with only a constant positive photocurrent source added under illumination cannot reproduce this crossing of the mean curves. At a given terminal voltage, the illuminated current in such a circuit must be at least as high as the dark current. Adding effective illumination-dependent terms reproduces the curves but leaves changes in recombination, contacts and collection unresolved, as well as how the mean curves correspond to each other. [Authors' data](https://doi.org/10.17863/CAM.69060) · [Fit comparison](results/davis-jv/fit_summary.csv)
+- **1.05 eV.** The standard model gives 0.294 V, 42.1% FF and 2.67% PCE, above the 2.48–2.51% PCE interpolated from the measured mean. The model with additional effective losses under illumination matches the local PCE of 2.48% but performs much like the standard model at held-out voltages. Separate effective junctions give 2.51% PCE and small errors for both light and dark curves in the main window. [Fit comparison](results/davis-jv/fit_summary.csv)
 
-## 同定できる量と仮定が必要な量
+## Identifiability and assumptions
 
-| 量 | このデータで得られること | 残る同定の問題 |
+| Quantity | What the data constrain | Remaining uncertainties |
 |---|---|---|
-| **逆バイアスの暗電流と端子勾配** | −0.10 Vの暗電流の絶対値は0.80、0.95、1.05 eVの順に11.21、0.00060、0.671 mA/cm²。−0.30～−0.10 Vの0.80 eV端子微分抵抗は暗19.7、明16.6 Ωcm² | 電圧窓で値が変わる。端子勾配にはダイオード、局所シャント、場依存漏れ、直列電圧降下が効く。暗電流を各機構に分解できない。 |
-| **有効直列抵抗** | 0.80 eV標準型の最適値は主窓0.96、広い窓1.02 Ωcm²。明暗別の採用型は暗1.18、明1.30 Ωcm²。高順方向0.80～1.00 Vから直接求めた端子微分抵抗は暗1.02、明1.14 Ωcm² | 桁は拘束されるが、同じ物理抵抗を独立測定した値ではない。接触と膜内抵抗の内訳、照明に依存する障壁の寄与は未同定。 |
-| **有効並列漏れとトラップ再結合** | 同じ0.80 eV標準型でも主窓の $G_{\rm sh}$ はほぼ0、広い窓で約15.1 mA/cm²/V。主窓で $G_{\rm sh}=0$ と20を固定して再最適化すると、加重RMSEは1.237と1.279、PCEは0.548%と0.551% | 測定された逆バイアス電流の大きさは確かだが、オーム的なシャント幅はモデル依存。理想係数2の枝の係数を $10^{-12}$ から $0.1$ mA/cm²へ変えても、他を再最適化すると加重RMSEは1.237から1.243。トラップ密度、捕獲率、再結合寿命を分離できない。 |
+| **Reverse-bias dark current and terminal slope** | At −0.10 V, absolute dark current densities are 11.21, 0.00060 and 0.671 mA/cm² for 0.80, 0.95 and 1.05 eV, respectively. Over −0.30 to −0.10 V, the 0.80 eV terminal differential resistance is 19.7 Ω cm² in the dark and 16.6 Ω cm² under illumination. | Values depend on the voltage window. The diode, local shunts, field-dependent leakage and series voltage drop all affect the terminal slope. The data do not separate their contributions to dark current. |
+| **Effective series resistance** | For 0.80 eV, the best standard fit gives 0.96 Ω cm² in the main window and 1.02 Ω cm² in the wider window. The selected model gives 1.18 Ω cm² in the dark and 1.30 Ω cm² under illumination. Terminal differential resistances obtained directly at high forward bias (0.80–1.00 V) are 1.02 and 1.14 Ω cm², respectively. | The order of magnitude is constrained, but these estimates cannot be treated as independent measurements of the same physical resistance. The contributions of contacts, film resistance and illumination-dependent barriers remain uncertain. |
+| **Effective shunt leakage and trap recombination** | For the same 0.80 eV standard model, $G_{\rm sh}$ is nearly zero in the main window and about 15.1 mA/cm²/V in the wider window. Refitting the main window with $G_{\rm sh}$ fixed at 0 and 20 mA/cm²/V gives weighted RMSEs of 1.237 and 1.279 and PCEs of 0.548% and 0.551%. | The measured magnitude of reverse current is well established, but the size of the ohmic shunt contribution depends on the model. Varying the ideality-2 branch coefficient from $10^{-12}$ to $0.1$ mA/cm² and refitting other parameters changes weighted RMSE from 1.237 to 1.243. Trap density, capture rate and recombination lifetime cannot be separated. |
 
-0.80 eVの標準型の $n=3.46$ は主窓の**有効な**傾き。採用型にすると暗1.84、明2.35、$G_{\rm sh}$ は暗47.9、明40.6 mA/cm²/Vになる。モデル選択で値が大きく変わる。0.95 eVにはさらに強い例があり、照明時の有効項モデルと明暗別の型はどちらもPCE 1.601%、実測範囲の明RMSE約0.041 mA/cm²を与える一方、暗 $R_s$ は1.66と6.28 Ωcm²。暗時の端子微分抵抗は $R_s+1000/L'(U)$ で、$L'$ は各損失枝のコンダクタンスの和。狭い電圧範囲の傾きだけでは割り振りが不定で、照明時損失も発電域では電圧依存の収集電流の減少として同じ式に移せる。上の比較はフィット・プロファイルの差で、測定誤差の信頼区間ではない。 [端子勾配](results/davis-jv/observed_slopes.csv) · [係数固定・再フィット](results/davis-jv/identifiability_profiles.csv) · [パラメータ推定の原著](https://onlinelibrary.wiley.com/doi/abs/10.1002/sam.11286)
+For the 0.80 eV standard model, $n=3.46$ is an **effective** slope parameter for the main window. In the selected model, $n$ is 1.84 in the dark and 2.35 under illumination, while $G_{\rm sh}$ is 47.9 and 40.6 mA/cm²/V, respectively. These values depend strongly on model choice. For 0.95 eV the ambiguity is even greater. The illumination-dependent model and the model with separate light and dark parameters both give 1.601% PCE and an illuminated RMSE of about 0.041 mA/cm² over the measured range, yet their dark $R_s$ values are 1.66 and 6.28 Ω cm².
 
-## MEG速度とダイオードの接続
+The dark terminal differential resistance is $R_s+1000/L'(U)$, where $L'$ sums the conductances of the loss branches. The slope over a narrow voltage range leaves this decomposition ambiguous. In the power-generating region, an illumination-dependent loss can also be expressed in the same equation as a voltage-dependent reduction in collected photocurrent. The comparisons above quantify differences in fits and parameter profiles. They provide no confidence intervals for measurement errors. [Terminal slopes](results/davis-jv/observed_slopes.csv) · [Fits with selected parameters fixed](results/davis-jv/identifiability_profiles.csv) · [Original parameter estimation study](https://onlinelibrary.wiley.com/doi/abs/10.1002/sam.11286)
 
-前段で求めた $\Delta J_{\rm kin}=J_A\bar p c_2$ は**端子の短絡で回収される追加電流**なので、ダイオード内部の源へそのまま足すと直列抵抗による損失を二重に作用させ得る。名目フィットの $J_{\rm sc}$ に、既存のMEG電流を差し引いた変化分 $\Delta J_{\rm kin,new}-\Delta J_{\rm kin,nom}$ を足し、新しい短絡電流を先に指定する。対応する光電流源は $J_{\rm ph}=J_{\rm sc}+L_{\rm light}(R_sJ_{\rm sc}/1000)$ で逆算する。等価回路の損失関数を固定して明J–Vを解くと、電流増に伴う電圧・FFの変化も条件付きで計算できる。MEG追加対の回収の電圧依存が個別に測られていないため、動作域ではこの光電流源への変更を一定と仮定した。 [速度モデルと分光校正](kinetics-study.md) · [接続結果](results/davis-jv/kinetic_coupling.csv)
+## Coupling MEG kinetics to the diode model
 
-絶対PCEの計画では、図2c平均の回路計算と、表1の最高性能セルに対する設計算を区別する。0.80 eVで局所移動を100から50 psへ速めると、同じ光学・生成条件で追加電流が1.790から3.011 mA/cm²へ、差は+1.221 mA/cm²。標準型の平均曲線に適用すると、PCEは0.548→0.597%、$V_{\rm oc}$ は0.0819→0.0847 V。採用型では0.534→0.580%、0.0814→0.0840 Vになる。0.95 eVと1.05 eVの採用型ではPCEが1.601→1.672%、2.509→2.583%になる。いずれも**損失関数を変えず、光電流源だけを変更した予測**。最高性能セルの $V_{\rm oc}$ とFFを固定した算術では、電流だけの変化は0.526→0.554%。0.526%は丸められた表1の3成分の積で、直接記載の0.54%とは0.014ポイント異なる。 [回路による電流介入](results/davis-jv/kinetic_coupling.csv) · [表1の電気特性](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
+The preceding analysis gives $\Delta J_{\rm kin}=J_A\bar p c_2$, the **additional current collected at the terminals at short circuit**. Adding this value directly to the internal diode source could count series resistance losses twice. We first set the new short-circuit current by adding only the change $\Delta J_{\rm kin,new}-\Delta J_{\rm kin,nom}$ to the nominal fitted $J_{\rm sc}$. We then infer the corresponding source as $J_{\rm ph}=J_{\rm sc}+L_{\rm light}(R_sJ_{\rm sc}/1000)$. Solving the illuminated J–V curve with a fixed circuit loss function gives conditional changes in voltage and FF as current increases. Since the voltage dependence of extra-pair collection has not been measured separately, we assume that the change to the photocurrent source is constant over the operating range. [Kinetic model and spectral calibration](kinetics-study.md) · [Coupled results](results/davis-jv/kinetic_coupling.csv)
 
-この短絡校正は光子エネルギーごとの検証を代替しない。例えば0.80 eVで、3.0 eVの測定EQEと光学モデルから推定した追加回収は0.49対/吸収光子、速度モデルは0.22対。2.3 eVでは基準超過がゼロに対し、速度モデルは0.14対。積分電流が一致しても異なる波長帯の誤差が相殺され、速度定数やMEGの微視的機構は確定しない。 [前段の分光照合](results/kinetics/spectral_check.csv)
+We distinguish circuit calculations for the mean in Figure 2c from design calculations for the best cells in Table 1. For 0.80 eV, shortening the local transfers from 100 to 50 ps with fixed optics and generation raises additional current from 1.790 to 3.011 mA/cm², a gain of 1.221 mA/cm². In the standard model for the mean curve, PCE rises from 0.548% to 0.597% and $V_{\rm oc}$ from 0.0819 to 0.0847 V. The selected model gives 0.534% to 0.580% and 0.0814 to 0.0840 V. At 0.95 and 1.05 eV the selected models give PCE changes from 1.601% to 1.672% and from 2.509% to 2.583%, respectively. These predictions **change only the photocurrent source and hold the loss function fixed**.
 
-## 0.80 eVセルの絶対PCE目標
+Holding the best cell's $V_{\rm oc}$ and FF fixed instead gives a current-only change from 0.526% to 0.554%. The initial 0.526% is the product of the three rounded components in Table 1. It differs by 0.014 percentage points from the reported 0.54%. [Current interventions in the circuit model](results/davis-jv/kinetic_coupling.csv) · [Table 1 electrical characteristics](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
 
-入射100 mW/cm²では、PCEの百分率の数値は $J_{\rm sc}[\mathrm{mA/cm^2}]\times V_{\rm oc}[\mathrm V]\times FF$。表1の0.80 eV最高性能セルの $J_{\rm sc}=23.5$、$V_{\rm oc}=0.08$、FF 28%を基準とした。実測短絡電流には既存のMEGが含まれているため、改善ケースで足すのは前段の分光推定から得る**差分**。移動時間の効果を最高性能セルに移せるという仮定を置いた。
+This short-circuit calibration still needs validation at individual photon energies. For example, for the 0.80 eV device at 3.0 eV, measured EQE and the optical model imply 0.49 extra collected pairs per absorbed photon, compared with 0.22 in the kinetic model. At 2.3 eV the measured excess above baseline is zero and the kinetic model gives 0.14 pairs. Errors in different wavelength ranges can cancel in the integrated current, leaving the rate constants and microscopic MEG mechanism unresolved. [Spectral comparison](results/kinetics/spectral_check.csv)
 
-| 電流シナリオ | $J_{\rm sc}$（mA/cm²） | 現在の電圧・FFでのPCE | PCE 1.61%に必要な $V_{\rm oc}FF$ | PCE 2.52%に必要な $V_{\rm oc}FF$ |
+## Absolute PCE targets for the 0.80 eV cell
+
+At an incident power density of 100 mW/cm², PCE expressed as a percentage is numerically equal to $J_{\rm sc}[\mathrm{mA/cm^2}]\times V_{\rm oc}[\mathrm V]\times FF$. We used the best 0.80 eV cell from Table 1 as the reference, with $J_{\rm sc}=23.5$ mA/cm², $V_{\rm oc}=0.08$ V and FF of 28%. The measured short-circuit current already includes MEG, so we add only the **increment** from the preceding spectral estimates. This calculation assumes the transfer-time effect also applies to the best cell.
+
+| Current scenario | $J_{\rm sc}$ (mA/cm²) | PCE at present voltage and FF | $V_{\rm oc}FF$ for 1.61% PCE | $V_{\rm oc}FF$ for 2.52% PCE |
 |---|---:|---:|---:|---:|
-| 現在の短絡電流 | 23.50 | 0.526% | **68.51 mV** | **107.23 mV** |
-| 両移動を100→50 ps | 24.72 | 0.554% | 65.13 mV | 101.94 mV |
-| 前段の吸収・閾値を保ち、追加1対を常に生成・回収 | 33.95 | 0.760% | 47.42 mV | 74.23 mV |
+| Present short-circuit current | 23.50 | 0.526% | **68.51 mV** | **107.23 mV** |
+| Both transfers shortened from 100 to 50 ps | 24.72 | 0.554% | 65.13 mV | 101.94 mV |
+| One extra pair always generated and collected above threshold, with the same absorption and threshold as before | 33.95 | 0.760% | 47.42 mV | 74.23 mV |
 
-| 固定する条件（短絡電流23.5 mA/cm²） | 1.61%の必要値 | 2.52%の必要値 |
+| Fixed condition at 23.5 mA/cm² short-circuit current | Required for 1.61% | Required for 2.52% |
 |---|---:|---:|
-| FFを現在の28%に固定 | $V_{\rm oc}=0.245$ V（+0.165 V） | $V_{\rm oc}=0.383$ V（+0.303 V） |
-| $V_{\rm oc}$を現在の0.08 Vに固定 | FF **85.6%**（+57.6ポイント） | FF **134.0%**で物理的に不可 |
-| FFを40%へ改善（+12ポイント） | $V_{\rm oc}=0.171$ V（+0.091 V） | $V_{\rm oc}=0.268$ V（+0.188 V） |
-| FFを50%へ改善（+22ポイント） | $V_{\rm oc}=0.137$ V（+0.057 V） | $V_{\rm oc}=0.214$ V（+0.134 V） |
+| FF fixed at the present 28% | $V_{\rm oc}=0.245$ V (+0.165 V) | $V_{\rm oc}=0.383$ V (+0.303 V) |
+| $V_{\rm oc}$ fixed at the present 0.08 V | FF **85.6%** (+57.6 percentage points) | FF **134.0%**, physically impossible |
+| FF raised to 40% (+12 points) | $V_{\rm oc}=0.171$ V (+0.091 V) | $V_{\rm oc}=0.268$ V (+0.188 V) |
+| FF raised to 50% (+22 points) | $V_{\rm oc}=0.137$ V (+0.057 V) | $V_{\rm oc}=0.214$ V (+0.134 V) |
 
-0.08 Vを維持する場合、1.61%に必要なFF 85.6%は算術上の必要値。300 K、理想係数1の単一ダイオードで直列・並列損失を取り除いた参考計算でも、この電圧でFFは45.0%、PCEは0.847%。この接合モデルでは低い電圧そのものがFFを制約する。
+At 0.08 V, the 85.6% FF required for 1.61% PCE is an arithmetic target. Even a reference calculation at 300 K with a single diode of ideality factor 1 and no series or shunt losses gives only 45.0% FF and 0.847% PCE at this voltage. In this junction model the low voltage itself constrains FF.
 
-![0.80 eVのVocとFFの等効率条件](results/davis-jv/davis_voc_ff_targets.png)
+![Equal-efficiency contours in open-circuit voltage and fill factor for the 0.80 eV cell](results/davis-jv/davis_voc_ff_targets.png)
 
-0.80 eVで、光電流源と接合の損失を固定して $R_s$ だけをゼロにすると、$V_{\rm oc}$ は約0.081–0.082 Vのまま、PCEは標準型で0.533→0.730%、採用型で0.538→0.836%。抵抗の低下で短絡電流とFFも増える条件でも1.61%には届かない。採用型のオーム型シャントだけを除去し、短絡電流を23.5 mA/cm²に保った場合は0.572%。 [電気損失を変えた回路計算](results/davis-jv/electrical_scenarios.csv)
+For 0.80 eV, setting only $R_s$ to zero while holding the photocurrent source and junction losses fixed leaves $V_{\rm oc}$ near 0.081–0.082 V. PCE rises from 0.533% to 0.730% in the standard model and from 0.538% to 0.836% in the selected model. Even with both short-circuit current and FF increasing as resistance falls, PCE remains below 1.61%. Removing only the ohmic shunt from the selected model while keeping the short-circuit current at 23.5 mA/cm² gives 0.572%. [Circuit calculations with altered electrical losses](results/davis-jv/electrical_scenarios.csv)
 
-短絡電流23.5 mA/cm²を保ち、全有効損失電流を一律に減らす設計例では、1.61%に達する損失係数は標準型で元の16.5%、採用型で12.7%。このときの電圧・FFはそれぞれ0.191 V・35.8%、0.182 V・37.7%。2.52%では元の6.76%、4.32%で、0.263 V・40.8%、0.245 V・43.8%。係数は有効損失関数全体を変える仮定であり、フィットした回路を変えると必要な係数も変わる。 [電気損失を変えた回路計算](results/davis-jv/electrical_scenarios.csv)
+In another scenario we held short-circuit current at 23.5 mA/cm² and scaled all effective loss currents uniformly. Reaching 1.61% PCE requires reducing those currents to 16.5% of their initial values in the standard model and 12.7% in the selected model. The resulting voltage and FF are 0.191 V and 35.8% for the standard model and 0.182 V and 37.7% for the selected model. At 2.52% PCE the corresponding loss factors are 6.76% and 4.32%, giving 0.263 V and 40.8% and 0.245 V and 43.8%, respectively. The factors scale the entire effective loss function by assumption, so the required values depend on the fitted circuit. [Circuit calculations with altered electrical losses](results/davis-jv/electrical_scenarios.csv)
 
-電気性能と移動速度を同時に指定した例も計算した。FFを40%に上げ、電圧を0.150 Vにした状態で1.61%を狙うなら、短絡電流26.83 mA/cm²と、生成率50.0%の中央条件で各段約10.9 ps以下が必要。FF 40%、電圧0.250 Vで2.52%を狙うなら、短絡電流25.20 mA/cm²と各段約38.1 ps以下。どちらも目標の電圧・FFを実現した後の必要速度であり、速度の改善からそれらの電気性能を導いた値ではない。 [電圧・FF・速度の組み合わせ](results/davis-jv/joint_targets.csv) · [3ギャップのPCE条件](results/davis-jv/pce_targets.csv)
+We also specified electrical performance and transfer rates jointly. At 40% FF and 0.150 V, reaching 1.61% PCE requires a short-circuit current of 26.83 mA/cm² and a transfer time of at most about 10.9 ps per stage at the central 50.0% generation probability. At 40% FF and 0.250 V, reaching 2.52% PCE requires 25.20 mA/cm² and at most about 38.1 ps per stage. Both calculations assume the target voltage and FF have already been achieved. Faster transfer alone does not establish that either electrical target is attainable. [Joint voltage, FF and rate targets](results/davis-jv/joint_targets.csv) · [PCE conditions for all three gaps](results/davis-jv/pce_targets.csv)
 
-## 確認できた事実、予測、次の測定
+## Measurements, predictions and next experiments
 
-- **実測で確認できた事実。** 0.80 eVはEQEピーク122 ± 3%、3群で最大の短絡電流、最低の電圧・FF・PCE。逆バイアス暗電流も大きい。0.95 eVの公開平均明暗曲線は交差する。これらは電流と最大出力の改善余地が別にあることを示す。 [Davis原著、図2・3・表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [公開データ](https://doi.org/10.17863/CAM.69060)
-- **条件付き予測。** 固定電流なら1.61%、2.52%には電圧×FFがそれぞれ3.06倍、4.79倍必要。どの経路でその積に達するかは、接合損失と光電流の電圧依存に左右される。現在の電圧とFFを保つと、固定光学条件下の最大2対の理想回収でも0.76%。 [PCE目標の計算](results/davis-jv/pce_targets.csv)
-- **次に必要な電気測定。** 同一セルの照度・温度別の暗J–Vと明J–Vを測り、0.80 eVの発電域を数mV刻みで測る。Suns–$V_{\rm oc}$の擬似FFと端子FFを比べ、四端子測定・TLMで接触と膜内抵抗を分ける。面積・周長を振った暗電流または空間分解で、局所漏れと接合全体の損失を切り分ける。ZnO側とPbSe側を一つずつ変更し、再結合の材料依存性を検証する。 [Suns–Vocの原著例](https://www.sintoninstruments.com/wp-content/uploads/sinton-epvsc16-pcd.pdf) · [ZnO/PbSeのTLM原著](https://www.mdpi.com/1996-1944/12/14/2289) · [ZnOの帯裾を制御したPbSeセル](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.201301544)
-- **次に必要な分光測定。** 短絡から最大電力点・開放端まで、同一セルで閾値をまたぐバイアス依存EQEを測る。低フルエンス過渡吸収で初期生成を、受容層の信号や短絡過渡光電流で電荷移動・収集を測る。電荷生成直後と回路に到達した時点の両方を観測すると、追加対を作る段階と、途中で失う段階を区別できる。 [前段の速度モデルと測定例](kinetics-study.md) · [受容層の移動を測った原著例](https://pubmed.ncbi.nlm.nih.gov/22040524/)
+- **Measured results.** The 0.80 eV group has a peak EQE of 122 ± 3%, the highest short-circuit current and the lowest voltage, FF and PCE of the three groups. Its reverse-bias dark current is also large. The published mean light and dark curves cross for 0.95 eV. These observations indicate distinct opportunities to improve current and maximum power. [Davis et al., Figures 2 and 3 and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Public data](https://doi.org/10.17863/CAM.69060)
+- **Conditional predictions.** At fixed current, reaching 1.61% or 2.52% requires multiplying voltage times FF by 3.06 or 4.79, respectively. The route to each product depends on the junction losses and the voltage dependence of the photocurrent. At the present voltage and FF, even ideal collection with at most two pairs yields 0.76% under fixed optical conditions. [PCE target calculations](results/davis-jv/pce_targets.csv)
+- **Electrical measurements.** Measure dark and illuminated J–V on the same cell over a range of temperatures and illumination levels. Use voltage steps of a few mV in the power-generating region of the 0.80 eV cell. Compare the pseudo-FF from Suns–Voc with the terminal FF. Use four-terminal measurements and the transfer length method (TLM) to separate contact and film resistance. Vary area and perimeter in dark-current measurements or use spatially resolved measurements to distinguish local leakage from junction-wide losses. Change the ZnO and PbSe sides one at a time to test how recombination depends on the material. [Suns–Voc study](https://www.sintoninstruments.com/wp-content/uploads/sinton-epvsc16-pcd.pdf) · [ZnO/PbSe TLM study](https://www.mdpi.com/1996-1944/12/14/2289) · [PbSe cells with controlled ZnO tail states](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aenm.201301544)
+- **Spectroscopic measurements.** Measure bias-dependent EQE across the MEG threshold on the same cell at operating points from short circuit through maximum power to open circuit. Use low-fluence transient absorption to probe initial generation and an acceptor-layer signal or short-circuit transient photocurrent to probe transfer and collection. Observing charge both immediately after generation and on arrival in the external circuit would distinguish extra-pair creation from subsequent losses. [Kinetic model and measurement examples](kinetics-study.md) · [Measurement of transfer to an acceptor layer](https://pubmed.ncbi.nlm.nih.gov/22040524/)
 
-## 中学生向けにまとめると
+## A guide for younger readers
 
-太陽電池では、光の粒が材料に吸収されると、ふつうは電気を運べる電子と「電子が抜けた穴」の組が1つできます。エネルギーの大きな光を使うと、1粒で2組以上作れることがあります。これがMEGです。まず理想的な太陽電池を計算し、次に実物のとても小さな粒と細長い棒を比べました。細長い棒の太陽電池では、特定の色の光で100粒当たり約122組分の電気を取り出せました。
+When a solar cell absorbs a particle of light, it usually creates one pair of charge carriers. One is an electron. The other is the hole left behind when the electron moves. A high-energy particle of light can sometimes create two or more pairs. This is called multiple exciton generation, or MEG. We first calculated what an ideal solar cell could do. Then we compared cells made with tiny dots and cells made with thin rods. At one color of light, a cell made with rods collected the charge of about 122 pairs for every 100 particles of light that hit it.
 
-太陽光にはいろいろな色があるので、ある色で電流が大きく増えても、太陽光全体では増え方が小さくなります。作った2組目は、消えてしまう前に取り出す必要もあります。今回調べた棒の太陽電池は、いちばん電流が大きい種類でも、電気を流す力にあたる電圧が低く、電池全体の効率は0.54%でした。計算では、2組目を速く取り出すだけで増える効率は小さく、より高い効率には電流と電圧を両方保てる作り方が必要でした。次は、光を当てた直後に何組できたかと、そのうち何組が電極まで届いたかを、同じ太陽電池で調べます。 [実物の測定](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
+Sunlight contains many colors, so a big current gain at one color can make only a small difference overall. The cell must also collect the second pair before it disappears. Among the rod cells we studied, the type with the highest current had a low voltage, the push that drives the current. It converted only 0.54% of the incoming light energy into electrical energy. Our calculations showed that collecting the second pair faster would raise efficiency only a little. A more efficient cell needs to keep both current and voltage high. The next step is to measure how many pairs form just after light strikes a cell and how many reach the electrodes in that same cell. [Device measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
 
-## 再計算
+## Reproduction
 
 ```powershell
 python -m meg_sim.davis_jv
 ```
 
-数値入力の `davis_jv.csv` はDavisらのUniversity of Cambridge Apollo公開データを長形式に整形し、電流の符号を反転した改変物。改変CSVもCC BY-SA 2.0 UKで提供する。 [データセット](https://doi.org/10.17863/CAM.69060) · [CC BY-SA 2.0 UK](https://creativecommons.org/licenses/by-sa/2.0/uk/) · [実装](meg_sim/davis_jv.py)
+The numerical input `davis_jv.csv` adapts the Davis et al. dataset from the University of Cambridge Apollo repository. We reshaped the data into long format and reversed the current sign. The modified CSV retains the CC BY-SA 2.0 UK license. [Dataset](https://doi.org/10.17863/CAM.69060) · [CC BY-SA 2.0 UK](https://creativecommons.org/licenses/by-sa/2.0/uk/) · [Implementation](meg_sim/davis_jv.py)
 
-3ギャップ・8モデルすべてで、接合電圧と端子電流を元の式に代入した残差、電圧に対する電流の単調性、直列抵抗を除去しても開放電圧が変わらないこと、出力したPCEの目標式を検証した。
+For all three gaps and eight models, we substituted junction voltage and terminal current back into the original equations to check residuals, verified monotonicity of current with voltage, checked that removing series resistance leaves open-circuit voltage unchanged and verified the PCE target equations used in the outputs.

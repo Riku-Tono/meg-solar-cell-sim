@@ -1,79 +1,93 @@
-# PbSe量子ドットとナノロッドのMEG損益分岐
+# When does MEG improve power output in PbSe quantum dots and nanorods?
 
-ASTM AM1.5Gで短絡電流を再積分した。中央条件で、MEG電流が相殺できる開放電圧×フィルファクター（$V_{\rm oc}FF$）の低下は、Semoninの0.72 eV量子ドットで **3.50%**、Davisの0.80 eVナノロッドで **7.28%**。Davis補足図S12の著者データだけで再積分すると、0.80 eVの許容低下は **5.49–11.15%**。どちらの研究も、吸収・単一対輸送・接合を維持してMEGだけを抑制した同ギャップ対照で最大出力を測ってはいない。以下の上限は正味の出力改善に必要な条件である。 [Semonin原著、図1–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis原著、表1・図3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Davis補足資料、表S2](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf)
+We recalculated short-circuit current by integrating the published spectra under ASTM AM1.5G illumination. In the central scenario, extra current from multiple exciton generation (MEG) offsets up to a **3.50%** loss in the product of open-circuit voltage and fill factor ($V_{\rm oc}FF$) for the 0.72 eV quantum dots studied by Semonin et al. The corresponding limit for the 0.80 eV nanorods studied by Davis et al. is **7.28%**. Integrating only the authors' data for Davis Supplementary Figure S12 gives a range of **5.49–11.15%** for the 0.80 eV device. Neither study measured maximum power in a same-gap control that suppressed MEG alone while preserving absorption, single-pair transport and junction properties. The limits below therefore specify conditions for a net power gain. [Semonin et al., Figures 1–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis et al., Table 1 and Figures 3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Davis supplementary information, Table S2](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf)
 
-## 1．原著から取得した入力
+## 1. Inputs from the original studies
 
-**実測**は、原著に報告された測定結果または著者公開の測定系列。**図読取**は、測定曲線の座標を図から復元した値。**推定**は、光学モデル、フィット、または測定からの算出。**仮定**は、今回の比較のために置いた条件。NRはナノロッド、QDは量子ドットを表す。
+**Measured** values are reported measurements or measurement series released by the authors. **Digitized** values come from coordinates read off plotted curves. **Estimates** come from optical models, fits or calculations based on measurements. **Assumptions** specify the conditions for this comparison. NR denotes a nanorod and QD a quantum dot. EQE and IQE denote external and internal quantum efficiency, respectively.
 
-### Semonin et al.（2011）
+### Semonin et al. (2011)
 
-| $E_g$（eV、原著） | EQEピーク | IQEピーク（推定、本文） | 吸収率 $A$、約2.75 eV（モデルの図読取） | $J_{\rm sc}$（mA/cm²） | $V_{\rm oc}$（V） | FF | PCE |
+| Reported $E_g$ (eV) | Peak EQE | Peak IQE (estimate in text) | Absorptance $A$ near 2.75 eV (digitized model) | $J_{\rm sc}$ (mA/cm²) | $V_{\rm oc}$ (V) | FF | PCE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| QD 0.72 | 106 ± 3%（図2Eの実測） | 130% | 77% | 約30.6 | 約0.164 | 約40% | 図1BのJ–Vから約2.0%、同図挿入図の補正後ピークは約2.2% |
-| QD 0.83 | 約91%（図2Cの図読取） | 108% | 74% | — | — | — | — |
-| QD 0.98 | 約78%（図2Aの図読取） | 98% | 76% | 約32.7 | 約0.317 | 約49% | 図1AのJ–Vから約5.0%、本文のスペクトル不整合補正済み最高値は4.5% |
+| QD 0.72 | 106 ± 3% (measured, Figure 2E) | 130% | 77% | ≈30.6 | ≈0.164 | ≈40% | ≈2.0% from the J–V curve in Figure 1B, corrected peak ≈2.2% in the inset |
+| QD 0.83 | ≈91% (digitized, Figure 2C) | 108% | 74% | — | — | — | — |
+| QD 0.98 | ≈78% (digitized, Figure 2A) | 98% | 76% | ≈32.7 | ≈0.317 | ≈49% | ≈5.0% from the J–V curve in Figure 1A, best spectral-mismatch-corrected value of 4.5% in the text |
 
-電気特性は図1の100 mW/cm²でのEDT＋ヒドラジン処理セルの図読取。FFと補正前のPCEは曲線の最大電力点から算出した。図1の電気特性と図2の分光特性には、同一セル・測定日を特定できる対応情報がない。0.83 eVの電気特性は本文・図から取得できなかった。同じ研究者の関連特許図12にある約0.827 eVの処理群ではピーク $V_{\rm oc}$ が約0.16 V（図読取の参考値）。図2Bの0.98 eVのIQE曲線の図読取上限は約94%で、本文の98%と差がある。計算は図2AのEQEと同パネルの吸収率に基づく。吸収率は原著の定義どおり $A_{\rm PbSe}+A_{\rm ZnO}$。例えば0.72 eVの3.445 eVでは、$A$ は約81%、実測反射率は約10%。 [Semonin原著、図1・2、p.1530–1532](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [関連特許、図12](https://patents.google.com/patent/US8685781B2/en)
+We digitized the electrical characteristics of cells treated with EDT and hydrazine from Figure 1 at 100 mW/cm². We calculated FF and uncorrected power conversion efficiency (PCE) at the maximum power point of each curve. The paper does not establish whether the electrical data in Figure 1 and the spectra in Figure 2 correspond to the same cell and measurement date. We could not obtain electrical characteristics for the 0.83 eV device from the text or figures. For context, Figure 12 of a related patent by the same researchers gives a peak $V_{\rm oc}$ of about 0.16 V for a treatment group near 0.827 eV (digitized).
 
-図3Aの近紫外測定では、別の最良デバイスでEQEが反射防止膜なしの107.5 ± 0.6%から、MgF₂膜付きの114 ± 1%になった。周辺試料のギャップは0.71–0.73 eV。積分には全測定域を持つ図2の曲線を用いた。0.72 eVのMEG立ち上がりは本文の目視値で約2.0 eV（約$2.8E_g$）、正規化IQEのモデルフィットでは $(2.61\pm0.03)E_g$（約1.88 eV）。併記された $\eta_{\rm MEG}=0.62\pm0.10$ はそのモデルの係数。0.83、0.98 eV群には同じ規格化閾値を感度計算の仮定として適用した。補足資料は公開当時の案内ページまで確認できた。PDFは取得できず、補足表S1は未確認。図S7を使った著者の電流推定は原著本文p.1533で確認した。 [Semonin原著、図3・式2・p.1533](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [補足資料の案内ページ](https://web.archive.org/web/20120206003911/http://www.sciencemag.org/content/334/6062/1530/suppl/DC1)
+The 0.98 eV IQE curve in Figure 2B peaks near 94% by digitization, compared with 98% in the text. The calculation uses EQE and absorptance from Figure 2A. Following the paper, we define absorptance as $A_{\rm PbSe}+A_{\rm ZnO}$. For example, at a photon energy of 3.445 eV in the 0.72 eV device, $A$ is about 81% and measured reflectance is about 10%. [Semonin et al., Figures 1 and 2, pp. 1530–1532](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Related patent, Figure 12](https://patents.google.com/patent/US8685781B2/en)
 
-### Davis et al.（2015）
+In the near-UV measurements of Figure 3A, another best-performing device had an EQE of 107.5 ± 0.6% without an antireflection coating and 114 ± 1% with an MgF₂ coating. Nearby samples had band gaps of 0.71–0.73 eV. For integration we used the curves in Figure 2, which cover the full measurement range.
 
-| $E_g$（eV、原著） | EQEピーク（実測） | IQEピーク（$1-R$補正 / 光学モデル） | PbSe吸収率 $A$、450 nm（モデル） | $J_{\rm sc}$（mA/cm²） | $V_{\rm oc}$（V） | FF | PCE |
+For the 0.72 eV device, the paper places the visible onset of MEG near 2.0 eV (about $2.8E_g$). A fit to normalized IQE gives $(2.61\pm0.03)E_g$ (about 1.88 eV). The accompanying $\eta_{\rm MEG}=0.62\pm0.10$ is a coefficient of that model. We assumed the same normalized threshold for the 0.83 and 0.98 eV groups in the sensitivity analysis. We located the original landing page for the supplementary materials but could not retrieve the PDF or check Table S1. The current estimate based on Figure S7 appears on p. 1533 of the main paper. [Semonin et al., Figure 3, Equation 2 and p. 1533](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Archived supplementary materials page](https://web.archive.org/web/20120206003911/http://www.sciencemag.org/content/334/6062/1530/suppl/DC1)
+
+### Davis et al. (2015)
+
+| Reported $E_g$ (eV) | Peak EQE (measured) | Peak IQE ($1-R$ correction / optical model) | PbSe absorptance $A$ at 450 nm (model) | $J_{\rm sc}$ (mA/cm²) | $V_{\rm oc}$ (V) | FF | PCE |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | NR 0.80 | 122 ± 3% | 164% / 177% | 88.4% | 23.5 | 0.08 | 28% | 0.54% |
 | NR 0.95 | 113 ± 4% | 158% / 174% | 87.4% | 22.6 | 0.19 | 37% | 1.61% |
 | NR 1.05 | 109 ± 3% | 142% / 144% | 86.4% | 21.0 | 0.29 | 41% | 2.52% |
 
-電気特性は原著表1の各群最高性能セルの実測値。分光EQEは図3の群データ（0.80、0.95 eVは各5セル、1.05 eVは6セル）。IQEのピークは図4の著者公開系列の各最大値で、反射補正には測定した $R$ を、もう一方には移送行列光学モデルのPbSe吸収率を用いている。長波長側の第一励起子ピークに続くIQE低下のため、閾値は一意に決まらない。著者は全群でIQEが100%を超える約 $2.9E_g$ を上限とし、基準IQEを75–80%と置けば $2.5E_g$ 未満、IQEの立ち上がりを全てMEGに帰属させれば約 $2E_g$ としている。 [Davis原著、表1・図3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Davis補足資料、図S4・S9、表S1](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [著者データ](https://doi.org/10.17863/CAM.69060)
+Table 1 of the paper gives measured electrical characteristics for the best-performing cell in each group. The EQE spectra in Figure 3 describe groups of cells (5 each at 0.80 and 0.95 eV, 6 at 1.05 eV). Peak IQEs are the maxima of the authors' data series for Figure 4. The reflectance correction uses measured $R$, and the optical correction uses PbSe absorptance from a transfer-matrix model.
 
-## 2．AM1.5Gでの電流と勝敗マップ
+IQE falls after the first exciton peak at long wavelengths, making the threshold ambiguous. The authors give an upper bound of about $2.9E_g$, where IQE exceeds 100% in all groups. A baseline IQE of 75–80% places the threshold below $2.5E_g$. Attributing the entire rise in IQE to MEG places it near $2E_g$. [Davis et al., Table 1 and Figures 3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Davis supplementary information, Figures S4 and S9 and Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Authors' data](https://doi.org/10.17863/CAM.69060)
 
-放射照度 $S_\lambda$ から $\Phi_\lambda=S_\lambda\lambda/(hc)$ を求め、$J_{\rm total}=q\int\Phi_\lambda\,\mathrm{EQE}(\lambda)\,d\lambda$ を計算した。非MEGの短絡電流を $J_{\rm ref}=J_{\rm total}-\Delta J$ と置く。閾値以上では、短絡時の第1対回収率 $b$ を仮定し、$\Delta\mathrm{EQE}=\max(\mathrm{EQE}-Ab,0)$ を積分した。追加回収数は $\max(\lfloor E/E_g\rfloor-1,0)$ 対に制限した。閾値未満の測定EQEは全て非MEG電流に含めた。 [ASTM G173-03 Global Tilt、NLR](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
+## 2. AM1.5G currents and break-even maps
 
-| デバイス | $J_{\rm total}$（mA/cm²、EQE積分） | $\Delta J$（mA/cm²、中央［範囲］） | 非MEG比の電流増加 $g$（中央） | 勝てる $V_{\rm oc}FF$ 低下率の上限（中央［範囲］） |
+From spectral irradiance $S_\lambda$ we calculated the photon flux $\Phi_\lambda=S_\lambda\lambda/(hc)$ and integrated $J_{\rm total}=q\int\Phi_\lambda\thinspace \mathrm{EQE}(\lambda)\thinspace d\lambda$. The short-circuit current without MEG is $J_{\rm ref}=J_{\rm total}-\Delta J$. At and above the threshold we assumed a short-circuit first-pair collection probability $b$ and integrated the excess $\Delta\mathrm{EQE}=\max(\mathrm{EQE}-Ab,0)$. We limited additional collection to $\max(\lfloor E/E_g\rfloor-1,0)$ pairs. Below the threshold, all measured EQE contributes to the non-MEG reference. [ASTM G173-03 Global Tilt, NLR](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
+
+| Device | $J_{\rm total}$ (mA/cm², integrated EQE) | $\Delta J$ (mA/cm², central [range]) | Current gain $g$ over the non-MEG reference (central) | Break-even loss in $V_{\rm oc}FF$ (central [range]) |
 |---|---:|---:|---:|---:|
-| QD 0.72 | 25.75 | 0.90 ［0.50–1.56］ | 3.62% | 3.50% ［1.95–6.04%］ |
-| QD 0.83 | 20.93 | 0.37 ［0.17–0.76］ | 1.81% | 1.78% ［0.79–3.63%］ |
-| QD 0.98 | 22.18 | 0.09 ［0.01–0.30］ | 0.43% | 0.43% ［0.04–1.37%］ |
-| NR 0.80 | 24.60 | 1.79 ［1.14–3.31］ | 7.85% | 7.28% ［4.63–13.47%］ |
-| NR 0.95 | 21.34 | 1.11 ［0.70–1.96］ | 5.49% | 5.20% ［3.28–9.20%］ |
-| NR 1.05 | 20.76 | 0.66 ［0.29–1.29］ | 3.26% | 3.16% ［1.41–6.22%］ |
+| QD 0.72 | 25.75 | 0.90 [0.50–1.56] | 3.62% | 3.50% [1.95–6.04%] |
+| QD 0.83 | 20.93 | 0.37 [0.17–0.76] | 1.81% | 1.78% [0.79–3.63%] |
+| QD 0.98 | 22.18 | 0.09 [0.01–0.30] | 0.43% | 0.43% [0.04–1.37%] |
+| NR 0.80 | 24.60 | 1.79 [1.14–3.31] | 7.85% | 7.28% [4.63–13.47%] |
+| NR 0.95 | 21.34 | 1.11 [0.70–1.96] | 5.49% | 5.20% [3.28–9.20%] |
+| NR 1.05 | 20.76 | 0.66 [0.29–1.29] | 3.26% | 3.16% [1.41–6.22%] |
 
-感度範囲はQDで $b=0.80,0.85,0.90$ と $r=E_{\rm th}/E_g=2.58,2.61,2.80$、NRで $b=0.80,0.90,1.00$ と $r=2.00,2.50,2.90$ を組み合わせたシナリオの包絡。中央ではそれぞれ $(b,r)=(0.85,2.61),(0.90,2.50)$。NRでは公表された膜厚±10 nmの吸収率系列も感度に含めた。NRの移送行列データの短波長端より先は、測定した $1-R$ で代用した。原著もこの量を分母としたIQEを下限として評価している。シナリオの端点は統計的信頼限界ではない。近紫外・赤外のEQE測定範囲外はゼロとして積分した。NR 0.80で1500 nmから光学ギャップの波長1550 nmへEQEが直線的に下がると仮定すると、通常電流が0.29 mA/cm²増え、中央の損益分岐は7.28%から7.19%になる。 [全シナリオ](results/materials/scenarios.csv) · [測定範囲と感度](results/materials/summary.csv)
+For QDs, the sensitivity range spans combinations of $b=0.80,0.85,0.90$ and $r=E_{\rm th}/E_g=2.58,2.61,2.80$. For NRs, it spans $b=0.80,0.90,1.00$ and $r=2.00,2.50,2.90$. The central settings are $(b,r)=(0.85,2.61),(0.90,2.50)$ for QDs and NRs, respectively. For NRs we also included the published absorptance series for film thickness variations of ±10 nm. At wavelengths shorter than the transfer-matrix data cover, we used measured $1-R$ for the NRs. The original paper also evaluates IQE with this denominator as a lower bound. The endpoints describe the range of scenarios and carry no statistical confidence level.
 
-測定した外部量子効率だけを用い、入射光子1個から第1対の回収は最大1個とすれば、$q\int\Phi_\lambda\max(\mathrm{EQE}-1,0)\,d\lambda$ が追加電流の保守的な下限となる。図2のQD 0.72では約0.009 mA/cm²、NR 0.80、0.95、1.05ではそれぞれ約0.437、0.152、0.043 mA/cm²。QD 0.83、0.98では外部量子効率だけによる下限はゼロ。 [積分結果](results/materials/summary.csv)
+We set EQE to zero outside the measured near-UV and infrared limits. For NR 0.80, a linear decline in EQE from 1500 nm to zero at the optical gap wavelength of 1550 nm would increase the conventional current by 0.29 mA/cm² and shift the central break-even loss from 7.28% to 7.19%. [All scenarios](results/materials/scenarios.csv) · [Measurement ranges and sensitivity](results/materials/summary.csv)
 
-**著者推定との照合。** Semoninの0.72 eVでは基準IQE 85%を使い、原著の約1 mA/cm²・全電流比約4%に対し、今回の吸収率付き積分は0.90 mA/cm²・全電流比3.50%。Davisは非MEG電流を増加率の分母に用いる。著者の補足図S12の寄与スペクトルを直接再積分すると、非MEG時IQEを100%または80%に置いた下表を得る。補足表S2の丸め値と整合する。図S12の積分電流は表1の最高性能セルや表S1の対応セル群平均と区別した。例えば0.80 eVでは、比較順に24.60、23.5、22.6 mA/cm²。 [Semonin原著、p.1533](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis補足資料、図S12・表S1–S2](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Davis著者データ](https://doi.org/10.17863/CAM.69060)
+If at most one first pair can be collected per incident photon, measured EQE alone gives a conservative lower bound on additional current of $q\int\Phi_\lambda\max(\mathrm{EQE}-1,0)\thinspace d\lambda$. This bound is about 0.009 mA/cm² for QD 0.72 in Figure 2 and about 0.437, 0.152 and 0.043 mA/cm² for NR 0.80, 0.95 and 1.05, respectively. For QD 0.83 and 0.98 the EQE-only lower bound is zero. [Integration results](results/materials/summary.csv)
 
-| Davis・著者スペクトル | $\Delta J$（mA/cm²） | 非MEG比の電流増加 | 損益分岐となる $V_{\rm oc}FF$ 低下率 |
+**Comparison with the authors' estimates.** For the 0.72 eV Semonin device, we used a baseline IQE of 85%. Including absorptance in the integral gives 0.90 mA/cm², or 3.50% of total current, compared with about 1 mA/cm² and 4% in the paper. Davis et al. use the non-MEG current as the denominator for current gain. Direct integration of the contribution spectra in Supplementary Figure S12 gives the following ranges for non-MEG IQEs of 100% and 80%, consistent with the rounded values in Table S2. The current integrated from Figure S12, the best cell in Table 1 and the corresponding group mean in Table S1 are distinct quantities. For the 0.80 eV device they are 24.60, 23.5 and 22.6 mA/cm², respectively. [Semonin et al., p. 1533](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis supplementary information, Figure S12 and Tables S1–S2](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Davis data](https://doi.org/10.17863/CAM.69060)
+
+| Davis spectra | $\Delta J$ (mA/cm²) | Current gain over non-MEG reference | Break-even loss in $V_{\rm oc}FF$ |
 |---|---:|---:|---:|
 | NR 0.80 | 1.35–2.74 | 5.81–12.55% | 5.49–11.15% |
 | NR 0.95 | 0.91–1.97 | 4.47–10.17% | 4.28–9.24% |
 | NR 1.05 | 0.34–1.00 | 1.68–5.07% | 1.65–4.82% |
 
-定義は $g=\Delta J/J_{\rm ref}$、$\delta=1-(V_{\rm oc}FF)_{\rm MEG}/(V_{\rm oc}FF)_{\rm ref}$。最大出力の相対変化は $(1+g)(1-\delta)-1$。同点の低下率は $\delta_*=g/(1+g)=\Delta J/J_{\rm total}$ で、これを下回ると正味の出力増加となる。Semonin図1の同ギャップ0.72 eVのEDTのみの処理では約12.1 mA/cm²、0.037 V、FF 25%、PCE 0.12%（図読取・算出）。ヒドラジン追加処理により $V_{\rm oc}FF$ は約9.5から65 mVへ変化する。しかし処理は接触・抵抗・回収も変え、EDTのみでもMEGは抑制にとどまる。Davis補足図S5の配位子や酸化物などの比較も複数の特性を変える。上表は $\delta_*$ を推定し、実セルの $\delta$ は1、2.5、5、10%の仮定で評価した。 [Semonin原著、図1・p.1531](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis補足資料、図S5](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [損失別の計算表](results/materials/targets.csv)
+Define $g=\Delta J/J_{\rm ref}$ and $`\delta=1-(V_{\rm oc}FF)_{\rm MEG}/(V_{\rm oc}FF)_{\rm ref}`$. Maximum power changes by a fraction $(1+g)(1-\delta)-1$. The break-even loss is $\delta_{\ast}=g/(1+g)=\Delta J/J_{\rm total}$. Smaller losses yield a net power gain.
 
-![各ギャップのMEG勝敗マップ](results/materials/material_threshold_vs_loss.png)
+For the same 0.72 eV gap, the EDT-only treatment in Semonin Figure 1 gives about 12.1 mA/cm², 0.037 V, 25% FF and 0.12% PCE (digitized and calculated). Adding hydrazine changes $V_{\rm oc}FF$ from about 9.5 to 65 mV. The treatment also changes the contacts, resistance and collection, and EDT alone only partially suppresses MEG. The comparisons of ligands, oxides and other factors in Davis Supplementary Figure S5 also change multiple properties. The tables above estimate $\delta_{\ast}$. To explore the unknown device loss $\delta$, we assumed values of 1, 2.5, 5 and 10%. [Semonin et al., Figure 1 and p. 1531](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis supplementary information, Figure S5](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Results by assumed loss](results/materials/targets.csv)
 
-青線は各バンドギャップで従来の完全吸収・第1対完全回収モデルを再計算した同点境界。上に行くほど仮定した $V_{\rm oc}FF$ の低下が大きく、境界の下側でMEGが有利。橙の点は実スペクトルを積分した中央条件。矩形は閾値と許容損失を別々に射影した感度範囲の外枠で、矩形内の全ての組み合わせが実現するわけではない。橙の曲線は中央条件での積分電流に合わせたランプモデルで、吸収と第1対電流を固定して閾値だけを動かしたもの。 [閾値ごとの数表](results/materials/boundaries.csv)
+![MEG break-even maps for each band gap](results/materials/material_threshold_vs_loss.png)
 
-## 3．生成確率と追加対回収率の同定
+The blue line shows the break-even boundary recalculated at each band gap for the original model with complete absorption and first-pair collection. The assumed loss in $V_{\rm oc}FF$ increases upward. MEG improves power below the boundary. Orange dots mark the central scenarios from integration of the device spectra. Each rectangle spans the separate sensitivity ranges for threshold and tolerable loss. Some combinations inside the rectangle may be unattainable. The orange curves use a ramp calibrated to the central integrated current and vary only the threshold, holding absorption and first-pair current fixed. [Values by threshold](results/materials/boundaries.csv)
 
-$2E_g\le E<3E_g$ で第1対の回収がMEGの有無によらないと仮定すると、短絡スペクトルが与えるのは $\mathrm{IQE}=c_1+p_2c_2$。ここで $p_2$ は第2対の生成確率、$c_2$ は第2対を生成した場合の条件付き回収率。閾値未満はIQEを第1対回収の推定に使える。閾値以上は $c_1$ の外挿を条件に積 $x=p_2c_2$ が決まり、個別には $x\le p_2,c_2\le1$ と双曲線 $c_2=x/p_2$ を拘束できる。$E\ge3E_g$ では観測される過剰分は回収された追加対数の平均 $\sum_{k\ge2}\Pr(N\ge k)c_k$。例えばQD 0.72の3.445 eVで、IQE約1.30と第1対0.85から見積もる過剰分は約0.45対/吸収光子。このエネルギーは $4E_g$ を超える。 [Semonin原著、図2–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis原著、図4–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
+## 3. Identifying generation and collection probabilities
 
-Semonin図3CとDavis図5・S11の溶液分光は、そこで測った別試料の生成収率を拘束する。例えばDavisの収録データでは、訂正後のCunninghamの溶液収率は約$2.5E_g$で約1.09対/吸収光子。最大2対に限れば、その溶液での第2対の生成確率は約9%。デバイスと同じ膜の $p_2$ を与える測定はなく、薄膜と溶液の生成収率を割り算して回収率を推定すると試料形態を混同する。独立測定の例として、Gaoらは別の0.69 eV QD膜を3.1 eVで励起し、初期過渡電流からEDT＋ヒドラジン膜の生成収率を約1.48対/吸収光子と推定している。この値は対象の完成セルの校正には移していない。 [Davis補足資料、図S11](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Cunninghamらの訂正](https://doi.org/10.1021/nl401525k) · [Gaoら、図4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/)
+For $2E_g\le E\lt 3E_g$, assume that MEG leaves first-pair collection unchanged. The short-circuit spectrum then gives $\mathrm{IQE}=c_1+p_2c_2$, where $p_2$ is the probability of generating a second pair and $c_2$ is its collection probability conditional on generation. Below the threshold we can estimate first-pair collection from IQE. Above it, extrapolating $c_1$ determines the product $x=p_2c_2$. The individual parameters satisfy $x\le p_2,c_2\le1$ and lie on the hyperbola $c_2=x/p_2$ for positive $p_2$. At $E\ge3E_g$ the measured excess is the mean number of additional collected pairs $\sum_{k\ge2}\Pr(N\ge k)c_k$. For example, for QD 0.72 at 3.445 eV, an IQE of about 1.30 and first-pair collection of 0.85 imply an excess of about 0.45 pairs per absorbed photon. This photon energy exceeds $4E_g$. [Semonin et al., Figures 2–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Davis et al., Figures 4–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
 
-![生成確率と追加対回収率の積が許す範囲](results/materials/material_generation_vs_collection.png)
+The solution spectroscopy in Semonin Figure 3C and Davis Figures 5 and S11 constrains the generation yields of the separate samples measured in solution. For example, the corrected Cunningham solution yield in the Davis dataset is about 1.09 pairs per absorbed photon near $2.5E_g$. If two pairs are the maximum, the second-pair generation probability in that solution is about 9%. No measurement provides $p_2$ for the same film used in the device. Estimating collection by taking a ratio of thin-film and solution yields would conflate the sample geometries.
 
-図の橙の曲線は $x_{\rm eq}=\Delta J/(q\int_{E\ge E_{\rm th}} A\Phi_\lambda d\lambda)$ と等しい積を持つ最大2対の等価パラメータ。橙の帯は感度範囲。破線は中央の閾値・吸収条件でその積が相殺できる $V_{\rm oc}FF$ 低下率。多対の寄与は等価積に織り込まれるため、軸上の値と局所の生成確率は区別する。実際に2対までであれば、吸収光子束で重み付けした $p_2$ と、さらに $p_2$ を掛けて重み付けした条件付き $c_2$ の積が $x_{\rm eq}$ になる。 [等価積と包絡の数表](results/materials/summary.csv)
+As an example of an independent measurement, Gao et al. excited a different 0.69 eV QD film at 3.1 eV and used the initial transient current to estimate a generation yield of about 1.48 pairs per absorbed photon in the EDT and hydrazine film. We did not use this value to calibrate the completed cells studied here. [Davis supplementary information, Figure S11](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Cunningham et al. correction](https://doi.org/10.1021/nl401525k) · [Gao et al., Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/)
 
-## 4．一定確率とエネルギー依存モデル
+![Generation and collection probabilities consistent with the inferred product](results/materials/material_generation_vs_collection.png)
 
-従来モデルは閾値以上で $p_2=0.70$、$c_2=0.50$ とし、ギャップ以上の完全吸収と第1対完全回収を仮定する。実デバイスの吸収率に変えても、一定の積35%では全6試料で中央のスペクトル積分を上回る。吸収を揃えて形状の効果を見るため、3.2–3.4 eVの吸収光子束で重み付けした回収過剰分 $x_a$ を、閾値上で一定とする場合と、閾値から直線的に上がり3.30 eVで $x_a$ になる場合も比較した。ランプの上限は追加1対とした。太陽光で重み付けした実測由来の過剰分は別列に示す。
+The orange curves show equivalent two-pair model parameters whose product equals $x_{\rm eq}=\Delta J/(q\int_{E\ge E_{\rm th}} A\Phi_\lambda d\lambda)$. Orange bands show the sensitivity range. Dashed lines give the loss in $V_{\rm oc}FF$ that each product can offset at the central threshold and absorption settings. The equivalent product includes contributions from higher multiplicities, so the horizontal axis need not give a local generation probability. If at most two pairs are generated, $x_{\rm eq}$ equals the product of the mean $p_2$ weighted by absorbed photon flux and the mean conditional $c_2$ weighted by that flux times $p_2$. [Equivalent products and ranges](results/materials/summary.csv)
 
-| デバイス | 35%一定・完全吸収 | 35%一定・セル吸収 | 近UVで合わせた一定 | 同じ近UVで合わせたランプ | 分光入力・中央 |
+## 4. Constant and energy-dependent probabilities
+
+The original model sets $p_2=0.70$ and $c_2=0.50$ at and above the threshold, with complete above-gap absorption and first-pair collection. Even with device-specific absorptance, this constant product of 35% gives more current than the central spectral estimate for all six samples.
+
+To isolate the effect of spectral shape at matched absorption, we calculated the excess collection $x_a$ weighted by absorbed photon flux over 3.2–3.4 eV. One model holds the excess constant at $x_a$ above the threshold. A second model uses a linear ramp from zero at the threshold to $x_a$ at 3.30 eV, capped at one extra pair. The last column gives the solar-weighted excess from measured spectra.
+
+| Device | Constant 35%, full absorption | Constant 35%, device absorption | Constant, near-UV fit | Ramp, same near-UV fit | Spectral input, central |
 |---|---:|---:|---:|---:|---:|
 | QD 0.72 | 6.12 | 4.89 | 5.28 | 1.89 | 0.90 |
 | QD 0.83 | 3.93 | 3.03 | 1.61 | 0.59 | 0.37 |
@@ -82,32 +96,34 @@ Semonin図3CとDavis図5・S11の溶液分光は、そこで測った別試料�
 | NR 0.95 | 2.74 | 2.22 | 4.21 | 1.64 | 1.11 |
 | NR 1.05 | 1.67 | 1.28 | 1.76 | 0.78 | 0.66 |
 
-単位は全て追加電流 mA/cm²。近UVで合わせた一定モデルは同じ点に合わせたランプの2.3–2.8倍の追加電流を予測する。QD 0.72とNR 0.80では、ランプでも分光積分のそれぞれ約2.1倍と1.8倍。閾値近くの回収スペクトルを測る意義が大きい。損益分岐の閾値を下げる以下の計算では、近紫外で合わせたランプとは別に、中央の積分電流に一致するよう勾配を校正した。 [モデル比較の数表](results/materials/summary.csv)
+All entries give additional current in mA/cm². The constant model calibrated in the near UV predicts 2.3–2.8 times as much additional current as the ramp calibrated there. Even the ramp gives about 2.1 and 1.8 times the integrated spectral results for QD 0.72 and NR 0.80, respectively. This discrepancy highlights the value of measuring the collection spectrum near the threshold. For the threshold reductions below we recalibrated the ramp slope to match the central integrated current. [Model comparison](results/materials/summary.csv)
 
-## 5．正味の発電改善に必要な変更量
+## 5. Changes needed for a net power gain
 
-中央条件で $V_{\rm oc}FF$ の低下を5%と仮定した。回収電流だけで相殺する条件は $\Delta J>J_{\rm ref}\delta/(1-\delta)$。表の目標は同点の値で、勝つにはわずかに超える必要がある。閾値移動の列では、中央の分光積分に合わせたランプの傾き、吸収、通常電流を固定している。
+Assume a 5% loss in $V_{\rm oc}FF$ under the central conditions. For collected current alone to offset the loss and increase power, $\Delta J\gt J_{\rm ref}\delta/(1-\delta)$. The tabulated current and product targets give equality. A gain requires exceeding them. The threshold calculation fixes the ramp slope calibrated to the central spectral integral, absorption and conventional current.
 
-| デバイス | 追加MEG電流の不足（mA/cm²） | 閾値と吸収を固定した等価積の現在値 → 目標 | 電流を固定した場合に許容する $V_{\rm oc}FF$ 低下 | 閾値だけで同点にする条件 |
+| Device | Additional MEG current shortfall (mA/cm²) | Equivalent product at fixed threshold and absorption, current → target | Allowable $V_{\rm oc}FF$ loss at fixed current | Effect of varying only the threshold |
 |---|---:|---:|---:|---|
-| QD 0.72 | 0.41（現状の1.45倍が必要） | 6.45% → 9.37% | 3.50%未満（1.50ポイント超の改善） | $2.61E_g\to2.33E_g$ 以下、約0.20 eV低下 |
-| QD 0.83 | 0.71（2.90倍） | 4.30% → 12.48% | 1.78%未満（3.22ポイント超） | $2E_g$ で約1.03 mA/cm²、必要量1.08に届かない |
-| QD 0.98 | 1.07（12.30倍） | 2.39% → 29.37% | 0.43%未満（4.57ポイント超） | $2E_g$ で約0.43 mA/cm²、必要量1.16に届かない |
-| NR 0.80 | 中央では余裕0.59 | 14.63% → 9.81% | 7.28%未満 | 中央の $2.50E_g$ で勝つ |
-| NR 0.95 | 中央では余裕0.045 | 17.48% → 16.77% | 5.20%未満 | 中央の $2.50E_g$ で勝つ |
-| NR 1.05 | 0.40（1.61倍） | 17.94% → 28.98% | 3.16%未満（1.84ポイント超） | $2.50E_g\to2.35E_g$ 以下、約0.15 eV低下 |
+| QD 0.72 | 0.41 (requires 1.45× current value) | 6.45% → 9.37% | Below 3.50% (improvement >1.50 percentage points) | $2.61E_g\to2.33E_g$ or lower, a decrease of about 0.20 eV |
+| QD 0.83 | 0.71 (2.90×) | 4.30% → 12.48% | Below 1.78% (>3.22 points) | At $2E_g$, about 1.03 mA/cm² falls short of the required 1.08 |
+| QD 0.98 | 1.07 (12.30×) | 2.39% → 29.37% | Below 0.43% (>4.57 points) | At $2E_g$, about 0.43 mA/cm² falls short of the required 1.16 |
+| NR 0.80 | Surplus of 0.59 in the central case | 14.63% → 9.81% | Below 7.28% | Net gain at the central $2.50E_g$ |
+| NR 0.95 | Surplus of 0.045 in the central case | 17.48% → 16.77% | Below 5.20% | Net gain at the central $2.50E_g$ |
+| NR 1.05 | 0.40 (1.61×) | 17.94% → 28.98% | Below 3.16% (>1.84 points) | $2.50E_g\to2.35E_g$ or lower, a decrease of about 0.15 eV |
 
-生成側の等価値が独立測定で70%と分かった場合に必要な追加対回収率は、表の目標積を0.70で割る。例えばQD 0.72で13.4%、NR 1.05で41.4%。回収側が既知なら同様に必要な生成側を求められる。QD 0.83と0.98では、閾値だけを下げても中央条件の5%損失を補えない。閾値直後の生成または回収の立ち上がりを強めるか、電圧・FF低下を抑える必要がある。Davisは特に0.80 eVでZnOの裾状態とPbSe膜のトラップによる漏れや再結合を指摘している。 [Davis原著、図2とデバイス特性](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [生成率を指定した場合の数表](results/materials/targets.csv)
+If an independent measurement gives an equivalent generation probability of 70%, divide the target product by 0.70 to obtain the required extra-pair collection probability. Examples are 13.4% for QD 0.72 and 41.4% for NR 1.05. A known collection probability likewise gives a generation target. For QD 0.83 and 0.98, lowering the threshold alone cannot offset a 5% loss in the central case. Generation or collection must rise more steeply just above the threshold, or the voltage and FF loss must fall. Davis et al. discuss leakage and recombination associated with ZnO tail states and traps in the PbSe film, particularly for the 0.80 eV device. [Davis et al., Figure 2 and device characteristics](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) · [Targets for a specified generation probability](results/materials/targets.csv)
 
-5%低下では今回の感度範囲でQD 0.83と0.98が全て負、QD 0.72と全NRは符号が仮定で変わる。Davisの著者スペクトルの2条件に限定すると、NR 0.80は両条件で正、NR 0.95は条件で符号が変わり、NR 1.05は両条件で負になる。10%低下の中央条件では全て負。NR 0.80でも追加電流を0.74 mA/cm²増やす（1.42倍）、閾値を $2.28E_g$ まで約0.17 eV下げる、または $V_{\rm oc}FF$ の低下を7.28%未満へ抑える必要がある。 [損失別の中央値と範囲](results/materials/targets.csv)
+At 5% loss, QD 0.83 and 0.98 show a net power decrease throughout the sensitivity range. For QD 0.72 and all NRs, the sign depends on the assumptions. Restricting the comparison to the two cases from the Davis contribution spectra gives a gain in both cases for NR 0.80, opposite signs for NR 0.95 and a loss in both cases for NR 1.05.
 
-## データと再計算
+At 10% loss all central scenarios yield lower power. Even NR 0.80 would need an extra 0.74 mA/cm² of MEG current (1.42× the current value), a threshold reduction of about 0.17 eV to $2.28E_g$, or a loss of less than 7.28% in $V_{\rm oc}FF$. [Central values and ranges by loss](results/materials/targets.csv)
+
+## Data and reproduction
 
 ```powershell
 python -m meg_sim.materials
 python -m meg_sim --verify-only
 ```
 
-- QDの入力は図2のベクトル図から、各パネルの軸目盛を校正して復元した。EQEは赤い誤差棒の中心、吸収率・反射率・IQEは各曲線の座標。EQEだけが記録される端部の光学欄は空欄。 [図読取入力](data/materials/semonin.csv) · [Semonin原著](https://bdt.semi.ac.cn/download/0.95155851241439.pdf)
-- NRの入力はDavisらのUniversity of Cambridge Apollo公開データを著者の公称波長で照合し、割合とeVに単位換算したデータ。波長は350–1500 nm、5 nm刻み。PbSeモデル吸収率の短波長端は0.80と0.95 eV群で375 nm、1.05 eV群で405 nm。入力CSVの改変部分も同じCC BY-SA 2.0 UKで提供する。 [改変した入力](data/materials/davis.csv) · [著者データ](https://doi.org/10.17863/CAM.69060) · [CC BY-SA 2.0 UK](https://creativecommons.org/licenses/by-sa/2.0/uk/)
-- 0.25 nmから0.125 nmへ積分の補助格子を細分すると、6系列の中央電流の差は最大0.001 mA/cm²未満。分光の測定域、光学補正、非MEG基準の選択による差の方が大きい。 [積分の収束確認](results/materials/integration_checks.csv) · [入力と結果の集約](results/materials/summary.csv)
+- We digitized the QD inputs from the vector graphics in Figure 2 after calibrating the axes of each panel. EQE comes from the centers of the red error bars. Absorptance, reflectance and IQE come from coordinates on the respective curves. Optical fields are blank where only EQE is available at the edges of the range. [Digitized inputs](data/materials/semonin.csv) · [Semonin et al.](https://bdt.semi.ac.cn/download/0.95155851241439.pdf)
+- We matched the NR inputs in the Davis et al. University of Cambridge Apollo dataset by nominal wavelength and converted the values to fractions and eV. Wavelengths run from 350 to 1500 nm in 5 nm steps. The PbSe absorptance model starts at 375 nm for the 0.80 and 0.95 eV groups and at 405 nm for the 1.05 eV group. The modified parts of the input CSV retain the CC BY-SA 2.0 UK license. [Modified inputs](data/materials/davis.csv) · [Authors' data](https://doi.org/10.17863/CAM.69060) · [CC BY-SA 2.0 UK](https://creativecommons.org/licenses/by-sa/2.0/uk/)
+- Refining the auxiliary integration grid from 0.25 nm to 0.125 nm changes central currents by less than 0.001 mA/cm² across all six series. The spectral measurement range, optical correction and choice of non-MEG baseline have larger effects. [Integration convergence](results/materials/integration_checks.csv) · [Inputs and results](results/materials/summary.csv)

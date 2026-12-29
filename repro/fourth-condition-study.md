@@ -1,86 +1,92 @@
-# 0.80 eV PbSeナノロッド／ZnOの残存PCE損失と第四条件
+# Residual PCE losses and a fourth criterion for 0.80 eV PbSe nanorod/ZnO cells
 
-前回の三条件を全720モデルで満たした均質8設計、機能分離104設計を再評価した。第四条件は、同じ光学・材料・回路でMEGの有無を比較し、各々の最大電力点から求めたPCE増分が**全720モデルで+0.10ポイント以上**になること。三条件は、同じ内部電圧で指数型順方向損失を半減、第2移動50 ps以下、初期MEG生成確率が処理前以上。前回の720モデルを固定した。 [界面構造の比較](interface-architecture-study.md) · [720モデルの設定](results/interface-map/scenarios.csv)
+The [interface architecture study](interface-architecture-study.md) identified 8 uniform and 104 function-separated designs that met three criteria in all [720 model scenarios](results/interface-map/scenarios.csv). Each design halved exponential forward loss at the same internal voltage, kept the second transfer time at or below 50 ps, and maintained or increased the initial MEG generation probability relative to the untreated cell. This study keeps the same scenarios and adds a fourth criterion. Switching on MEG must increase power conversion efficiency (PCE) by **at least 0.10 percentage points (pp) in every scenario**. Each comparison fixes the optics, material and circuit, then finds the maximum power point (MPP) separately with and without MEG.
 
-**現在の112設計では第四条件を満たさない。** 最大の下限は均質+0.0803、機能分離+0.0789ポイント。生成確率、一次光電流源、回路を固定して二段回収を100%にしても、それぞれ+0.09570、+0.09524ポイントが上限となる。第2移動と中間状態の消滅が速度論で最大の損失だが、これを解消した後も、生成される追加対の数と、低い動作電圧で電力に変換できる量が残る。 [動作点と上限](results/fourth-condition/retention_sweep.csv)
+**None of the 112 designs met the fourth criterion.** The best minimum gains were +0.0803 pp for uniform interfaces and +0.0789 pp for function-separated interfaces. Even perfect two-stage collection raised these limits only to +0.09570 and +0.09524 pp with generation probability, primary photocurrent source and circuit held fixed. Second transfer and intermediate-state decay account for the largest kinetic losses. Eliminating them still leaves two constraints, the number of extra pairs generated and how much power the cell can deliver at its low operating voltage. [Operating points and upper bounds](results/fourth-condition/retention_sweep.csv)
 
-![最大電力点での回収の感度と律速モデルでの速度過程別PCE損失](results/fourth-condition/fourth_condition_robustness.png)
+![Sensitivity to collection at maximum power and PCE losses by kinetic process in the limiting scenario](results/fourth-condition/fourth_condition_robustness.png)
 
-## 短絡回収と最大電力点での回収
+## Collection at short circuit and maximum power
 
-前回の光学・速度モデルで得た短絡の二段回収確率を $C_{sc}$ とする。既存の短絡電流の定義に従い、酸化物による追加直列抵抗を入れる前の端子換算電流を内部光電流源に戻した。これにより回収がバイアスに依存しない極限で、112設計すべての前回の最小利得、律速モデル、追加短絡電流が再現される。
+Let $C_{sc}$ denote the short-circuit two-stage collection probability from the optical and kinetic models. To preserve the earlier short-circuit convention, the calculation converts the terminal-equivalent current back to an internal photocurrent source before adding the oxide series resistance. In the bias-independent limit, this reproduces the earlier minimum gain, limiting scenario and extra short-circuit current for all 112 designs.
 
-最大電力点での未測定の回収には、MEG追加源だけに $C(u)=C_{sc}[1-\beta(u-u_{sc})]$ を置いた。$u$ は接合内部電圧、$u_{sc}$ はMEGありの端子短絡時の内部電圧。$\beta=0,1,2$ V⁻¹は、そこから内部電圧が100 mV上がったときの回収維持率100、90、80%に対応する。実際の最大電力点での維持率は、ケースごとの内部電圧から求めた。一次光電流源と初期生成確率を固定し、MEGあり・なしで別々に最大電力点を最適化した。三条件の第2移動は前回の短絡側の定義で評価した。この感度モデルから、最大電力点における個々の移動時定数は同定できない。 [動作点の計算](meg_sim/fourth_condition.py) · [代表設計の720ケース](results/fourth-condition/representative_720_cases.csv)
+Collection at maximum power has not been measured for this device. The sensitivity model applies $C(u)=C_{sc}[1-\beta(u-u_{sc})]$ only to the extra MEG source. Here $u$ is internal junction voltage and $u_{sc}$ is its value at terminal short circuit with MEG on. Values of $\beta=0,1,2$ V⁻¹ retain 100%, 90% and 80% of collection, respectively, after a 100 mV rise in internal voltage. The actual retention at the MPP follows from the voltage in each case. The primary photocurrent source and initial generation probability stay fixed while the MEG-on and MEG-off operating points are optimized separately. The second-transfer criterion retains its short-circuit definition. This sensitivity model cannot identify individual transfer times at maximum power. [Operating-point calculation](meg_sim/fourth_condition.py) · [All 720 cases for representative designs](results/fourth-condition/representative_720_cases.csv)
 
-| 固定設計と仮想回収条件 | 短絡／最大電力点の内部回収率 | 短絡／負荷時の端子追加電流 | MEGのPCE増分 |
+| Fixed design and assumed collection | Internal collection, short circuit / MPP | Extra terminal current, short circuit / under load | MEG gain in PCE |
 | --- | ---: | ---: | ---: |
-| 均質868、内部回収一定 | 87.5%／87.5% | 1.394／1.155 mA/cm² | +0.08032 pp |
-| 均質868、100 mVで90%維持 | 87.5%／82.9% | 1.394／1.095 mA/cm² | +0.07608 pp |
-| 機能分離2888、内部回収一定 | 82.9%／82.9% | 1.300／1.077 mA/cm² | +0.07887 pp |
-| 機能分離2888、100 mVで90%維持 | 82.9%／78.2% | 1.300／1.017 mA/cm² | +0.07442 pp |
+| Uniform 868, constant internal collection | 87.5% / 87.5% | 1.394 / 1.155 mA/cm² | +0.08032 pp |
+| Uniform 868, 90% retained per 100 mV | 87.5% / 82.9% | 1.394 / 1.095 mA/cm² | +0.07608 pp |
+| Function-separated 2888, constant internal collection | 82.9% / 82.9% | 1.300 / 1.077 mA/cm² | +0.07887 pp |
+| Function-separated 2888, 90% retained per 100 mV | 82.9% / 78.2% | 1.300 / 1.017 mA/cm² | +0.07442 pp |
 
-表は同じ各設計の律速モデル253。負荷時の追加電流はMEGありの最大電力点と**同じ端子電圧**でMEGなしの電流を引いた値。内部回収一定でも、差分電流に伴う直列抵抗の内部電圧降下と指数型順方向電流の増加で、端子に出る追加電流が短絡より約17%少ない。90%感度では内部回収自体にも追加低下がある。DavisのEQEは短絡測定で、白色背景光を変えた結果から最大電力点でのMEG回収は決まらない。ZnO／PbS量子ドットでは短絡から最大電力点までのEQE測定で、順方向バイアスによる通常電荷の回収低下が見られる。PbSe量子ドットの横型光導電素子では、試された電界範囲で初期増倍収率がほぼ一定でも配位子によって回収が変わる。90・80%は対象接合の実測値を移植した値ではない。 [Davisら](https://doi.org/10.1038/ncomms9259) · [Ouelletteら](https://doi.org/10.1002/adfm.201908200) · [Gaoら](https://doi.org/10.1038/ncomms9185)
+Scenario 253 limits both designs. The extra current under load is the MEG-on current at its MPP minus the MEG-off current at **the same terminal voltage**. Even with constant internal collection, the extra current reaching the terminals falls by about 17% relative to short circuit. The current increment increases both the internal voltage drop across the series resistance and the exponential forward current. In the 90% sensitivity case, internal collection also falls.
 
-| 内部100 mVでの回収維持率 | 均質の最大下限 | 機能分離の最大下限 | 短絡回収100%にした上限、均質／機能分離 |
+Davis measured EQE at short circuit. Varying the white background light leaves MEG collection at maximum power undetermined. Measurements from short circuit to maximum power in ZnO/PbS quantum-dot cells show reduced conventional charge collection under forward bias. In lateral PbSe quantum-dot photoconductors, collection depends on the ligand even when the initial multiplication yield is nearly constant over the tested field range. The 90% and 80% cases are assumptions for the target junction. [Davis et al.](https://doi.org/10.1038/ncomms9259) · [Ouellette et al.](https://doi.org/10.1002/adfm.201908200) · [Gao et al.](https://doi.org/10.1038/ncomms9185)
+
+| Retention after a 100 mV internal rise | Best minimum, uniform | Best minimum, function-separated | Upper bound at perfect short-circuit collection, uniform / function-separated |
 | --- | ---: | ---: | ---: |
-| 100% | +0.08032 pp | +0.07887 pp | +0.09570／+0.09524 pp |
-| 90% | +0.07608 pp | +0.07442 pp | +0.09033／+0.08985 pp |
-| 80% | +0.07186 pp | +0.07022 pp | +0.08501／+0.08450 pp |
+| 100% | +0.08032 pp | +0.07887 pp | +0.09570 / +0.09524 pp |
+| 90% | +0.07608 pp | +0.07442 pp | +0.09033 / +0.08985 pp |
+| 80% | +0.07186 pp | +0.07022 pp | +0.08501 / +0.08450 pp |
 
-各欄は設計ごとに720モデルの最小値を取ってから、対象構造内で最大化した値。最後の列も、理想回収に変更して全720の最小値を取り直した。生成、一次光電流源、回路を固定した条件付き上限で、全出力が既存の電圧フィット範囲内。さらに生成まで100%にした光子予算上の上限は、回収のバイアス低下なしで+0.4233／+0.4209ポイント。このモデルでは、第四条件の未達は光子予算そのものの限界よりも、実際に仮定した生成、回収、接合電力変換の組合せで決まる。 [個別設計の上限](results/fourth-condition/retention_sweep.csv)
+Each entry takes the minimum over 720 scenarios for each design, then maximizes across designs within the architecture. The last column repeats the entire minimization with ideal short-circuit collection. These upper bounds fix generation, the primary photocurrent source and the circuit. All outputs stay within the fitted voltage ranges. With 100% generation as well and no bias-induced loss of collection, the photon budget allows +0.4233 / +0.4209 pp. The assumed combination of generation, collection and junction power conversion therefore explains the shortfall. [Bounds for individual designs](results/fourth-condition/retention_sweep.csv)
 
-## 追加対を失う過程と電気的変換
+## Where extra pairs are lost and how much power reaches the terminals
 
-全112設計の元の律速はモデル253。閾値2.9 $E_g$、短絡EQEの小さい追加成分、早期障壁、順方向損失が残りやすい接合、0.40 Vフィット、浅い帯裾の共有条件が重なる。閾値以上の吸収光子は7.07 mA/cm²相当で、処理後の初期生成確率のモデル値は22.52%。回収前の追加対は約1.59 mA/cm²相当となる。 [構成モデル253](results/interface-map/scenarios.csv) · [校正光学量](results/interface-map/calibrations.csv)
+Scenario 253 originally limited all 112 designs. It combines a $2.9E_g$ threshold, a small extra short-circuit EQE component, an early barrier, a junction with persistent forward loss, the 0.40 V fit and a shared shallow band tail. Absorbed photons above threshold correspond to 7.07 mA/cm². The modeled post-treatment initial generation probability is 22.52%, giving about 1.59 mA/cm² in extra pairs before collection. [Scenario 253](results/interface-map/scenarios.csv) · [Calibrated optical quantities](results/interface-map/calibrations.csv)
 
-| 回収の損失要因 | 均質868のPCE換算 | 機能分離2888のPCE換算 |
+| Source of collection loss | PCE equivalent, uniform 868 | PCE equivalent, function-separated 2888 |
 | --- | ---: | ---: |
-| 有限の第1移動時間 | 0.00170 pp | 0.00190 pp |
-| 有限の第2移動時間 | 0.00409 pp | 0.00610 pp |
-| 中性二励起子のAuger | 0.00146 pp | 0.00164 pp |
-| 第1移動後の中間状態消滅 | 0.00374 pp | 0.00556 pp |
-| PbSe側捕獲 | 0.00054 pp | 0.00071 pp |
-| 酸化物側捕獲 | 0 | 0.00006 pp |
-| PbSeへの逆移動 | 0 | 0.00039 pp |
-| 回収損失の合計 | 0.01152 pp | 0.01637 pp |
+| Finite first transfer time | 0.00170 pp | 0.00190 pp |
+| Finite second transfer time | 0.00409 pp | 0.00610 pp |
+| Neutral biexciton Auger decay | 0.00146 pp | 0.00164 pp |
+| Intermediate-state decay after the first transfer | 0.00374 pp | 0.00556 pp |
+| Trapping in PbSe | 0.00054 pp | 0.00071 pp |
+| Trapping in the oxide | 0 | 0.00006 pp |
+| Back transfer to PbSe | 0 | 0.00039 pp |
+| Total collection loss | 0.01152 pp | 0.01637 pp |
 
-各過程を除く全順序の限界効果を平均して二段回収率の損失を配分し、実回収と理想回収のPCE差で換算した。第2移動と中間状態消滅が同じ競合を共有するため、個別に除いたときの改善幅をそのまま足すと重複する。実際の消滅先をたどる計算でも、初期二励起子のうち中間状態消滅は7.94%と11.59%、第1段の中性Augerは3.32%と3.85%、酸化物捕獲は機能分離例で二段合計0.061%。逆移動はPbSeでの再滞在を増やす経路で、帰還そのものに消滅を割り当てていない。均質モデルには明示的な酸化物滞在状態がない。 [112設計の律速と損失配分](results/fourth-condition/limiting_cases.csv)
+The calculation averages each process's marginal effect over all orders of removal, then scales the shares of two-stage collection loss by the PCE difference between modeled and ideal collection. Second transfer and intermediate-state decay compete directly. Adding the gains from removing each in isolation would double count their shared effect.
 
-端子の増分 $\Delta(J_{sc}V_{oc}FF)$ も別に配分した。均質868では $J_{sc}$ が+0.05467、$V_{oc}$ が+0.02529、FFが+0.00037ポイント。機能分離2888では順に+0.05411、+0.02433、+0.00044ポイント。これはMEGによって端子量が変わる内訳。既存のFFが約0.31、最大電力点が70〜74 mVにとどまる影響は、以下の回路改善の反実仮想で調べた。 [端子量の配分](results/fourth-condition/limiting_cases.csv)
+Tracking where the initial biexcitons actually decay gives intermediate-state losses of 7.94% and 11.59% and first-stage neutral Auger losses of 3.32% and 3.85%. In the function-separated example, oxide trapping accounts for 0.061% across both stages. Back transfer increases residence time in PbSe. No decay is assigned to the return event itself. The uniform model has no explicit oxide residence state. [Limiting cases and loss attribution for all 112 designs](results/fourth-condition/limiting_cases.csv)
 
-律速モデルだけでなく、各回収感度で第四条件を下回ったすべての設計・モデル組にも同じ配分を適用した。内部回収が一定なら、均質522組と機能分離10,369組が未達。理想回収だけで救えるのは、それぞれ278組と3,062組だった。100 mVで80%維持の感度では、未達878組と14,175組のうち227組と2,760組まで減る。各設計に少なくとも一つは残る未達モデルが、全720での成立を妨げる。 [未達組すべての損失分布](results/fourth-condition/all_failure_attribution.csv)
+A separate decomposition of $\Delta(J_{sc}V_{oc}FF)$ assigns +0.05467, +0.02529 and +0.00037 pp to $J_{sc}$, $V_{oc}$ and FF for uniform design 868. The corresponding contributions for function-separated design 2888 are +0.05411, +0.02433 and +0.00044 pp. These values describe how MEG changes the terminal quantities. The circuit scenarios below test the effect of the existing FF near 0.31 and MPP voltages of only 70–74 mV. [Terminal contributions](results/fourth-condition/limiting_cases.csv)
 
-## 三条件を維持する改善量
+The same attribution covers every design–scenario pair that missed the fourth criterion at each collection sensitivity. With constant internal collection, 522 uniform and 10,369 function-separated pairs fell short. Perfect collection alone brought 278 and 3,062 of them, respectively, up to the target. At 80% retention per 100 mV, only 227 of 878 and 2,760 of 14,175 failures recovered. At least one scenario still failed for every design. [Loss distributions across all failures](results/fourth-condition/all_failure_attribution.csv)
 
-一つの固定設計に対して、720モデルすべてに共通の改善率を適用した。17の改善経路について、元の状態から各経路で設定した最大改善まで5点で調べ、同時達成が現れた区間を二分法で絞った。各試行で短絡と最大電力点を解き直し、順方向損失、第2移動、初期生成の三条件と電圧フィット範囲も再確認した。表は構造ごとの最小改善量で、改善項目によって最良設計は異なる。 [各経路・設計の逆算](results/fourth-condition/inverse_interventions.csv) · [到達設計数の集計](results/fourth-condition/inverse_summary.csv)
+## Improvements that preserve the first three criteria
 
-| 改善経路 | 内部回収が一定、均質／機能分離 | 100 mVで90%維持、均質／機能分離 | 100 mVで80%維持、均質／機能分離 |
+Each test applies a common improvement to one fixed design across all 720 scenarios. For each of 17 interventions, the search samples five points from the original state to the specified maximum improvement and bisects the interval where all criteria first hold together. Each trial solves for short circuit and maximum power again, then rechecks forward loss, second transfer, initial generation and the fitted voltage range. The table reports the smallest improvement for each architecture. Different interventions can select different designs. [Inverse calculations by intervention and design](results/fourth-condition/inverse_interventions.csv) · [Counts of successful designs](results/fourth-condition/inverse_summary.csv)
+
+| Intervention | Constant collection, uniform / function-separated | 90% per 100 mV, uniform / function-separated | 80% per 100 mV, uniform / function-separated |
 | --- | ---: | ---: | ---: |
-| 初期MEG生成速度 $k_M$ の倍率、冷却とホット流出固定 | **1.34／1.37倍** | 1.44／1.49倍 | 1.57／1.62倍 |
-| 総直列抵抗 $R_s$ の削減率 | 47.8%／52.3% | 62.3%／67.0% | 79.6%／83.1% |
-| 順方向係数の残留床より上の部分の削減率 | 43.5%／48.2% | 55.4%／60.1% | 69.1%／72.0% |
-| 総直列抵抗と順方向係数の床より上の部分を同じ割合で削減 | **各24.3%／各26.9%** | 各31.9%／各34.8% | 各41.4%／各43.8% |
+| Multiply initial MEG generation rate $k_M$ at fixed cooling and hot-carrier escape | **1.34× / 1.37×** | 1.44× / 1.49× | 1.57× / 1.62× |
+| Reduce total series resistance $R_s$ | 47.8% / 52.3% | 62.3% / 67.0% | 79.6% / 83.1% |
+| Reduce the part of the forward coefficient above its residual floor | 43.5% / 48.2% | 55.4% / 60.1% | 69.1% / 72.0% |
+| Reduce total series resistance and the above-floor forward coefficient by the same fraction | **24.3% / 26.9% each** | 31.9% / 34.8% each | 41.4% / 43.8% each |
 
-生成速度だけを変える経路は、3種類の回収感度すべてで均質8設計、機能分離104設計に成立点がある。上表の最小改善で、律速モデルの初期生成確率22.52%は、内部回収一定なら27.99%／28.50%、90%維持なら29.54%／30.20%、80%維持なら31.27%／31.99%になる。生成確率が飽和するため、生成速度の倍率と確率の倍率は異なる。初期生成を固定して短絡回収を逆算すると、内部回収一定でも必要回収率は最良の設定で104.46%／104.96%となる。 [生成と回収の逆算](results/fourth-condition/retention_sweep.csv) · [改善経路別の合格数](results/fourth-condition/inverse_summary.csv)
+Changing only the generation rate yields a solution for all 8 uniform and 104 function-separated designs at each sensitivity. At the minimum improvements above, the limiting scenario's initial generation probability rises from 22.52% to 27.99% / 28.50% for constant collection, 29.54% / 30.20% at 90% retention and 31.27% / 31.99% at 80%. Saturation makes the probability multiplier smaller than the rate multiplier. With initial generation fixed, even the best case with bias-independent collection would require 104.46% / 104.96% short-circuit collection. [Inverse generation and collection calculations](results/fourth-condition/retention_sweep.csv) · [Pass counts by intervention](results/fourth-condition/inverse_summary.csv)
 
-動作電圧とFFは、順方向枝や抵抗を変化させた結果として求めた。内部回収一定の共同改善では、均質868の律速モデルで $R_s$ が1.300→0.984 Ω·cm²、MEGありの $V_{oc}$ が128.3→139.0 mV、FFが0.309→0.329。機能分離1376で $R_s$ は1.355→0.990 Ω·cm²、$V_{oc}$ は129.1→140.9 mV、FFは0.309→0.331となった。既存の半減条件に対する最大順方向損失は、それぞれ35.2%と32.8%まで下がる。別の算術診断で他の端子量を固定しMEGあり・なしに同じ値を足すと、元の均質868と機能分離2888では、電圧だけで+45.4／+51.5 mV、FFだけで+0.076／+0.084が必要だった。これは電圧とFFを独立に制御できるという物性モデルを意味しない。 [物性閾値と端子量](results/fourth-condition/inverse_interventions.csv) · [算術診断](results/fourth-condition/limiting_cases.csv)
+Operating voltage and FF follow from changes to the forward branch and resistances. With constant internal collection, the joint improvement in the limiting scenario for uniform design 868 lowers $R_s$ from 1.300 to 0.984 Ω·cm², raises MEG-on $V_{oc}$ from 128.3 to 139.0 mV and increases FF from 0.309 to 0.329. For function-separated design 1376, $R_s$ falls from 1.355 to 0.990 Ω·cm², $V_{oc}$ rises from 129.1 to 140.9 mV and FF increases from 0.309 to 0.331. The maximum forward-loss fractions under the original halving criterion fall to 35.2% and 32.8%, respectively.
 
-### 独立に動かせると仮定した量と連動する量
+A separate arithmetic diagnostic adds the same increment to one terminal quantity with MEG on and off, holding the others fixed. Original designs 868 and 2888 would need +45.4 / +51.5 mV from voltage alone or +0.076 / +0.084 from FF alone. This calculation leaves the physical feasibility of independent voltage and FF control open. [Material thresholds and terminal quantities](results/fourth-condition/inverse_interventions.csv) · [Arithmetic diagnostic](results/fourth-condition/limiting_cases.csv)
 
-- **第2移動と中間状態の寿命。** 回収率には両者の競合が入る。片方を理想化すると、もう一方を改善する余地は小さくなる。内部回収一定で第2局所移動だけを瞬時にした最大下限は+0.09191／+0.09092ポイント。中間状態消滅をゼロにした場合は+0.08997／+0.08984ポイント。酸化物捕獲や逆移動を個別に除いても、機能分離型の最大下限は+0.07893、+0.08001ポイントだった。そのほか、並列リークをゼロとしても+0.08448／+0.08326ポイント。 [理想化の上限](results/fourth-condition/inverse_summary.csv)
-- **接触結合とホット電子。** 局所の第1・第2移動を同時に高速化すると、前回の生成モデルではホット流出も増える。両移動の障壁前時間を1/4にしながらホット流出係数を同率で下げ、その流出速度を維持する仮想経路でも、一次光電流源の変化まで含めた最大下限は+0.09321／+0.09113ポイント。生成まで含む接触の改良には別の自由度が必要になる。 [接触改善の感度](results/fourth-condition/inverse_summary.csv)
-- **欠陥密度、帯裾、勾配。** 界面活性だけを25%下げると、浅い帯裾を共有するケースで移動も変わるため、三条件を全720で維持する設計は均質4/8、機能分離88/104に減る。膜と界面の活性を両方25%下げ、三条件を保つ設計に限定しても最大下限は+0.08792／+0.08605ポイント。勾配幅を25%縮めると機能分離98/104が三条件を維持する。障壁を薄くすることで脱出は速くなり得るが、再結合経路への遮蔽も弱まる。 [連動させた材料の感度](results/fourth-condition/linked_alternatives.csv)
+### Independent and coupled changes
 
-## 実測範囲と仮想改善の境界
+- **Second transfer and intermediate lifetime.** The two processes compete, so making one ideal reduces the benefit of improving the other. With constant internal collection, instantaneous local second transfer yields best minimum gains of +0.09191 / +0.09092 pp. Eliminating intermediate decay yields +0.08997 / +0.08984 pp. Removing oxide trapping or back transfer individually yields +0.07893 or +0.08001 pp for the function-separated architecture. Eliminating shunt leakage gives +0.08448 / +0.08326 pp. [Bounds from idealized changes](results/fourth-condition/inverse_summary.csv)
+- **Contact coupling and hot electrons.** Faster first and second local transfers also increase hot-carrier escape in the generation model. A hypothetical intervention cuts both pre-barrier times to 1/4 and reduces the hot-escape coefficient by the same factor to maintain the escape rate. Including the change in the primary photocurrent source gives best minimum gains of +0.09321 / +0.09113 pp. Improving generation through the contact would require another independently adjustable property. [Contact sensitivity](results/fourth-condition/inverse_summary.csv)
+- **Defects, band tails and grading.** Reducing interface activity alone by 25% also changes transfer when the shallow band tail is shared. Only 4/8 uniform and 88/104 function-separated designs then retain the three criteria across all 720 scenarios. A 25% reduction in both film and interface activity yields best minimum gains of +0.08792 / +0.08605 pp among designs retaining all three criteria. Narrowing the graded region by 25% preserves those criteria in 98/104 function-separated designs. A thinner barrier can accelerate escape while weakening protection against recombination. [Coupled material changes](results/fourth-condition/linked_alternatives.csv)
 
-| 物性 | 一次論文が支持する範囲 | 計算で仮定した範囲 |
+## Experimental evidence and hypothetical improvements
+
+| Property | Evidence from primary studies | Assumptions in these calculations |
 | --- | --- | --- |
-| 中性Augerと中間状態 | 分散PbSeナノロッドの中性二励起子寿命は約220〜434 ps。電子添加した0.76 eV PbSe量子ドットでは負トリオンが約360 psと推定された。対象で第1電子を移した後の正トリオンとは荷電状態が異なる。 [Padilhaら](https://doi.org/10.1021/nl304426y) · [PbSe量子ドットの化学ドーピング](https://doi.org/10.1038/srep02004) | 中性220〜434 ps、中間状態100〜300 psを引き継いだ。中間状態率はAugerを含み得る有効消滅率。無限寿命、瞬時移動は物理的上限の診断。 |
-| 捕獲、逆移動と負荷時回収 | 動作中のPbS量子ドットセルで深い捕獲状態の占有は約0.1〜10 ns。ZnO／PbS接触では双方向の電子移動、近縁セルでは負荷時の回収低下が観測されている。 [Bakulinら](https://doi.org/10.1021/nn403190s) · [ZnO接触の双方向移動](https://doi.org/10.1038/ncomms3272) · [Ouelletteら](https://doi.org/10.1002/adfm.201908200) | 酸化物捕獲率、逆移動率、100 mVで80〜100%のMEG回収維持は仮定。未達の主因順位は、採用した捕獲・逆移動の尺度の範囲で成立する。 |
-| MEG生成と回路改善 | 近縁PbSe量子ドットでは配位子処理で初期MEG収率が増減する。Mg添加による酸化物の帯端調整で別バンドギャップのPbSe量子ドットセルの $V_{oc}$ が上がった例がある。 [Beardら](https://doi.org/10.1021/nl803600v) · [Hoyeら](https://doi.org/10.1002/aenm.201301544) | ここで求めた生成速度倍率、順方向枝の削減、総直列抵抗削減は独立に指定した反実仮想。同じ0.80 eV接合で三条件を維持してこれらを達成した実測は未確認。 |
+| Neutral Auger decay and intermediate state | Neutral biexciton lifetimes in dispersed PbSe nanorods are about 220–434 ps. An estimate for negative trions in electron-doped 0.76 eV PbSe quantum dots is about 360 ps. The positive trion left after the first electron transfer in the target device has a different charge state. [Padilha et al.](https://doi.org/10.1021/nl304426y) · [Chemical doping of PbSe quantum dots](https://doi.org/10.1038/srep02004) | The model retains 220–434 ps for neutral biexcitons and 100–300 ps for the intermediate state. Its effective decay rate can include Auger decay. Infinite lifetime and instantaneous transfer test limiting cases. |
+| Trapping, back transfer and collection under load | Deep-trap occupation in operating PbS quantum-dot cells lasts about 0.1–10 ns. Experiments show bidirectional electron transfer at ZnO/PbS contacts and reduced collection under load in related cells. [Bakulin et al.](https://doi.org/10.1021/nn403190s) · [Bidirectional transfer at ZnO contacts](https://doi.org/10.1038/ncomms3272) · [Ouellette et al.](https://doi.org/10.1002/adfm.201908200) | Oxide trapping, back transfer and 80–100% retention of MEG collection per 100 mV are assumptions. The ranking of loss processes depends on the adopted ranges of trapping and back-transfer rates. |
+| MEG generation and circuit improvements | Ligand treatments can raise or lower the initial MEG yield in related PbSe quantum dots. Mg doping shifted the oxide band edge and increased $V_{oc}$ in PbSe quantum-dot cells with a different gap. [Beard et al.](https://doi.org/10.1021/nl803600v) · [Hoye et al.](https://doi.org/10.1002/aenm.201301544) | Generation-rate multipliers and reductions in the forward branch and total series resistance are independent hypothetical changes. Their simultaneous realization on the same 0.80 eV junction while preserving the first three criteria remains unverified. |
 
-現行物性での支配要因は、**第2移動と中間状態消滅による回収不足に、有限の生成電流と低い電力変換が重なること**。機能分離は前回の三条件の成立範囲を広げた。第四条件を見極めるには、同じ接合で短絡と最大電力点のMEG由来追加電流を測り、ドナー・酸化物側の過渡応答と対応させる必要がある。今回のバイアス感度は一次回収や個々の速度の電圧依存を同定しておらず、現実の負荷時回収がモデルの範囲外にある可能性は残る。
+With the modeled properties, **competition between second transfer and intermediate decay limits collection, while finite generation and low electrical conversion further limit power**. Functional separation expanded the range of designs meeting the first three criteria. Testing the fourth requires measurements of extra MEG current at short circuit and maximum power on the same junction, linked to transient responses on the donor and oxide sides. The sensitivity analysis leaves the voltage dependence of primary collection and individual rates undetermined. Actual collection under load could lie outside the modeled range.
 
-## 再計算
+## Reproduction
 
-`meg` で `py -3.14 -m meg_sim.fourth_condition` または依存パッケージが入った環境から `python -m meg_sim.fourth_condition`。既存のDavisフィットと `meg_sim.interface_architecture` の設計表を使う。 [計算コード](meg_sim/fourth_condition.py) · [数値検証](results/fourth-condition/validation.csv)
+From the directory containing `meg_sim/` and `requirements.txt`, run `python -m meg_sim.fourth_condition` with the dependencies installed. On Windows with the dependencies installed for Python 3.14, the equivalent command is `py -3.14 -m meg_sim.fourth_condition`. It uses the Davis fits and the design table from `meg_sim.interface_architecture`. [Source code](meg_sim/fourth_condition.py) · [Numerical checks](results/fourth-condition/validation.csv)

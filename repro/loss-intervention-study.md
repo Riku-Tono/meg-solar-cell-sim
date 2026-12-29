@@ -1,90 +1,90 @@
-# 公開実験データによる0.80 eV PbSeナノロッドセルの損失診断と仮想改質
+# Diagnosing losses and simulating treatments for a 0.80 eV PbSe nanorod cell using published data
 
-公開データを用い、Davisの0.80 eVセルの暗・明J–V、同論文の材料対照、別研究の改質前後の測定をつないだ。実測で最もはっきりしているのは、**短絡電流は十分大きいが、開放電圧が低く、電力を取り出せる電圧範囲が狭い**こと。回路の比較では有効な順方向接合損失を減らす効果が大きく、材料候補はZnO伝導帯の裾状態と、PbSe膜・界面でのトラップや再結合。J–Vだけでは両者を分離できない。 [Davis原著](https://www.nature.com/articles/ncomms9259.pdf) · [著者公開データ](https://doi.org/10.17863/CAM.69060)
+We combine the dark and illuminated J–V curves of the 0.80 eV Davis cell with material comparisons in the same paper and before-and-after measurements from other studies. The clearest experimental finding is that **the cell delivers substantial short-circuit current, but its low open-circuit voltage leaves a narrow voltage range for generating power**. In the circuit comparisons, reducing effective forward junction loss has the largest effect. Possible sources include ZnO conduction-band tail states and trapping or recombination in the PbSe film and at its interfaces. J–V data alone cannot separate these contributions. [Davis et al.](https://www.nature.com/articles/ncomms9259.pdf) · [Authors' data](https://doi.org/10.17863/CAM.69060)
 
-## 1．どの損失が0.80 eVセルを制約するか
+## 1. Which losses limit the 0.80 eV cell?
 
-| 区分 | 観測・計算 | 絞り込めること |
+| Evidence | Observation or calculation | Interpretation |
 | --- | --- | --- |
-| **実測** | 表1の最高セルは $J_{\rm sc}=23.5$ mA/cm²、$V_{\rm oc}=80$ mV、FF 28%、PCE 0.54%。平均曲線の −0.10 V暗電流の絶対値は0.80 eVで11.21、0.95 eVで0.00060、1.05 eVで0.671 mA/cm²。 | 0.80 eVで大きな漏れ・低電圧が共存する。逆バイアス電流から、発電域のオーム漏れ、ダイオード再結合、接触の各寄与は分けられない。 |
-| **フィットによる推定** | 0.80 eVの保留電圧加重RMSEは、明暗で同じ接合を使う標準回路で1.245、明暗別の有効接合で0.113 mA/cm²。高順方向の端子微分抵抗は約1 Ωcm²だが、標準回路の並列導電率はフィット窓でほぼ0から15.1 mA/cm²/Vへ変わる。 | 明時の電流輸送・接合を独立に表す必要がある。暗曲線との差を純粋な電荷回収とみなすと、電圧降下と明時の有効損失も混ざる。 |
-| **回路内の反事実** | 4フィットの基準PCEは0.530–0.541%。直列抵抗をゼロにして光源を保つと **0.730–0.836%**。オーム型並列枝をゼロにして端子短絡電流を保つと **0.533–0.579%**。順方向の有効損失全体を10分の1にして同じ短絡電流を保つと **1.795–2.091%**。 | 合成した有効な順方向損失が最大のレバー。直列・接触損失は寄与するが、単独除去時にも開放電圧は約81 mV。並列枝単独の除去はこの回路群では小さい。比較の固定条件は表中の通り。 |
+| **Measurements** | The best cell in Table 1 had $J_{\rm sc}=23.5$ mA/cm², $V_{\rm oc}=80$ mV, a fill factor (FF) of 28% and a power conversion efficiency (PCE) of 0.54%. At −0.10 V, the mean curves give dark current magnitudes of 11.21, 0.00060 and 0.671 mA/cm² for 0.80, 0.95 and 1.05 eV, respectively. | Large leakage and low voltage coexist at 0.80 eV. Reverse-bias current cannot distinguish ohmic leakage, diode recombination and contact contributions in the power-generating region. |
+| **Fit estimates** | At 0.80 eV the weighted RMSE on held-out voltages is 1.245 mA/cm² for the standard circuit with a common junction in light and dark, versus 0.113 mA/cm² with separate effective junctions. The terminal differential resistance at high forward bias is about 1 Ω cm². The fitted shunt conductance of the standard circuit varies from nearly zero to 15.1 mA/cm²/V with the fit window. | The model needs a separate description of transport and junction behavior under illumination. Interpreting the light–dark difference entirely as charge collection would conflate collection with voltage drops and effective losses under illumination. |
+| **Circuit counterfactuals** | Baseline PCE ranges from 0.530 to 0.541% across four fits. Removing series resistance at fixed internal photocurrent gives **0.730–0.836%**. Removing the ohmic shunt at fixed terminal short-circuit current gives **0.533–0.579%**. Reducing all effective forward losses by a factor of 10 at the same short-circuit current gives **1.795–2.091%**. | Combined effective forward losses offer the largest potential improvement under the stated constraints. Series and contact losses matter, but removing them alone leaves open-circuit voltage near 81 mV. Removing only the shunt has little effect in this set of circuits. |
 
-0.80 eVの明暗差は −0.10→+0.10 Vで27.19→21.62 mA/cm²。0.95 eVでは+0.20 Vで明電流が暗電流を下回る。共有の単調ダイオードに一定の正の光生成だけを足すモデルでは後者を説明できない。Davisが指摘するZnO帯裾とPbSe表面トラップはいずれも候補であり、界面選択性や接触障壁を含む明時の輸送変化も候補に残る。 [端子観測値](results/loss-interventions/loss_observables.csv) · [電圧点ごとの明暗差](results/loss-interventions/loss_current_points.csv) · [係数プロファイル](results/loss-interventions/loss_fit_profiles.csv) · [損失別の仮想試験](results/loss-interventions/loss_counterfactuals.csv) · [既存のJ–V解析](davis-jv-study.md)
+For the 0.80 eV cell, the light–dark current difference falls from 27.19 to 21.62 mA/cm² as voltage rises from −0.10 to +0.10 V. For the 0.95 eV cell, the illuminated current falls below the dark current at +0.20 V. A shared monotonic diode with only a constant positive photogeneration term cannot explain the latter observation. Both the ZnO band tails and the PbSe surface traps suggested by Davis et al. remain plausible. Illumination may also change transport through interface selectivity or contact barriers. [Terminal observables](results/loss-interventions/loss_observables.csv) · [Light–dark differences by voltage](results/loss-interventions/loss_current_points.csv) · [Parameter profiles](results/loss-interventions/loss_fit_profiles.csv) · [Counterfactuals by loss mechanism](results/loss-interventions/loss_counterfactuals.csv) · [J–V analysis](davis-jv-study.md)
 
-### Davis自身の実験対照
+### Experimental controls in Davis et al.
 
-公開点列からPCHIPで求めた指標。実測点の間を補間した値で、独立試料の統計は公開されていない。
+We used PCHIP interpolation between the published measurement points to estimate the following quantities. Statistics for independent samples were unavailable.
 
-| 補足図 | 変更 | $J_{\rm sc}$（mA/cm²） | $V_{\rm oc}$（mV） | FF | PCE |
+| Supplementary figure | Change | $J_{\rm sc}$ (mA/cm²) | $V_{\rm oc}$ (mV) | FF | PCE |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 5a、1.05 eV、ZnO | BDT → EDT＋ヒドラジン | 15.67 → 20.99 | 356 → 292 | 29.1 → 41.0% | 1.624 → 2.515% |
-| 5b、1.05 eV、EDT＋ヒドラジン | ZnO → TiO₂ | 20.99 → 11.91 | 292 → 355 | 41.0 → 26.6% | 2.515 → 1.124% |
-| 5c、キャプション上0.91 eV | 旧合成 → 改良合成、CdCl₂処理前まで | 7.86 → 10.36 | 316 → 315 | 25.1 → 25.0% | 0.622 → 0.816% |
+| 5a, 1.05 eV, ZnO | BDT → EDT plus hydrazine | 15.67 → 20.99 | 356 → 292 | 29.1 → 41.0% | 1.624 → 2.515% |
+| 5b, 1.05 eV, EDT plus hydrazine | ZnO → TiO₂ | 20.99 → 11.91 | 292 → 355 | 41.0 → 26.6% | 2.515 → 1.124% |
+| 5c, 0.91 eV according to the caption | Earlier → improved synthesis, before CdCl₂ treatment | 7.86 → 10.36 | 316 → 315 | 25.1 → 25.0% | 0.622 → 0.816% |
 
-5bではZnO→TiO₂で −0.10 Vの逆暗電流が0.6711→0.0161 mA/cm²と約97.6%減るが、電流とFFが落ちてPCEも減る。公開アーカイブには、5bのTiO₂と5cの最終CdCl₂条件で、明暗各41点が完全に一致する来歴上の不整合がある。5cの最終値はCdCl₂の独立した効果の算定から除き、5bからの移植は後述のストレス比較に限った。Davisの対象セルには既に合成時CdCl₂、膜のEDT、最上層ヒドラジンが使われている。 [補足資料の図5](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [補間結果](results/loss-interventions/davis_si5_metrics.csv) · [公開系列の重複検証](results/loss-interventions/davis_si5_duplicates.csv)
+In Figure 5b, replacing ZnO with TiO₂ reduces the reverse dark current at −0.10 V by about 97.6%, from 0.6711 to 0.0161 mA/cm². Both short-circuit current and FF decline, so PCE falls too. The public archive contains a provenance inconsistency. The TiO₂ condition in 5b and the final CdCl₂ condition in 5c have identical values at all 41 light and all 41 dark points. We exclude the final values in 5c when estimating the independent effect of CdCl₂ and use the change in 5b only in a stress test below. The Davis cell studied here already used CdCl₂ during synthesis, EDT on the film and hydrazine on the top layer. [Supplementary Figure 5](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms9259/MediaObjects/41467_2015_BFncomms9259_MOESM1318_ESM.pdf) · [Interpolated metrics](results/loss-interventions/davis_si5_metrics.csv) · [Duplicate series check](results/loss-interventions/davis_si5_duplicates.csv)
 
-## 2．改質の定量データ
+## 2. Quantitative evidence for treatments
 
-| 実験論文と試料 | 報告された介入と測定値 | 仮想実験での扱い |
+| Study and sample | Reported intervention and measurements | Use in the simulation |
 | --- | --- | --- |
-| **He 2023**、PbSe量子ドット、PbS正孔層 | ゾルゲルZnO → 化学浴で調製したF/Cl処理ZnO。図5cの $J_{\rm sc}$ 25.8→26.9 mA/cm²、$V_{\rm oc}$ 553→569 mV、FF 64.4→65.6%、PCE 9.18→10.04%。帯整合と欠陥状態の変化も調べた。 | +16 mVと電流・FF比を移植。フッ素単独の因果効果や2段抽出時間への換算は未同定。 [Heら、図5c](https://link.springer.com/content/pdf/10.1007/s12200-023-00082-3.pdf) |
-| **Hoye 2014**、1.43 eV PbSe量子ドット、ZnMgO | Mg比0→0.21でUPSと光学から推定した酸化物伝導帯端は−3.70→−3.55 eV。最高効率曲線は18→22 mA/cm²、408→482 mV、FF 31→35%、PCE 2.3→3.7%。Mg比0.42では平均電圧約600 mVまで上がるが、平均光電流は図読取で約11 mA/cm²に落ちる。 | 0.21の端子改善 +74 mVと電流・FF比を移植。帯端の移動と端子電圧の変化は別の量。高Mg側の結果は輸送が悪化し得る根拠に用いた。 [Hoyeら、図1・2](https://d-nb.info/1277644675/34) |
-| **Kolay 2025**、TiO₂／1.00 eV PbSeロッド／1.40 eV PbSeドット | NR配位子のみBDT→EDT。表2平均の6.87→12.28 mA/cm²、270→440 mV、FF 29.29→31.11%、PCE 0.52→1.69%。さらにQD側もEDTにすると15.40 mA/cm²に増える一方、310 mVに低下。 | B→Cの変化を改質余地の大きい類例として使用。DavisにEDTを新規導入する効果には相当しない。 [Kolayら、表2](https://doi.org/10.1002/admi.202500127) |
-| **Marshall 2015**、0.88 eV PbSe量子ドット／TiO₂ | EDT膜を作った後のCd塩処理で少なくとも約100 mVの開放電圧改善。KCl/InCl₃の21→27 mA/cm²は別の対照。長いCdCl₂処理で電流とFFが低下する例もある。 | **電圧だけ+100 mV**の比較。電流変化をゼロに固定したことは仮定。既に合成時CdCl₂処理済みのロッドへの追加効果は未測定。 [Marshallら、図1・2](https://doi.org/10.1021/acs.jpclett.5b01214) |
+| **He 2023**, PbSe quantum dots with a PbS hole transport layer | Sol–gel ZnO → F/Cl-treated ZnO prepared by chemical bath deposition. Figure 5c gives $J_{\rm sc}$ of 25.8 → 26.9 mA/cm², $V_{\rm oc}$ of 553 → 569 mV, FF of 64.4 → 65.6% and PCE of 9.18 → 10.04%. The study also examined band alignment and defect states. | We apply the +16 mV change and the current and FF ratios. The effect of fluorine alone and the corresponding two-step extraction times remain unidentified. [He et al., Figure 5c](https://link.springer.com/content/pdf/10.1007/s12200-023-00082-3.pdf) |
+| **Hoye 2014**, 1.43 eV PbSe quantum dots with ZnMgO | Raising the Mg fraction from 0 to 0.21 shifted the oxide conduction-band edge estimated from UPS and optical data from −3.70 to −3.55 eV. The best-efficiency curves give 18 → 22 mA/cm², 408 → 482 mV, FF of 31 → 35% and PCE of 2.3 → 3.7%. At an Mg fraction of 0.42, mean voltage rises to about 600 mV, while mean photocurrent falls to about 11 mA/cm² as read from the figure. | We apply the +74 mV terminal voltage gain and the current and FF ratios at 0.21. The band-edge shift and terminal voltage change are distinct quantities. The high-Mg results provide evidence of possible transport degradation. [Hoye et al., Figures 1 and 2](https://d-nb.info/1277644675/34) |
+| **Kolay 2025**, TiO₂ / 1.00 eV PbSe nanorods / 1.40 eV PbSe quantum dots | Changing only the nanorod (NR) ligand from BDT to EDT gives Table 2 means of 6.87 → 12.28 mA/cm², 270 → 440 mV, FF of 29.29 → 31.11% and PCE of 0.52 → 1.69%. Switching the quantum dots to EDT as well raises current to 15.40 mA/cm² but lowers voltage to 310 mV. | The change from B to C represents a related system with substantial room for improvement. The Davis cell already uses EDT. [Kolay et al., Table 2](https://doi.org/10.1002/admi.202500127) |
+| **Marshall 2015**, 0.88 eV PbSe quantum dots with TiO₂ | Cd salt treatment after forming the EDT film increased open-circuit voltage by at least about 100 mV. The 21 → 27 mA/cm² change with KCl/InCl₃ comes from a separate comparison. Prolonged CdCl₂ treatment reduced current and FF in some cases. | We test a **+100 mV voltage change alone**, assuming unchanged current. The additional effect on rods already treated with CdCl₂ during synthesis remains unmeasured. [Marshall et al., Figures 1 and 2](https://doi.org/10.1021/acs.jpclett.5b01214) |
 
-薄膜の時間測定は機構の補助に使った。Gaoの0.69 eV PbSe量子ドット横型膜で、EDT時に170 ± 10 psの高速Auger成分を分離でき、EDT＋ヒドラジンでは同成分を分離できなかった。3.1 eV励起の初期生成は1.44 ± 0.04→約1.48対/吸収光子。ZhangのPbSe量子ドット膜ではEDT→TBAIで、単一励起子の粒子間分離のフィット時間が2430→50.8 psになる一方、完成セルの平均電圧は580→420 mVに低下した。これらはDavisセルの二段抽出やAM1.5G平均生成と異なる測定。付随する時間や収率の倍率をDavisへ移植していない。また、窒素添加ZnOの効果がPbSでは見えても試験したPbSeで見えなかった陰性比較がある。 [Gaoら、図3・4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Zhangら](https://doi.org/10.1021/acs.jpcc.6b10920) · [過渡測定データ、筆頭著者の学位論文](https://uec.repo.nii.ac.jp/record/8566/files/1443011_Thesis.pdf) · [Ehrlerら](https://doi.org/10.1021/nn400656n)
+Time-resolved thin-film measurements provide mechanistic context. In a lateral film of 0.69 eV PbSe quantum dots, Gao et al. resolved a fast Auger component of 170 ± 10 ps with EDT. They could no longer resolve it with EDT plus hydrazine. At 3.1 eV excitation, the initial yield changed from 1.44 ± 0.04 to about 1.48 pairs per absorbed photon. In the PbSe quantum-dot films of Zhang et al., changing EDT to TBAI shortened the fitted time for interparticle separation of a single exciton from 2430 to 50.8 ps, while mean voltage in completed cells fell from 580 to 420 mV. These measurements probe different quantities from two-step extraction and AM1.5G-averaged generation in the Davis cell. We therefore did not apply their time or yield ratios to that cell. A further comparison found an effect of nitrogen-doped ZnO in PbS but no corresponding effect in the PbSe devices tested. [Gao et al., Figures 3 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Zhang et al.](https://doi.org/10.1021/acs.jpcc.6b10920) · [Transient measurements in the first author's dissertation](https://uec.repo.nii.ac.jp/record/8566/files/1443011_Thesis.pdf) · [Ehrler et al.](https://doi.org/10.1021/nn400656n)
 
-## 3．改善後の明J–VとPCE
+## 3. Illuminated J–V curves and PCE after simulated treatment
 
-![仮想改質後の明J–VとPCE](results/loss-interventions/virtual_interventions.png)
+![Illuminated J–V curves and PCE after simulated treatments](results/loss-interventions/virtual_interventions.png)
 
-**仮定。** 別セルで測った改善の移植率を $f=0\dots1$ とした。電圧差を $f$ 倍し、電流比・FF比を $f$ 乗する。例えばHoyeのケースで $f=1$ はDavis基準に+74 mVと電流1.222倍を与える。$f$ は濃度、試料の成功率、観測から推定した確率のいずれでもない。中央の複合ケースでは各正の改善について、大きい方に小さい方の半分を加える。電流比とFF比は対数で加算し、重複0–100%も調べた。 [移植した論文の入力値](data/materials/intervention_analogs.csv)
+**Assumptions.** We apply a fraction $f=0\dots1$ of the improvement measured in another cell. We multiply the voltage difference by $f$ and raise the current and FF ratios to the power $f$. For example, $f=1$ in the Hoye case adds 74 mV to the Davis baseline and multiplies the current by 1.222. This fraction is a scenario parameter with no interpretation as a concentration, sample success rate or probability inferred from observations. For each positive improvement in the central combined case, we take the larger effect plus half the smaller effect. We combine current and FF ratios on a logarithmic scale and also test overlap from 0 to 100%. [Inputs from the comparison studies](data/materials/intervention_analogs.csv)
 
-**推定。** 基準は0.80 eVの明暗別フィットの明時回路で、表1の $J_{\rm sc}=23.5$ mA/cm²と $V_{\rm oc}=80$ mVを再現するよう損失の大きさと内部光源を合わせた。この基準のPCEは0.525%。仮想改質では各設定の短絡電流と開放電圧を回路で再現し、直列抵抗を保持してFFを予測した。比較として、論文のFF比も移して同じFFに合うよう有効直列抵抗を解く型を使った。この型の抵抗はフィット値であり材料抵抗の測定値ではない。仮想改質の暗曲線を拘束する0.80 eVの観測がないため、図は明曲線を示す。 [回路の計算](meg_sim/virtual_treatments.py) · [明J–VとMEGなしの数値曲線](results/loss-interventions/virtual_jv.csv)
+**Estimation.** The baseline uses the illuminated branch of the separate light/dark fit for 0.80 eV. We adjust the loss magnitude and internal photocurrent to reproduce $J_{\rm sc}=23.5$ mA/cm² and $V_{\rm oc}=80$ mV from Table 1, giving a baseline PCE of 0.525%. For each simulated treatment we match the specified short-circuit current and open-circuit voltage and predict FF at fixed series resistance. A second calculation applies the published FF ratio and solves for the effective series resistance that reproduces that FF. This resistance is a fitted circuit parameter without a direct material resistance measurement. The plot shows illuminated curves because no 0.80 eV measurements constrain the dark curves after hypothetical treatment. [Circuit implementation](meg_sim/virtual_treatments.py) · [Illuminated curves with and without MEG](results/loss-interventions/virtual_jv.csv)
 
-通常の第1対電流は移植後の目標短絡電流から、既存MEG分の推定1.790 mA/cm²を引いて求めた。処理による電流変化に別のMEG改善を加算していない。光学を固定する各ケースでは、第1対を同じ吸収光子から最大1対までとし、中央の電流上限30.44 mA/cm²を適用した。例えばロッド類例を全量移すと42.01 mA/cm²が要求され、上限を課した中央計算ではMEG込みで32.23 mA/cm²。これは光学を固定した予測であり、実測電流の上限を一般に与えるものではない。 [光学モデル](materials-study.md) · [上限適用の記録](results/loss-interventions/transfer_uncertainty.csv)
+We estimate ordinary first-pair current by subtracting the existing multiple exciton generation (MEG) contribution of 1.790 mA/cm² from the target short-circuit current after treatment. This avoids counting an additional MEG improvement in the treatment-induced current change. Under fixed optics, we allow at most one first pair per absorbed photon, giving a central first-pair current limit of 30.44 mA/cm². Applying the full nanorod analogue would require 42.01 mA/cm². With the limit in place, the central calculation gives 32.23 mA/cm² including MEG. The limit depends on the assumed fixed optics and does not bound measured current in general. [Optical model](materials-study.md) · [Records of the applied limits](results/loss-interventions/transfer_uncertainty.csv)
 
-| 仮想処理 | 移植率 | PCE中央・直列抵抗固定 | PCE・報告FF比を移植 | PCEのシナリオ幅・直列抵抗固定 |
+| Simulated treatment | Fraction applied | Central PCE at fixed series resistance | PCE with the reported FF ratio | Scenario PCE range at fixed series resistance |
 | --- | ---: | ---: | ---: | ---: |
-| 参照セル | 0% | 0.525% | 0.526% | 0.525%前後 |
-| F/Cl処理ZnOの類例 | 100% | 0.686% | 0.671% | 0.655–0.686% |
-| Mg添加ZnOの類例 | 100% | 1.499% | 1.398% | 0.997–1.499% |
-| NR配位子変更の類例 | 50% | 1.784% | 1.496% | 1.316–1.784% |
-| 成膜後Cd塩の電圧比較 | 100% | 1.589% | 1.184% | 1.481–1.589% |
-| TiO₂置換、来歴に留保のあるストレス | 100% | 0.684% | 回路内で再現不可 | 0.638–1.130% |
-| F/Cl処理ZnO＋NR配位子の複合類例 | 50% | **1.863%** | **1.555%** | **1.316–1.945%** |
+| Reference cell | 0% | 0.525% | 0.526% | About 0.525% |
+| F/Cl-treated ZnO analogue | 100% | 0.686% | 0.671% | 0.655–0.686% |
+| Mg-doped ZnO analogue | 100% | 1.499% | 1.398% | 0.997–1.499% |
+| NR ligand change analogue | 50% | 1.784% | 1.496% | 1.316–1.784% |
+| Voltage comparison for Cd salt treatment after film formation | 100% | 1.589% | 1.184% | 1.481–1.589% |
+| TiO₂ substitution stress test with uncertain provenance | 100% | 0.684% | Infeasible in this circuit | 0.638–1.130% |
+| Combined F/Cl-treated ZnO and NR ligand analogues | 50% | **1.863%** | **1.555%** | **1.316–1.945%** |
 
-Cd塩の行では電流を固定した。FFを固定した場合が1.184%、既存の接合形状からFFも上がると計算した場合が1.589%。TiO₂の行で直接移したFF比は、Davisの28%を18.2%まで下げる。そのFFは今回の単調ダイオード・並列枝・直列抵抗の組では再現できず、図の値は直列抵抗を保持した場合に限定される。接触障壁などで生じる曲線形状の変化はこの仮想移植の範囲外。 [仮想セル指標](results/loss-interventions/virtual_designs.csv) · [FF別・移植率別の出力](results/loss-interventions/transfer_sweep.csv)
+The Cd salt comparison holds current fixed. Fixing FF gives 1.184%, while allowing FF to rise according to the fitted junction shape gives 1.589%. In the TiO₂ comparison, directly applying the FF ratio lowers the Davis FF from 28% to 18.2%. The monotonic diode, shunt and series resistance in this circuit cannot reproduce that FF. The figure therefore shows only the fixed-series-resistance result for TiO₂. Changes in curve shape due to contact barriers or similar effects lie outside this simulation. [Simulated device metrics](results/loss-interventions/virtual_designs.csv) · [Results by FF assumption and fraction applied](results/loss-interventions/transfer_sweep.csv)
 
-**解釈。** 1.61%は複合類例を半分移す中央回路で到達するが、FFを別方式で拘束すると1.555%へ下がる。2.52%は複合類例の中央回路で移植率約0.73から見える。ところが全量移植の中央でも、FF比を拘束すると **2.496%**。大きな移植率では短絡電流の光子予算による上限にもかかる。0.80 eVに対する同じ介入の効果がゼロという設定を含めると、1.61%も2.52%も全域では保証されない。 [移植率走査](results/loss-interventions/transfer_sweep.csv) · [設定別の下限と上限](results/loss-interventions/transfer_bounds.csv)
+**Interpretation.** Applying half the combined effect meets the 1.61% target in the central circuit. With the alternative FF constraint, PCE falls to 1.555%. The central combined circuit reaches 2.52% from about $f=0.73$ onward. Even at full transfer, constraining the FF ratio gives only **2.496%** in the central case. At large fractions the photon budget also limits short-circuit current. If the treatment can have zero effect at 0.80 eV, neither 1.61% nor 2.52% is guaranteed across the full range. [Sweep over the fraction applied](results/loss-interventions/transfer_sweep.csv) · [Bounds by setting](results/loss-interventions/transfer_bounds.csv)
 
-## 4．MEGの増分と、必要な材料改善の大きさ
+## 4. MEG gain and required material improvements
 
-![MEGの増分と総PCEの感度](results/loss-interventions/meg_sensitivity.png)
+![Sensitivity of the MEG gain and total PCE](results/loss-interventions/meg_sensitivity.png)
 
-同じ処理後の回路で、通常の第1対電流を保って生成確率をゼロにし、MEGありとの差を取った。短絡で増えたMEG電流は回路内の光源に対応させ、開放電圧とFFも順算した。絶対 **+0.10ポイント**または相対 **+5%** は、この研究の比較用に指定した基準。測定の検出限界ではない。MEGの回収が電圧によって独立に変わる項や、MEG導入が接触を劣化させる項は、この差分には含めていない。 [目標確率の全域](results/loss-interventions/meg_thresholds.csv)
+For each treated circuit we set the extra-pair generation probability to zero while preserving the ordinary first-pair current and compare the result with MEG enabled. We map the additional short-circuit current from MEG to the internal photocurrent source and recalculate open-circuit voltage and FF. The absolute gain of **+0.10 percentage points** and the relative gain of **+5%** are study benchmarks, with no claim about experimental detection limits. This comparison omits independent voltage dependence of MEG collection and any degradation of contacts caused by introducing MEG. [Required probabilities across the grid](results/loss-interventions/meg_thresholds.csv)
 
-| 条件 | MEGで得られるPCE増分 | 総PCEまたは必要な改善 |
+| Conditions | PCE gain from MEG | Total PCE or required improvement |
 | --- | ---: | --- |
-| 参照セル、生成約50%、100 ps/段 | +0.064ポイント、相対+13.9% | PCE 0.525%。+0.10ポイントにするには、同じ電流規格化で電圧を+39.8 mV。対応する有効順方向損失は参照の約39%。 |
-| 参照セル、生成約50%、100→50 ps/段 | +0.109ポイント | PCE **0.570%**。電圧を追加改善せずに絶対+0.10ポイントを超える。 |
-| F/Cl処理ZnO＋NR処理の複合類例、移植率50%、100→50 ps/段 | +0.140→+0.236ポイント | PCE **1.863→1.959%**。この速度改善量自体は仮定。 |
-| 生成70%、50 ps/段、通常電流を参照セルと同じ値に設定 | 参照回路で+0.155ポイント | 総PCE 1.61%、2.52%には基準電流での $V_{\rm oc}$ 改善 **+85.7、+145.5 mV**。有効順方向損失は参照の **16.1%、5.7%** が上限。 |
+| Reference cell, about 50% generation, 100 ps per step | +0.064 percentage points, +13.9% relative | PCE of 0.525%. Reaching +0.10 percentage points at the same current normalization requires +39.8 mV, corresponding to effective forward loss of about 39% of the reference. |
+| Reference cell, about 50% generation, 100 → 50 ps per step | +0.109 percentage points | PCE of **0.570%**. The gain exceeds +0.10 percentage points without a separate voltage improvement. |
+| Combined F/Cl-treated ZnO and NR treatment analogues, 50% applied, 100 → 50 ps per step | +0.140 → +0.236 percentage points | PCE of **1.863 → 1.959%**. The speed improvement itself is an assumption. |
+| 70% generation, 50 ps per step, ordinary current held at the reference value | +0.155 percentage points in the reference circuit | Total PCE targets of 1.61% and 2.52% require $V_{\rm oc}$ gains at the reference current of **+85.7 and +145.5 mV**, respectively. Effective forward loss must fall to at most **16.1% and 5.7%** of the reference. |
 
-個別につまみを振ると、参照セルの総PCE増分は、有効順方向損失半減 **+0.246ポイント**、内部光源を保った直列抵抗半減 **+0.122ポイント**、抽出時間半減 **+0.045ポイント**、実効トラップ損失半減 **+0.015ポイント**、生成確率1.2倍 **+0.013ポイント**、トリオン寿命2倍 **+0.013ポイント**、中性二励起子寿命2倍 **+0.007ポイント**。これらは各々の指定介入での差。直列抵抗だけを変えて端子短絡電流を固定する場合は内部光源も再調整され、参照セルでは−0.021ポイントになる。どの量を固定するかで結果が変わる例である。 [個別介入の数値](results/loss-interventions/sensitivities.csv) · [改善量の閾値](results/loss-interventions/meg_requirements.csv)
+Changing one parameter at a time gives the following gains in total PCE for the reference cell. Halving effective forward loss yields **+0.246 percentage points**, halving series resistance at fixed internal photocurrent **+0.122**, halving extraction time **+0.045**, halving the effective trap loss **+0.015**, multiplying generation probability by 1.2 **+0.013**, doubling trion lifetime **+0.013** and doubling neutral biexciton lifetime **+0.007**. Each difference applies to the specified intervention. Halving series resistance at fixed terminal short-circuit current requires readjusting the internal photocurrent and gives −0.021 percentage points in the reference cell. The choice of which current to hold fixed therefore changes the conclusion. [Individual interventions](results/loss-interventions/sensitivities.csv) · [Improvement thresholds](results/loss-interventions/meg_requirements.csv)
 
-MEGありの設定で別途、端子 $V_{\rm oc}FF$ だけに悪化が生じると仮定したとき、その最大許容低下は $1-\eta_\mathrm{off}/\eta_\mathrm{on}$。中央の参照条件では **12.2%**、複合類例の100 ps/段では **7.5%**、50 ps/段では **12.1%**。いずれも同じ電気設計でのMEGなしとの比較で、電流も同時に悪化するとこの予算は変わる。 [接合性能低下の許容度](results/loss-interventions/sensitivities.csv)
+If only the terminal product $V_{\rm oc}FF$ suffers a further penalty when MEG is enabled, the maximum tolerable fractional reduction is $1-\eta_\mathrm{off}/\eta_\mathrm{on}$. It is **12.2%** in the central reference case, **7.5%** in the combined analogue at 100 ps per step and **12.1%** at 50 ps per step. Each comparison uses the same electrical design with MEG disabled as its reference. A simultaneous loss of current would change these limits. [Tolerable reduction in junction performance](results/loss-interventions/sensitivities.csv)
 
-## 5．不確実性と公開データ研究の限界
+## 5. Uncertainty and limits of the published data
 
-- **回路と移植。** 表のシナリオ幅は、明暗別・標準回路×各2フィット窓、MEG閾値・基準IQE・吸収補正の27組、各ドナーの短絡電流効果を保持する割合を交差させたもの。Mgでは電流効果の反転もストレスとして追加し、複合では重複0、50、100%を試した。電圧改善の不確実性は別軸の移植率0–100%で表した。FF比を直接移す構造差は別列。これらの幅に標本確率や信頼水準は付いていない。 [シナリオの全行](results/loss-interventions/transfer_uncertainty.csv)
-- **速度と分光。** 中性二励起子寿命100／300／800 ps、トリオン寿命30／150／300 ps、実効トラップ損失0／中央／既存設定上限、初期の各段時間20／50／100／150／250 psと、同じ光学27組を振った。それぞれの短絡分光に合う生成確率を逆算し、1を超える候補を除外した。残る各2,157ケースで抽出を半分に短縮すると、総PCEの増分は参照セルで **+0.002〜+0.119ポイント**、選んだ複合回路で **+0.004〜+0.249ポイント**。MEGありとなしの差そのものは半減後にそれぞれ **+0.043〜+0.236**、**+0.093〜+0.507ポイント**。この速度幅は固定した回路についての評価であり、先の回路幅と合算した信頼区間ではない。 [校正可能な速度の全行](results/loss-interventions/kinetics_uncertainty.csv)
-- **材料の因果順位。** 公開実験から順方向の接合損失と輸送のトレードオフまでは絞れる。0.80 eVの同一試料で処理前後のEQE・明暗J–V・時間分解データの組が無いため、トラップの種類、電荷移動の各段、処理の残存効果の推定には幅が残る。波長別回収の既存モデルと実測のずれも残っている。 [分光モデルの検証と限界](kinetics-study.md) · [三軸交差解析](three-axis-study.md)
+- **Circuit and transfer assumptions.** The scenario ranges in the table combine two circuits (separate light/dark and standard), two fit windows per circuit, 27 combinations of MEG threshold, baseline IQE and absorption correction, and different retained fractions of each source device's short-circuit current effect. For Mg we also tested a reversal of the current effect. For the combined case we tested 0, 50 and 100% overlap. A separate transfer fraction of 0–100% represents uncertainty in voltage improvement. Another column reports the alternative model that directly applies the FF ratio. These ranges carry no sampling probabilities or confidence levels. [All circuit scenarios](results/loss-interventions/transfer_uncertainty.csv)
+- **Kinetics and spectra.** We varied neutral biexciton lifetime (100/300/800 ps), trion lifetime (30/150/300 ps), effective trap loss (zero, central or the previous upper limit), initial time per step (20/50/100/150/250 ps) and the same 27 optical settings. We solved for the generation probability matching each short-circuit spectrum and excluded candidates above 1. Among the remaining 2,157 cases per circuit, halving the extraction time increases total PCE by **+0.002 to +0.119 percentage points** in the reference cell and **+0.004 to +0.249 percentage points** in the selected combined circuit. After halving the time, the MEG-on minus MEG-off differences themselves are **+0.043 to +0.236** and **+0.093 to +0.507 percentage points**, respectively. These kinetic ranges apply to fixed circuits and do not form a joint confidence interval with the circuit ranges above. [All kinetic cases consistent with calibration](results/loss-interventions/kinetics_uncertainty.csv)
+- **Causal ranking of materials.** Published experiments constrain the trade-off between forward junction loss and transport. There are no paired measurements of EQE, light and dark J–V curves and time-resolved signals before and after treatment on the same 0.80 eV sample. This leaves uncertainty about trap types, individual charge-transfer steps and how much of each treatment effect persists. The predicted wavelength dependence of collection still differs from measurements. [Spectral model checks and limitations](kinetics-study.md) · [Joint generation, extraction and junction analysis](three-axis-study.md)
 
-## 再計算
+## Reproducing the analysis
 
-`meg` ディレクトリで実行する。既存の回路フィットを作り直す場合は先に `python -m meg_sim.davis_jv` を実行する。
+Run these commands in the directory containing `requirements.txt` and `meg_sim/`. To regenerate the bundled circuit fits, run `python -m meg_sim.davis_jv` after installing the dependencies and before running the diagnostics.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -92,4 +92,4 @@ python -m meg_sim.loss_diagnostics
 python -m meg_sim.virtual_treatments
 ```
 
-元の補足図5データ3ファイルとライセンスを収録した。Python計算は基準の短絡電流・開放電圧、光子予算、FFの逆算、生成確率の物理境界、MEGなしの極限など7項目を実行時に検証する。 [Davis生データの来歴](data/materials/davis_si5/README.md) · [検証結果](results/loss-interventions/treatment_validation.csv)
+The distribution includes the three original Supplementary Figure 5 data files and their licensing information. The 7 runtime checks include the reference short-circuit current and open-circuit voltage, photon budget, inverse FF calculation, physical bounds on generation probability and the no-MEG limit. [Davis data provenance](data/materials/davis_si5/README.md) · [Validation results](results/loss-interventions/treatment_validation.csv)

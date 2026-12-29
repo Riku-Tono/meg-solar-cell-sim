@@ -1,20 +1,20 @@
 # MEG Solar Cell Simulation
 
-[日本語版 README](ja/README.md) · [Reproduction ZIP](zip/meg-solar-cell-sim-repro.zip?raw=true)
+[Reproduction ZIP](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/download/v1.0.0/meg-solar-cell-sim-v1.0.0.zip) · [How to cite](#citation-and-license) · [Japanese overview](https://github.com/Riku-Tono/meg-solar-cell-sim/blob/main/ja/README.md)
 
-Python simulations of when multiple exciton generation (MEG) improves the power conversion efficiency (PCE) of single-junction solar cells under AM1.5G illumination. The comparison asks whether the extra short-circuit current from collecting additional electron–hole pairs can offset a reduction in open-circuit voltage or fill factor. The analyses span ideal detailed balance, published lead selenide (PbSe) device data, and simulations of how material changes could affect device performance. [Research design (Japanese)](repro/research-design.md)
+When does multiple exciton generation (MEG) improve the power conversion efficiency (PCE) of a single-junction solar cell? These Python simulations test whether the extra short-circuit current from collecting additional electron–hole pairs can offset a loss of open-circuit voltage or fill factor under AM1.5G illumination. The analyses span ideal detailed balance, published lead selenide (PbSe) device data, and simulations of how material changes could affect device performance. [Research design](repro/research-design.md)
 
 ![Maximum-power change versus MEG threshold and voltage–fill-factor loss for three generation and collection scenarios](repro/results/threshold_vs_loss.png)
 
 ## PbSe/ZnO interface results
 
-For the 0.80 eV PbSe nanorod cell, the interface studies require a fixed design to pass all 720 model scenarios. In the extended simulation range, 112 designs halved the forward junction loss, kept the effective second transfer at or below 50 ps, and preserved the initial MEG generation probability. The best minimum PCE gain among these designs was **+0.0803 percentage points** for a uniform interface and **+0.0789 points** for a function-separated interface. [Interface study (Japanese)](repro/interface-architecture-study.md) · [Fourth-condition study (Japanese)](repro/fourth-condition-study.md)
+For the 0.80 eV PbSe nanorod cell, the interface studies require a fixed design to pass all 720 model scenarios. In the extended simulation range, 112 designs halved the forward junction loss, kept the effective second transfer at or below 50 ps, and preserved the initial MEG generation probability. The best minimum PCE gain among these designs was **+0.0803 percentage points** for a uniform interface and **+0.0789 points** for a function-separated interface. [Interface study](repro/interface-architecture-study.md) · [Fourth-condition study](repro/fourth-condition-study.md)
 
-With combined improvements, both interface types reached **+0.10 and +0.15 percentage points** across all 720 scenarios even at 80% collection retention. Retention here is the internal MEG photocurrent contribution at the maximum power point relative to short circuit. At 90% retention with coupled material changes, the best minimum gain was **+0.20132 points** for the uniform interface and **+0.19678 points** for the function-separated interface. At 80% retention, no design in the tested grid reached +0.20 points. These gains are conditional on the model assumptions. Collection retention at maximum power and the response to simultaneous material changes remain unmeasured for this device. [Pareto study (Japanese)](repro/fourth-pareto-study.md) · [Boundary figure](repro/results/fourth-pareto/pareto_boundaries.png) · [Results by model and target](repro/results/fourth-pareto/boundary_summary.csv)
+With combined improvements, both interface types reached **+0.10 and +0.15 percentage points** across all 720 scenarios even at 80% collection retention. Retention here is the internal MEG photocurrent contribution at the maximum power point relative to short circuit. At 90% retention with coupled material changes, the best minimum gain was **+0.20132 points** for the uniform interface and **+0.19678 points** for the function-separated interface. At 80% retention, no design in the tested grid reached +0.20 points. These gains are conditional on the model assumptions. Collection retention at maximum power and the response to simultaneous material changes remain unmeasured for this device. [Pareto study](repro/fourth-pareto-study.md) · [Boundary figure](repro/results/fourth-pareto/pareto_boundaries.png) · [Results by model and target](repro/results/fourth-pareto/boundary_summary.csv)
 
 ## Reproduce the results
 
-Clone the repository and open a terminal in [`repro/`](repro/), or extract the [reproduction ZIP](zip/meg-solar-cell-sim-repro.zip?raw=true) and open a terminal in the extracted project folder. Both directories contain `requirements.txt`. The original core validation used Python 3.13.17. The [validation report](repro/results/validation.json) records the NumPy, SciPy, and Matplotlib versions. The project includes all input data used by the calculations.
+If you cloned the repository or downloaded the source archive, open a terminal in [`repro/`](repro/). If you downloaded the [reproduction ZIP](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/download/v1.0.0/meg-solar-cell-sim-v1.0.0.zip), extract it and open a terminal in the folder containing `requirements.txt` and `meg_sim/`. The original core validation used Python 3.13.17. The [validation report](repro/results/validation.json) records the NumPy, SciPy, and Matplotlib versions. The project includes all input data used by the calculations.
 
 For Windows, create and activate a virtual environment in PowerShell.
 
@@ -71,13 +71,13 @@ The expected output is `Validation: 31/31 passed`. These checks cover energy con
 
 The ideal model integrates the ASTM G173-03 AM1.5G Global Tilt spectrum to **1000.370656 W/m²**. It assumes a 300 K cell, front-hemisphere emission, a perfect rear reflector, and complete above-gap absorption and charge collection. For a spectral band that generates $m$ pairs per photon, the radiative reverse process recombines $m$ pairs per photon and emission has chemical potential $mqV$. The calculation includes thermal radiation from surroundings at the cell temperature. [Reference spectrum](https://www.nlr.gov/grid/solar-resource/spectra-am1.5) · [Detailed-balance formulation](https://www.mdpi.com/2076-3417/10/16/5558)
 
-| Ideal model | Optimal band gap | Peak PCE | PCE at the same 1.100 eV gap |
-| --- | ---: | ---: | ---: |
-| Conventional, one pair per photon | 1.336 eV | 33.6926% | 32.9025% |
-| MEG, up to two pairs per photon | 0.947 eV | 41.9427% | 41.0975% |
-| MEG, multiple pairs with a 20-pair numerical cutoff | 0.698 eV | 44.4083% | 41.7326% |
+| Ideal model | Optimal band gap | Peak PCE | PCE at 1.100 eV | Short-circuit current density at 1.100 eV |
+| --- | ---: | ---: | ---: | ---: |
+| Conventional, one pair per photon | 1.336 eV | 33.6926% | 32.9025% | 44.2299 mA/cm² |
+| MEG, up to two pairs per photon | 0.947 eV | 41.9427% | 41.0975% | 54.8496 mA/cm² |
+| MEG, multiple pairs with a 20-pair numerical cutoff | 0.698 eV | 44.4083% | 41.7326% | 55.6696 mA/cm² |
 
-The benchmark table and sweep report efficiencies and electrical metrics for each model. [Peak benchmarks](repro/results/ideal_benchmarks.csv) · [Full gap scan](repro/results/ideal_scan.csv) · [Same-gap comparison](repro/results/same_gap.csv)
+The [detailed-balance calculation](repro/meg_sim/ideal.py) optimizes voltage at each gap on a 0.001 eV grid. The benchmark table and sweep report efficiencies and electrical metrics for each model. [Peak benchmarks](repro/results/ideal_benchmarks.csv) · [Full gap scan](repro/results/ideal_scan.csv) · [Same-gap comparison](repro/results/same_gap.csv)
 
 The simplified break-even model compares two cells at the same gap. Both absorb every above-gap photon and collect its first pair. Let $A$ be the fraction of above-gap photons that meet the MEG threshold, $p$ the probability that an eligible photon generates a second pair, and $c$ the probability of collecting that pair. A prescribed relative loss $\delta$ in $V_{\mathrm{oc}}\times FF$ then gives
 
@@ -89,23 +89,42 @@ $$
 
 For a 1.10 eV gap, 70% extra-pair generation probability, and a 5% loss in $V_{\mathrm{oc}}\times FF$, a threshold of $2.0E_g$ requires **31.3%** extra-pair collection to break even. A threshold of $2.5E_g$ requires **94.4%**. At $3.0E_g$, even complete collection leaves peak power below that of the conventional reference. [Break-even data](repro/results/loss_boundary.csv) · [Worked examples](repro/results/loss_examples.csv) · [Generation and collection contours](repro/results/generation_vs_collection.png)
 
+| Threshold | Power change at 50% extra collection | Power change at full extra collection | Break-even collection |
+| --- | ---: | ---: | ---: |
+| $2.0E_g$ | +2.98% | +10.97% | 31.31% |
+| $2.5E_g$ | −2.35% | +0.30% | 94.36% |
+| $3.0E_g$ | −4.38% | −3.77% | Unattainable |
+
+At $2.5E_g$, full collection allows a relative loss of **5.283%** in $V_{\mathrm{oc}}\times FF$. At 50% collection the allowance drops to **2.713%**. The [simplified calculation](repro/meg_sim/loss.py) uses constant probabilities above threshold and takes the loss as an input. It constrains the product $pc$. Separating generation from collection requires additional measurements or a kinetic model. In the CSV, `break_even_extra_collection` is a fraction. Values above 1 are unattainable, and `inf` indicates a required positive gain where no extra current is available.
+
+### Numerical validation
+
+The [31 checks](repro/results/validation.json) include the following tests. The values below come from the bundled reference run.
+
+| Check | Result |
+| --- | --- |
+| Energy conservation | The monochromatic tests check pair counts on both sides of each threshold. Below-gap power, band-edge energy and thermalization close the solar energy budget to $1.14\times10^{-13}$ W/m². |
+| Units and integration boundaries | The wavelength and energy integrals agree to a relative error of $8.88\times10^{-16}$. Integration intervals split at thresholds within wavelength bins. The calculations use A/m² and export current densities in mA/cm². |
+| Convergence | The Bose series and adaptive quadrature agree within $8.87\times10^{-11}$ in relative terms. Changing photon interpolation shifts PCE by at most $8.02\times10^{-6}$ percentage points. Refining the gap step from 1 to 0.25 meV locally changes peak PCE by less than 0.00067 points. |
+| Conventional limits | The one-pair cap recovers the conventional model. Zero generation probability, zero collection or no eligible photons removes the extra current. At zero external loss the outputs then agree. Net current vanishes in the dark at zero bias. |
+
 ## Device analyses
 
-The Davis et al. 0.80 eV PbSe nanorod cell provides a measured reference of **0.54% PCE**, with **23.5 mA/cm²** short-circuit current, **80 mV** open-circuit voltage, and **28%** fill factor. At that measured voltage–fill-factor product, the central model reaches only **0.760%** even with ideal second-pair generation and extraction under its fixed optical and first-pair current assumptions. The **1.61%** and **2.52%** design targets come from Davis cells with different gaps. [Davis et al.](https://doi.org/10.1038/ncomms9259) · [Three-axis analysis (Japanese)](repro/three-axis-study.md)
+The Davis et al. 0.80 eV PbSe nanorod cell provides a measured reference of **0.54% PCE**, with **23.5 mA/cm²** short-circuit current, **80 mV** open-circuit voltage, and **28%** fill factor. At that measured voltage–fill-factor product, the central model reaches only **0.760%** even with ideal second-pair generation and extraction under its fixed optical and first-pair current assumptions. The **1.61%** and **2.52%** design targets come from Davis cells with different gaps. [Davis et al.](https://doi.org/10.1038/ncomms9259) · [Three-axis analysis](repro/three-axis-study.md)
 
 | Analysis | What it models | Details and results |
 | --- | --- | --- |
-| PbSe material benchmarks | AM1.5G integration of external quantum efficiency and optical inputs for six quantum-dot and nanorod conditions. | [Study (Japanese)](repro/materials-study.md) · [Summary CSV](repro/results/materials/summary.csv) |
-| Nanorod kinetics | Two-stage charge transfer competing with Auger decay and trapping, with sensitivity to generation and collection parameters. | [Study (Japanese)](repro/kinetics-study.md) · [Spectral check](repro/results/kinetics/spectral_check.csv) |
-| Davis light and dark J–V | Equivalent-circuit fits, fit-window sensitivity, and the effect of additional MEG current on illuminated J–V. | [Study (Japanese)](repro/davis-jv-study.md) · [Fit comparison](repro/results/davis-jv/fit_summary.csv) |
-| Joint device targets | Generation probability, extraction time, and $V_{\mathrm{oc}}\times FF$ requirements for the two PCE targets. | [Study (Japanese)](repro/three-axis-study.md) · [Target surfaces](repro/results/three-axis/target_surfaces.csv) |
-| Losses and virtual treatments | Effective forward junction losses, published comparison devices, and conditional effects of ZnO and PbSe treatment analogues. | [Study (Japanese)](repro/loss-intervention-study.md) · [Virtual designs](repro/results/loss-interventions/virtual_designs.csv) |
-| Band edges and extraction | The trade-off between reduced junction loss and slower charge extraction as the ZnO conduction-band edge and defect parameters change. | [Study (Japanese)](repro/band-tradeoff-study.md) · [Band-edge trade-off plot](repro/results/band-tradeoff/band_voltage_tradeoff.png) |
-| 0.80 eV PbSe/ZnO interface design map | Paired MEG-on and MEG-off PCE under 720 scenarios, with measured inputs, analogue evidence, and assumptions identified. | [Study (Japanese)](repro/interface-map-study.md) · [Materials design map](repro/results/interface-map/materials_design_map.png) |
-| Constraints on the 0.80 eV MEG gain | Single and combined interventions across 1,344 designs, inverse conditions for three gain targets, and evidence for candidate treatments. | [Study (Japanese)](repro/meg-constraints-study.md) · [Constraint comparison](repro/results/meg-constraints/constraint_comparison.png) |
-| Uniform and function-separated PbSe/ZnO interfaces | The effects of spatial band alignment, trapping, tunnelling and hot-carrier escape on three simultaneous targets under 720 scenarios. | [Study (Japanese)](repro/interface-architecture-study.md) · [Architecture comparison](repro/results/interface-architecture/architecture_robustness.png) |
-| Residual MEG power losses and the fourth target | Short-circuit and maximum-power collection, loss attribution, and inverse requirements for a +0.10 percentage-point MEG gain in the 112 interfaces that meet the first three targets. | [Study (Japanese)](repro/fourth-condition-study.md) · [Robustness plot](repro/results/fourth-condition/fourth_condition_robustness.png) |
-| Combined improvements and Pareto boundaries | Five material and circuit changes, four MEG gain targets, and three recovery retentions defined at each cell's maximum power point. | [Study (Japanese)](repro/fourth-pareto-study.md) · [Pareto boundaries](repro/results/fourth-pareto/pareto_boundaries.png) |
+| PbSe material benchmarks | AM1.5G integration of external quantum efficiency and optical inputs for six quantum-dot and nanorod conditions. | [Study](repro/materials-study.md) · [Summary CSV](repro/results/materials/summary.csv) |
+| Nanorod kinetics | Two-stage charge transfer competing with Auger decay and trapping, with sensitivity to generation and collection parameters. | [Study](repro/kinetics-study.md) · [Spectral check](repro/results/kinetics/spectral_check.csv) |
+| Davis light and dark J–V | Equivalent-circuit fits, fit-window sensitivity, and the effect of additional MEG current on illuminated J–V. | [Study](repro/davis-jv-study.md) · [Fit comparison](repro/results/davis-jv/fit_summary.csv) |
+| Joint device targets | Generation probability, extraction time, and $V_{\mathrm{oc}}\times FF$ requirements for the two PCE targets. | [Study](repro/three-axis-study.md) · [Target surfaces](repro/results/three-axis/target_surfaces.csv) |
+| Losses and virtual treatments | Effective forward junction losses, published comparison devices, and conditional effects of ZnO and PbSe treatment analogues. | [Study](repro/loss-intervention-study.md) · [Virtual designs](repro/results/loss-interventions/virtual_designs.csv) |
+| Band edges and extraction | The trade-off between reduced junction loss and slower charge extraction as the ZnO conduction-band edge and defect parameters change. | [Study](repro/band-tradeoff-study.md) · [Band-edge trade-off plot](repro/results/band-tradeoff/band_voltage_tradeoff.png) |
+| 0.80 eV PbSe/ZnO interface design map | Paired MEG-on and MEG-off PCE under 720 scenarios, with measured inputs, analogue evidence, and assumptions identified. | [Study](repro/interface-map-study.md) · [Materials design map](repro/results/interface-map/materials_design_map.png) |
+| Constraints on the 0.80 eV MEG gain | Single and combined interventions across 1,344 designs, inverse conditions for three gain targets, and evidence for candidate treatments. | [Study](repro/meg-constraints-study.md) · [Constraint comparison](repro/results/meg-constraints/constraint_comparison.png) |
+| Uniform and function-separated PbSe/ZnO interfaces | The effects of spatial band alignment, trapping, tunnelling and hot-carrier escape on three simultaneous targets under 720 scenarios. | [Study](repro/interface-architecture-study.md) · [Architecture comparison](repro/results/interface-architecture/architecture_robustness.png) |
+| Residual MEG power losses and the fourth target | Short-circuit and maximum-power collection, loss attribution, and inverse requirements for a +0.10 percentage-point MEG gain in the 112 interfaces that meet the first three targets. | [Study](repro/fourth-condition-study.md) · [Robustness plot](repro/results/fourth-condition/fourth_condition_robustness.png) |
+| Combined improvements and Pareto boundaries | Five material and circuit changes, four MEG gain targets, and three collection retention levels defined at each cell's maximum power point. | [Study](repro/fourth-pareto-study.md) · [Pareto boundaries](repro/results/fourth-pareto/pareto_boundaries.png) |
 
 In one scenario from the coupled model, shifting the ZnO conduction-band edge from +0.15 to +0.23 eV raises open-circuit voltage from 210 to 227 mV. The second charge-transfer step takes 328 ps instead of 78 ps, and PCE falls from 2.409% to 2.208%. [Band-edge profiles](repro/results/band-tradeoff/offset_profiles.csv)
 
@@ -116,3 +135,9 @@ The circuit fits estimate effective losses. The available steady-state J–V and
 - The ASTM G173-03 spectrum is credited to the U.S. Department of Energy, the National Laboratory of the Rockies (NLR), and the Alliance for Energy Innovation. The archive includes the original spectrum ZIP and its full data notice. [Spectrum source](https://www.nlr.gov/grid/solar-resource/spectra-am1.5) · [NLR data notice](repro/data/NLR-data-notice.txt)
 - The Davis spectra, J–V inputs, and Supplementary Figure 5 inputs come from the University of Cambridge Apollo dataset and are provided under CC BY-SA 2.0 UK. This project converted the spectral units, reshaped the main J–V data, and reversed its current sign. The three supplementary CSVs are included unchanged. [Davis dataset](https://doi.org/10.17863/CAM.69060) · [CC BY-SA 2.0 UK](https://creativecommons.org/licenses/by-sa/2.0/uk/) · [Supplementary data provenance](repro/data/materials/davis_si5/README.md)
 - The Semonin quantum-dot inputs were digitized from Figure 2. The treatment and band-edge inputs record their literature sources and assumptions in the corresponding study notes. [Digitized inputs](repro/data/materials/semonin.csv) · [Semonin et al.](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) · [Treatment inputs](repro/data/materials/intervention_analogs.csv) · [Band-edge inputs](repro/data/materials/hoye_band_anchors.csv)
+
+## Citation and license
+
+Riku Tono (2026). *MEG Solar Cell Simulation* (version 1.0.0) [Software]. [GitHub release](https://github.com/Riku-Tono/meg-solar-cell-sim/releases/tag/v1.0.0) · [Citation metadata](CITATION.cff)
+
+The simulation code is available under the [MIT License](LICENSE.txt). Please cite the original sources for any third-party data you use. Their terms are listed in [Data sources and terms](#data-sources-and-terms).

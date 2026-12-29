@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these simulations or analyses, please cite this release and the relevant original data sources."
+type: software
+title: "MEG Solar Cell Simulation"
+authors:
+  - family-names: Tono
+    given-names: Riku
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/Riku-Tono/meg-solar-cell-sim"
+url: "https://github.com/Riku-Tono/meg-solar-cell-sim/releases/tag/v1.0.0"
+license: MIT
+abstract: >-
+  When can multiple exciton generation (MEG) improve the efficiency of
+  a single-junction solar cell? These Python simulations compare the
+  extra current from collected electron–hole pairs with losses in
+  open-circuit voltage and fill factor under AM1.5G illumination.
+  They combine radiative detailed balance, published PbSe quantum-dot
+  and nanorod data, charge-transfer kinetics and current–voltage fits.
+  For a 0.80 eV PbSe nanorod/ZnO cell, the analysis compares uniform
+  and function-separated interfaces across 720 model scenarios and
+  maps the changes needed to reach four efficiency-gain targets.
+  The predicted gains depend on assumptions about collection under
+  load and simultaneous changes in material properties. The release
+  includes inputs, code, study notes, numerical results and figures.
+keywords:
+  - photovoltaics
+  - solar cells
+  - multiple exciton generation
+  - detailed balance
+  - PbSe
+  - charge collection
+  - AM1.5G
+  - Python

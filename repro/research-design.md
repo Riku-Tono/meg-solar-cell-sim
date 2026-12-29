@@ -1,129 +1,129 @@
-# 多重励起子生成を利用する単接合太陽電池の研究設計
+# Research design for single-junction solar cells with multiple exciton generation
 
-AM1.5Gの太陽光下で、追加の電子・正孔対を回収して増える電流が、電圧やフィルファクターの低下をどこまで補えるかを調べる。まず放射限界を計算し、次に実デバイスで測った吸収・回収・電流電圧特性を使って、通常型と発電効率が等しくなる条件を求める。材料の校正にはPbSeを使い、独立した検証候補にPb–Sn混合ペロブスカイトを置く。
+How much loss in voltage or fill factor can the current from additional electron–hole pairs offset under AM1.5G sunlight? The first step establishes the radiative limits. The second uses device measurements of absorption, charge collection and current–voltage characteristics to locate the efficiency break-even point against a conventional cell. Lead selenide (PbSe) provides the calibration data. A mixed Pb–Sn perovskite is a candidate for an independent test.
 
-## 原著から採用する基準
+## Benchmarks from the literature
 
-| 原著 | モデルで使う根拠 |
+| Study | Evidence and use in the model |
 | --- | --- |
-| Shockley & Queisser（1961）、Rühle（2016） | 通常型の放射限界。RühleのAM1.5G、298.15 K、両面放射の表は、最大効率、最適ギャップ、電流電圧特性を照合できる。 [Shockley & Queisser](https://doi.org/10.1063/1.1736034) · [Rühle](https://doi.org/10.1016/j.solener.2016.02.015) |
-| Hanna & Nozik（2006） | 1 sunのAM1.5Gで、ギャップをそれぞれ最適化した通常型33.7%、理想MEG44.4%。同グループの先行報告では、生成を最大2対に制限した場合は約42.0%。 [2006年論文](https://research-hub.nlr.gov/en/publications/solar-conversion-efficiency-of-photovoltaic-and-photoelectrolysis-2/) · [2005年報告、図2](https://digital.library.unt.edu/ark:/67531/metadc891558/m2/1/high_res_d/882797.pdf) |
-| Semonin et al.（2011） | PbSe量子ドット。$E_g\approx0.72$ eVの反射防止膜付きセルでピークEQE $114\pm1$%、対応する推定IQEは約130%。著者は、IQEの基準を85%と置いて、MEGがAM1.5G下の全光電流の約4%（約1 mA/cm²）を担うと推定した。IQEを外挿した閾値 $(2.61\pm0.03)E_g$ はフィット値。最高PCE 4.5%は別の0.98 eVセル。 [原著PDF、図1–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) |
-| Davis et al.（2015） | PbSeナノロッド。0.80 eV群のピークEQEは $122\pm3$%。同ギャップの最高性能セルは短絡電流密度23.5 mA/cm²、開放電圧0.08 V、FF 28%、PCE 0.54%。著者が推定したAM1.5Gでの短絡電流の増加は、MEGなしのIQEの置き方によって5.8%から最大12.5%まで変わる。EQEの群の統計と最高性能セルの電流電圧特性には別の出典を記録する。 [原著、表1・図3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) |
-| Gao et al.（2015）、Spoor et al.（2019） | Gaoのバイアスを印加したPbSe量子ドット薄膜では、二励起子Auger減衰成分の時定数は $170\pm10$ ps。Spoorは溶液中のPbSe量子ドット（0.95 eV）の生成収率とホット電子の緩和を用い、モデルから閾値 $2.7E_g$ を得た。寿命や速度を移す場合は試料形状、表面処理、電場を照合する。 [Gao](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Spoor](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf) |
-| Wang et al.（2023） | Pb–Sn混合ペロブスカイト、$E_g\approx1.24$ eV、報告された閾値は約 $2E_g$。250 nmセルのピークIQEは約161.5%、PCEは16.06%。560 nmセルでは約142.5%、19.19%。膜厚とともに吸収・回収・電圧も変わる。図3・4の数値データを別材料での検証に使える。 [原著、表1・図3–4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10562407/) · [出版社の数値データ](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-41758-w/MediaObjects/41467_2023_41758_MOESM4_ESM.xlsx) |
+| Shockley & Queisser (1961), Rühle (2016) | Radiative limit for a conventional cell. Rühle's tables for AM1.5G, 298.15 K and emission from both faces provide checks on peak efficiency, optimal gap and current–voltage characteristics. [Shockley & Queisser](https://doi.org/10.1063/1.1736034) · [Rühle](https://doi.org/10.1016/j.solener.2016.02.015) |
+| Hanna & Nozik (2006) | Under one-sun AM1.5G with each gap optimized separately, the conventional cell reaches 33.7% efficiency and ideal MEG reaches 44.4%. An earlier report from the same group gives about 42.0% with generation limited to two pairs. [2006 paper](https://research-hub.nlr.gov/en/publications/solar-conversion-efficiency-of-photovoltaic-and-photoelectrolysis-2/) · [2005 report, Fig. 2](https://digital.library.unt.edu/ark:/67531/metadc891558/m2/1/high_res_d/882797.pdf) |
+| Semonin et al. (2011) | A PbSe quantum-dot cell with an antireflection coating and $E_g\approx0.72$ eV reached a peak EQE of $114\pm1$% and an estimated IQE of about 130%. With a baseline IQE of 85%, the authors attributed about 4% of total AM1.5G photocurrent (about 1 mA/cm²) to MEG. The extrapolated IQE threshold of $(2.61\pm0.03)E_g$ is a fit. A separate 0.98 eV cell achieved the highest PCE of 4.5%. [Paper, Figs. 1–3](https://bdt.semi.ac.cn/download/0.95155851241439.pdf) |
+| Davis et al. (2015) | The 0.80 eV group of PbSe nanorod cells reached a peak EQE of $122\pm3$%. The best cell at this gap delivered 23.5 mA/cm² at short circuit, 0.08 V at open circuit, 28% FF and 0.54% PCE. The authors estimated a 5.8% to 12.5% increase in AM1.5G short-circuit current, depending on the assumed IQE without MEG. The analysis tracks the group's EQE statistics separately from the best cell's current–voltage data. [Paper, Table 1 and Figs. 3–5](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/) |
+| Gao et al. (2015), Spoor et al. (2019) | Gao measured a $170\pm10$ ps biexciton Auger decay component in a biased PbSe quantum-dot film. Spoor used generation yields and hot-electron relaxation in 0.95 eV PbSe quantum dots in solution to estimate a threshold of $2.7E_g$ from a model. Transferring these rates or lifetimes requires comparing sample geometry, surface treatment and electric field. [Gao](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Spoor](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf) |
+| Wang et al. (2023) | A mixed Pb–Sn perovskite with $E_g\approx1.24$ eV had a reported threshold near $2E_g$. The 250 nm cell reached about 161.5% peak IQE and 16.06% PCE. The 560 nm cell reached about 142.5% and 19.19%, respectively. Absorption, collection and voltage all change with thickness. Data for Figs. 3–4 could test the model on a second material. [Paper, Table 1 and Figs. 3–4](https://pmc.ncbi.nlm.nih.gov/articles/PMC10562407/) · [Publisher's numerical data](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-41758-w/MediaObjects/41467_2023_41758_MOESM4_ESM.xlsx) |
 
-PbSeでAuger寿命と吸収係数の実測値を使い、有限の移動度と抽出速度の影響を調べた先例がある。今回の比較では、同じAM1.5Gスペクトルで回収・電圧の損益分岐を描き、どの仮定に結果が敏感かを示す。 [Kirchartz & Rau（2009）](https://doi.org/10.1016/j.tsf.2008.11.028) · [Kirchartz博士論文、第6章](https://juser.fz-juelich.de/record/9378/files/Energie%26Umwelt_38.pdf)
+Earlier work used measured Auger lifetimes and absorption coefficients in PbSe to study finite mobility and extraction rates. The present comparison uses a common AM1.5G spectrum to map the break-even boundary between collection and voltage loss and assess its sensitivity to the assumptions. [Kirchartz & Rau (2009)](https://doi.org/10.1016/j.tsf.2008.11.028) · [Kirchartz dissertation, Chap. 6](https://juser.fz-juelich.de/record/9378/files/Energie%26Umwelt_38.pdf)
 
-## 共通入力と評価量
+## Common inputs and metrics
 
-ASTM G173-03の **Global Tilt** 列を1 sunの入力とする。波長 $\lambda$ をnmで扱う場合は、分光放射照度 $S_\lambda$（W/m²/nm）を光子1個のエネルギー $hc/(\lambda\times10^{-9})$ で割り、光子束 $\Phi_\lambda$（個/m²/s/nm）を得る。分母の入射電力 $P_{\rm in}=\int S_\lambda\,d\lambda$ は、公式の280–4000 nmデータを台形積分すると **1000.37 W/m²**。エネルギー軸で積分する場合は $\Phi_E=\Phi_\lambda|d\lambda/dE|$ を使う。 [NLRの基準スペクトル](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
+The one-sun input is the **Global Tilt** column of ASTM G173-03. With wavelength $\lambda$ in nm, dividing the spectral irradiance $S_\lambda$ (W/m²/nm) by the photon energy $hc/(\lambda\times10^{-9})$ gives the spectral photon flux $\Phi_\lambda$ (photons/m²/s/nm). Trapezoidal integration of the official 280–4000 nm data gives an incident power density $P_{\rm in}=\int S_\lambda\thinspace d\lambda$ of **1000.37 W/m²**. Integration over energy uses $\Phi_E=\Phi_\lambda\lvert d\lambda/dE\rvert$. [NLR reference spectrum](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
 
-- **生成収率 $Y$** は活性層が吸収した光子1個あたり、回収前に生成した電子・正孔対の平均数。
-- **内部量子効率 IQE** は活性層が吸収した光子1個あたり、外部回路で回収された電荷を素電荷 $q$ で割った値。**外部量子効率 EQE** は入射光子1個あたりの同じ量。活性層だけが電流を作るモデルでは $\mathrm{EQE}=A_{\rm act}\mathrm{IQE}$。論文間で吸収率の補正方法を照合する。
-- **発電効率 PCE** は $\max_V[VJ(V)]/P_{\rm in}=J_{\rm sc}V_{\rm oc}FF/P_{\rm in}$。EQE・IQEは波長ごとの対数、PCEは全スペクトルの入射電力に対する最大出力の割合。
+- **Generation yield $Y$** is the mean number of electron–hole pairs generated per photon absorbed by the active layer, before collection.
+- **Internal quantum efficiency (IQE)** is the charge collected in the external circuit, divided by the elementary charge $q$, per photon absorbed by the active layer. **External quantum efficiency (EQE)** uses incident photons as the denominator. When only the active layer produces current, $\mathrm{EQE}=A_{\rm act}\mathrm{IQE}$. Comparisons across papers require checking how each corrects for absorptance.
+- **Power conversion efficiency (PCE)** is $\max_V[VJ(V)]/P_{\rm in}=J_{\rm sc}V_{\rm oc}FF/P_{\rm in}$, where $FF$ is the fill factor. EQE and IQE count collected charges per photon at each wavelength. PCE compares maximum output power with incident power across the full spectrum.
 
-## 理想モデルの詳細釣り合い
+## Detailed balance in the ideal model
 
-比較条件は300 K、前面1半球への発光、完全背面反射、$E\ge E_g$ で吸収率1、生成した対の回収率1。通常型は $E\ge E_g$ で1対。理想MEGは $m(E)=\lfloor E/E_g\rfloor$ 対を生成する。最大2対のケース $m(E)=\min(2,\lfloor E/E_g\rfloor)$ も計算する。このモデルでは、生成後にバンド端へ緩和するまでの余剰エネルギーは光子あたり $E-mE_g$。
+The reference conditions are a 300 K cell, emission into the front hemisphere, a perfect rear reflector, unit absorptance at $E\ge E_g$ and complete pair collection. The conventional cell generates one pair at and above the gap. Ideal MEG produces $m(E)=\lfloor E/E_g\rfloor$ pairs. A separate calculation caps generation at two pairs, $m(E)=\min(2,\lfloor E/E_g\rfloor)$. Relaxation to the band edges dissipates $E-mE_g$ per photon.
 
-整数 $m$ の生成に対応する吸収帯域を $B_m$ とする。吸収と逆向きの放射が同じ帯域で起きる詳細釣り合いモデルでは、光子1個の放射が $m$ 対を失わせる。帯域ごとの放射の化学ポテンシャルは $mqV$。光子エネルギーをジュールで扱うと、1半球あたりの光子束と電流密度は次の式で計算できる。
+Let $B_m$ be the absorption band for generation of $m$ pairs. Under detailed balance the reverse radiative process occurs in the same band. Emission of one photon removes $m$ pairs, giving a photon chemical potential of $mqV$. With photon energy in joules, the photon flux per hemisphere and the current density are
 
 $$
 b(E,T,\mu)=\frac{2\pi E^2}{h^3c^2}\frac{1}{\exp[(E-\mu)/(k_BT)]-1}
 $$
 
 $$
-J(V)=q\sum_m m\int_{B_m}\bigl[\Phi_{\odot}(E)-b(E,T,mqV)+b(E,T,0)\bigr],dE.
+J(V)=q\sum_m m\int_{B_m}\bigl[\Phi_{\odot}(E)-b(E,T,mqV)+b(E,T,0)\bigr]\thinspace dE.
 $$
 
-$\Phi_{\odot}$ はAM1.5G光子束。最後の項はセルと同温度の周囲からの熱放射で、暗所・無バイアスで正味の電流がゼロになる。$0\le qV<E_g$ で最大出力点を探索する。通常型は $m=1$ だけを使う。現実モデルの平均収率 $Y=1.7$ は1対と2対の事象が混ざった平均であり、整数チャネルを用いる詳細釣り合いでは事象ごとに扱う。 [Lee et al.（2020）、理想階段型の式](https://www.mdpi.com/2076-3417/10/16/5558) · [Abrams et al.（2012）、放射の定式化の比較](https://www.sciencedirect.com/science/article/abs/pii/S092702481100715X)
+Here $\Phi_{\odot}$ is the AM1.5G photon flux. The last term accounts for thermal radiation from surroundings at the cell temperature, ensuring zero net current in the dark at zero bias. The maximum-power search spans $0\le qV\lt E_g$. The conventional case uses only $m=1$. A mean yield such as $Y=1.7$ arises from a mixture of one- and two-pair events. An integer-channel detailed-balance model treats those events separately. [Lee et al. (2020), ideal staircase model](https://www.mdpi.com/2076-3417/10/16/5558) · [Abrams et al. (2012), comparison of emission models](https://www.sciencedirect.com/science/article/abs/pii/S092702481100715X)
 
-公式スペクトルと上式を使った予備計算。$E_g=0.50\text{–}1.60$ eVを0.001 eV間隔で探索し、各ギャップで $VJ(V)$ を最大化した。理想MEGの多対計算は最大20対で打ち切った。この範囲の入力光子が作れる対は8対以下で、9対以上の太陽光による生成はゼロ。
+The preliminary scan maximized $VJ(V)$ at each $E_g$ from 0.50 to 1.60 eV in 0.001 eV steps using the official spectrum. The multipair calculation used a 20-pair cutoff. Even at the smallest gap in the scan the incident spectrum can generate at most eight pairs per photon, so solar generation vanishes for nine or more pairs.
 
-| モデル | セル温度と放射面 | 最適 $E_g$ | 最大PCE |
+| Model | Temperature and emitting faces | Optimal $E_g$ | Peak PCE |
 | --- | --- | ---: | ---: |
-| 通常型、Rühle条件 | 298.15 K、両面 | 1.337 eV | 33.16% |
-| 通常型 | 300 K、片面 | 1.336 eV | 33.69% |
-| 理想MEG、最大2対 | 300 K、片面 | 0.947 eV | 41.94% |
-| 理想MEG、多対 | 300 K、片面 | 0.698 eV | 44.41% |
+| Conventional, Rühle conditions | 298.15 K, both faces | 1.337 eV | 33.16% |
+| Conventional | 300 K, front only | 1.336 eV | 33.69% |
+| Ideal MEG, up to two pairs | 300 K, front only | 0.947 eV | 41.94% |
+| Ideal MEG, multiple pairs | 300 K, front only | 0.698 eV | 44.41% |
 
-## 現実モデルの生成と回収
+## Generation and collection in the device model
 
-### 生成時の熱緩和
+### Competition with cooling
 
-初期版ではバンドギャップを超えた光子がまず1対を作り、MEGで最大1対を追加する。$r=E_{\rm th}/E_g\ge2$ とし、追加生成確率 $p_2$ を2通りで評価する。
+In the initial model, each above-gap photon generates one pair and may produce one additional pair through MEG. For $r=E_{\rm th}/E_g\ge2$, the two forms of the additional generation probability $p_2$ are
 
 $$
 \begin{aligned}
-p_2^{\rm step}(E)&=p\,\mathbf{1}_{E\ge rE_g}, & 0\le p\le1,\\
-p_2^{\rm ramp}(E)&=\min\{1,\,s\max[0,E/E_g-r]\}, & s\ge0,\\
+p_2^{\rm step}(E)&=p\thinspace \mathbf{1}_{E\ge rE_g}, & 0\le p\le1,\\
+p_2^{\rm ramp}(E)&=\min\lbrace 1,\thinspace s\max[0,E/E_g-r]\rbrace , & s\ge0,\\
 Y(E)&=1+p_2(E) & (E\ge E_g).
 \end{aligned}
 $$
 
-階段型の $p=0.70$ は提示された仮定。ランプ型の $s$ は光子エネルギーが $E_g$ 増えるごとの追加収率の増分で、$r$ は立ち上がりの位置。実測の生成収率にフィットした $p_2$ には、MEGの前にエネルギーを失う熱緩和との競合が含まれる。失われた余剰エネルギーの目安は $E-Y(E)E_g$。三励起子以上が観測される範囲を再現する段階では、各対数の生成確率 $p_m(E)$ と $Y=\sum_m mp_m$ に拡張する。 [Beard et al.（2010）](https://doi.org/10.1021/nl101490z) · [Spoor et al.（2019）](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf)
+The step model assumes $p=0.70$. In the ramp model, $s$ is the increase in yield for each $E_g$ increase in photon energy before saturation, and $r$ sets the onset. A fit of $p_2$ to measured generation yields already includes competition with thermal relaxation before MEG. An estimate of the energy dissipated is $E-Y(E)E_g$. Extension to a regime with three or more excitons would require the full distribution of pair counts $p_m(E)$ and $Y=\sum_m mp_m$. [Beard et al. (2010)](https://doi.org/10.1021/nl101490z) · [Spoor et al. (2019)](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf)
 
-冷却速度の変更を直接調べる段階では、生成収率のフィットを、熱い単励起子から二励起子への遷移と段階的な冷却を競合させる速度モデルに置き換える。各エネルギー段の分岐は、競合がこの2過程なら $k_{\rm MEG}/(k_{\rm MEG}+k_{\rm cool})$。冷却後も閾値より上にいる場合は次の段でも競合が続く。速度の校正には同一試料の生成収率と時間分解測定を使う。 [Spoor et al.（2019）](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf)
+To study changes in cooling rates directly, the proposed kinetic model replaces the yield fit with competition between hot single-exciton conversion to a biexciton and stepwise cooling. For those two processes alone, the branching probability at each energy step is $k_{\rm MEG}/(k_{\rm MEG}+k_{\rm cool})$. If the cooled exciton remains above threshold, the competition continues at the next step. Rate calibration requires generation yields and time-resolved measurements on the same sample. [Spoor et al. (2019)](https://pure.tudelft.nl/ws/files/50694428/acsaem.8b01779.pdf)
 
-### Auger再結合と電荷回収
+### Auger recombination and charge collection
 
-最初の対の回収確率を $c_1$、MEGで生まれた追加対の回収確率を $c_2$ とする。最初の対の回収が二励起子の形成に依存しない近似では、
+Let $c_1$ and $c_2$ denote the collection probabilities for the first and extra pairs. If biexciton formation leaves first-pair collection unchanged,
 
 $$
-\mathrm{EQE}(E,V)=A_{\rm act}(E)\,[c_1(E,V)+p_2(E)c_2(E,V)].
+\mathrm{EQE}(E,V)=A_{\rm act}(E)\thinspace [c_1(E,V)+p_2(E)c_2(E,V)].
 $$
 
-$A_{\rm act}$ は入射分のうち活性層が吸収する割合。光学モデルでは反射、透過、電極などでの寄生吸収と区別する。追加対の回収を速度で近似する場合は、二励起子の電荷分離率とAuger減衰率の分岐 $k_{\rm sep}/(k_{\rm sep}+k_{\rm A})$ に、その後の輸送・回収確率を掛ける。これは、最初の電荷移動後に残る荷電励起子の損失も回収確率に含めた有効モデル。最初の対の回収にも影響がある場合は、単励起子・二励起子の分岐ごとに回収数を設定する。 [Gao et al.（2015）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Davis et al.（2015）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
+The optical model separates the fraction of incident light absorbed in the active layer, $A_{\rm act}$, from reflection, transmission and parasitic absorption in electrodes and other layers. A rate approximation for extra-pair collection multiplies the branching fraction for biexciton charge separation versus Auger decay, $k_{\rm sep}/(k_{\rm sep}+k_{\rm A})$, by the subsequent transport and collection probability. That effective probability includes loss of the charged exciton remaining after the first transfer. If the first pair is also affected, the single-exciton and biexciton branches need separate collected charge counts. [Gao et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4569798/) · [Davis et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
 
-EQEだけから推定できるのは、吸収率で補正した後でも主に $c_1+p_2 c_2$。$p_2$ と $c_2$ を個別に求めるには、同等の試料条件で測った吸収率、時間分解分光・光電流などが必要になる。材料の過渡分光データは多光子吸収や光帯電の補正条件も記録する。実測EQEを使う検証では $J_{\rm sc}=q\int\Phi_{\odot}\,\mathrm{EQE}\,dE$ と直接積分する。 [McGuire et al.（2010）](https://pubmed.ncbi.nlm.nih.gov/20459066/) · [Davis et al.（2015）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
+Even after correcting for absorptance, EQE mainly constrains $c_1+p_2 c_2$. Separating $p_2$ from $c_2$ requires absorptance measurements together with independent information from time-resolved spectroscopy or photocurrent measurements under comparable sample conditions. Transient spectroscopy records should specify corrections for multiphoton absorption and photocharging. Validation against measured EQE uses direct integration, $J_{\rm sc}=q\int\Phi_{\odot}\thinspace \mathrm{EQE}\thinspace dE$. [McGuire et al. (2010)](https://pubmed.ncbi.nlm.nih.gov/20459066/) · [Davis et al. (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4667436/)
 
-### 電圧と電流電圧特性
+### Voltage and current density
 
-実デバイスの最初の近似には単一ダイオード式を使う。電流密度 $J$ は発電向きを正とし、直列抵抗 $R_s$ と並列抵抗 $R_{\rm sh}$ は面積規格化する。
+The first device approximation uses a single diode. Current density $J$ is positive for power generation. Series resistance $R_s$ and shunt resistance $R_{\rm sh}$ are area normalized.
 
 $$
 \begin{aligned}
-J(V)&=J_{\rm ph}(V_j)-J_0\,[\exp(qV_j/(nk_BT))-1]-V_j/R_{\rm sh},\\
+J(V)&=J_{\rm ph}(V_j)-J_0\thinspace [\exp(qV_j/(nk_BT))-1]-V_j/R_{\rm sh},\\
 V_j&=V+JR_s,\qquad
-J_{\rm ph}(V_j)=q\int\Phi_{\odot}(E)\,\mathrm{EQE}(E,V_j)\,dE.
+J_{\rm ph}(V_j)=q\int\Phi_{\odot}(E)\thinspace \mathrm{EQE}(E,V_j)\thinspace dE.
 \end{aligned}
 $$
 
-ダイオード項は暗時の電流電圧特性で校正し、同じ試料の明時の曲線で $J_{\rm sc}$、$V_{\rm oc}$、FF、PCEを検証する。初期版では分光回収率を電圧に対して一定とする。明時の曲線を再現できない場合は、バイアスを変えたEQEなどでその仮定を検証する。短絡時の回収前損失は光電流の項に、動作電圧に伴う再結合はダイオード項に反映する。全暗電流をフィットした有効係数 $J_0$ には放射・非放射の両方が含まれる。両者を個別に推定する段階では、絶対強度を校正した発光や分光吸収を追加の制約にする。 [Rau（2007）、通常の単接合セルにおける発光と回収の相反関係](https://doi.org/10.1103/PhysRevB.76.085303)
+The proposed calibration fits the diode term to dark current–voltage data and checks $J_{\rm sc}$, $V_{\rm oc}$, FF and PCE against the illuminated curve for the same sample. The initial assumption is bias-independent spectral collection. Failure to reproduce the light curve calls for testing that assumption with measurements such as bias-dependent EQE. The photocurrent term accounts for losses before collection at short circuit. The diode term describes recombination as operating voltage rises. The effective coefficient $J_0$ fitted to total dark current includes radiative and nonradiative contributions. Separating them requires further constraints such as absolutely calibrated emission or spectral absorptance. [Rau (2007), reciprocity between emission and collection in conventional single-junction cells](https://doi.org/10.1103/PhysRevB.76.085303)
 
-### パラメータの出典
+### Parameter provenance
 
-- **測定値・指定データ。** ASTMの放射照度、デバイスのEQE・反射率・明暗の電流電圧曲線、材料の過渡分光・光電流。各曲線に試料、バイアス、測定条件を記録する。
-- **測定に基づく推定値。** 光学モデルの活性層吸収率とそこから算出したIQE、スペクトルからフィットした閾値・勾配、過渡信号からフィットした時定数、ダイオードの有効パラメータ。元データとフィットした範囲を記録する。
-- **比較用の仮定。** 1.1 eV、$2.5E_g$、追加生成確率70%の階段型、理想モデルの完全回収、MEGを無効にした仮想対照。実測で拘束できない $c_2$ などは範囲として扱う。
+- **Measured and reference data** include ASTM irradiance, device EQE, reflectance, light and dark current–voltage curves, transient spectroscopy and photocurrent. Each curve should identify the sample, bias and measurement conditions.
+- **Estimates from measurements** include modeled active-layer absorptance and derived IQE, fitted spectral onsets and slopes, time constants from transients and effective diode parameters. Each estimate needs the original data and fit range.
+- **Comparison assumptions** include the 1.1 eV gap, $2.5E_g$ threshold, 70% step probability, complete collection in the ideal model and a hypothetical control with MEG disabled. Parameters such as $c_2$ remain ranges when measurements cannot constrain them.
 
-## 勝敗を判定する比較
+## Comparisons and break-even criterion
 
-1. **同じセルでの寄与。** ギャップ・吸収・通常の回収・暗電流を固定し、$p_2=0$ の仮想対照と比較する。これで追加対だけの寄与が出る。
-2. **MEGを導入したときの損益。** 追加回収 $c_2$、閾値 $r$、暗電流 $J_0$、最初の対の回収 $c_1$ を動かし、$\Delta\mathrm{PCE}=0$ の境界を求める。初回は $E_g=0.50\text{–}1.60$ eV、$r=2\text{–}4$、$p$ または $s$ と $c_2$ は0–1を感度分析用の範囲とし、実デバイスの電圧損失は校正値から振る。
-3. **放射限界との距離。** 同じギャップの通常型放射限界と、通常型のギャップを最適化した放射限界の両方と比べる。実デバイスの効率向上と、通常型の理論上限を超えられる条件を、それぞれ数値で判定する。
+1. **Contribution in the same cell.** Hold the gap, absorption, conventional collection and dark current fixed. Comparing with a hypothetical $p_2=0$ control isolates the contribution of the extra pair.
+2. **Net benefit of introducing MEG.** Vary $c_2$, $r$, $J_0$ and $c_1$ to locate $\Delta\mathrm{PCE}=0$. Initial sensitivity ranges span 0.50–1.60 eV for $E_g$, 2–4 for $r$ and 0–1 for $p$ or $s$ and for $c_2$. Vary voltage losses around the device calibration.
+3. **Distance from the radiative limit.** Compare with conventional radiative limits at the same gap and at the conventional optimum. These comparisons distinguish a gain over a real device from exceeding the theoretical conventional limit.
 
-同じ照明で、短絡電流が対照より相対 $g$ 増えるとき、最大出力で勝つ条件は厳密に
+At fixed illumination, a relative short-circuit current gain $g$ improves maximum power exactly when
 
 $$
-\frac{(V_{\rm oc}FF)_{\rm MEG}}{(V_{\rm oc}FF)_{\rm ref}}>\frac{1}{1+g}.
+\frac{(V_{\rm oc}FF)_{\rm MEG}}{(V_{\rm oc}FF)_{\rm ref}}\gt \frac{1}{1+g}.
 $$
 
-### 提示条件でのスペクトル積分
+### Spectral integration for the reference scenario
 
-$E_g=1.1$ eV、追加生成確率 $p=0.70$、完全吸収・完全回収を仮定し、閾値を振った。AM1.5G積分では通常型の $J_{\rm sc}$ は44.23 mA/cm²。追加電流は閾値波長までの光子束の積分に $0.70q$ を掛けた値。
+With $E_g=1.1$ eV, $p=0.70$, complete absorption and full collection, AM1.5G integration gives a conventional $J_{\rm sc}$ of 44.23 mA/cm². Multiplying the photon flux integrated up to the threshold wavelength by $0.70q$ gives the additional current.
 
-| 閾値 | 追加生成が起きる波長 | $\Delta J_{\rm sc}$ | 通常型に対する相対電流増加 |
+| Threshold | Wavelengths eligible for MEG | $\Delta J_{\rm sc}$ | Relative current gain |
 | --- | ---: | ---: | ---: |
-| $2.0E_g$ | 563.6 nm以下 | 7.43 mA/cm² | 16.81% |
-| $2.5E_g$ | 450.9 nm以下 | 2.47 mA/cm² | 5.58% |
-| $3.0E_g$ | 375.7 nm以下 | 0.57 mA/cm² | 1.30% |
+| $2.0E_g$ | Up to 563.6 nm | 7.43 mA/cm² | 16.81% |
+| $2.5E_g$ | Up to 450.9 nm | 2.47 mA/cm² | 5.58% |
+| $3.0E_g$ | Up to 375.7 nm | 0.57 mA/cm² | 1.30% |
 
-提示条件の $2.5E_g$ では、$V_{\rm oc}FF$ が相対約5.3%以上下がると、追加電流をすべて回収しても出力の優位が消える。この値は、指定の仮想セルの電流増分から計算した損失の許容幅。 [NLRの基準スペクトル](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
+At $2.5E_g$, a relative loss of about 5.3% or more in $V_{\rm oc}FF$ eliminates the power advantage even with full collection. This tolerance follows from the current gain in the specified hypothetical cell. [NLR reference spectrum](https://www.nlr.gov/grid/solar-resource/spectra-am1.5)
 
-## Python実装時の検証順序
+## Validation plan for the Python implementation
 
-1. **理想モデル。** 公式スペクトルの積分電力、上記の効率と最適ギャップ、$m=1$ への縮退を照合する。熱平衡での正味電流ゼロ、波長軸とエネルギー軸の積分の一致、閾値の積分区間分割、格子幅・多対打ち切りに対する収束を確認する。
-2. **デバイス再現。** DavisのPbSeナノロッドのEQEとAM1.5G下の電流電圧特性から始める。測定点と図から読み取った点を区別し、吸収率から算出したIQEやフィットした閾値には推定値の印を付ける。$J_{\rm sc}$ を分光積分と電流電圧曲線の双方から照合し、差は波長カバー範囲、分光ミスマッチ、試料の違いも含めて記録する。Semoninの量子ドットセルとWangの別材料のデータで、同じ式の適用範囲を確認する。
-3. **感度分析。** $E/E_g$ に対する生成収率とEQE、主要条件の電流電圧・電力曲線、$E_g$ と閾値に対する効率のマップを作る。追加回収率と暗電流または電圧損失のマップに $\Delta\mathrm{PCE}=0$ の等高線を描く。MEGなしのIQE基準や吸収率の不確かさを振り、損益分岐線が動く幅を示す。
+1. **Ideal model.** Check integrated incident power, peak efficiencies and optimal gaps against the benchmarks above. Recover the conventional limit at $m=1$. Check zero net current at equilibrium, agreement between wavelength and energy integrals, splitting at thresholds, and convergence with grid spacing and the pair cutoff.
+2. **Device comparisons.** Start with Davis's PbSe nanorod EQE and AM1.5G current–voltage data. Distinguish measured values from digitized points and flag derived IQE and fitted thresholds as estimates. Compare $J_{\rm sc}$ from spectral integration with the current–voltage curve, recording differences in wavelength coverage, spectral mismatch and sample identity. Further tests include Semonin's quantum-dot cells and Wang's alternative absorber.
+3. **Sensitivity analysis.** Plot generation yield and EQE against $E/E_g$, current–voltage and power curves for key cases, and efficiency against gap and threshold. Trace $\Delta\mathrm{PCE}=0$ on maps of extra-pair collection versus dark current or voltage loss. Vary baseline IQE without MEG and the absorptance assumptions to quantify shifts in the break-even boundary.

@@ -1,110 +1,116 @@
-# MEGによるPCE増分の複合改善境界
+# Pareto boundaries for combined improvements in the PCE gain from MEG
 
-前回の三条件を全720モデルで満たした0.80 eV PbSeナノロッド／ZnOの112設計を再利用した。初期生成、正トリオンに対応する中間状態寿命、第2局所移動、直列抵抗、順方向損失を変えたとき、**＋0.10と＋0.15ポイントは、最大電力点での追加回収が80%まで下がる仮定でも、独立・連動の両モデルに成立点がある。＋0.20ポイントは保持率と物性の連動に強く依存する。** 以下の成立は同一設計・同一改善量で全720モデルを通ることを意味する。 [前回の第四条件解析](fourth-condition-study.md) · [境界の数表](results/fourth-pareto/boundary_summary.csv)
+The [fourth-criterion analysis](fourth-condition-study.md) started from 112 designs for a 0.80 eV PbSe nanorod/ZnO cell that met three criteria in every one of 720 scenarios. This study varies five properties together across those designs. They are the initial MEG generation rate, the lifetime of the intermediate state associated with a positive trion, the second local transfer time, series resistance and forward loss. A design succeeds only if the same changes to the same design work in all 720 scenarios.
 
-![四つの利得目標のパレート境界](results/fourth-pareto/pareto_boundaries.png)
+**Both independent and coupled changes can yield gains of +0.10 and +0.15 percentage points (pp), even when the cell retains only 80% of extra collection at maximum power. A gain of +0.20 pp depends strongly on retention and on how the material properties change together.** [Boundary table](results/fourth-pareto/boundary_summary.csv)
 
-## 評価方法
+![Pareto boundaries for four targets for the PCE gain from MEG](results/fourth-pareto/pareto_boundaries.png)
 
-利得は同じ光学・材料・接合を使ったMEGオン・オフの最大電力差。三条件は、同じ内部電圧で順方向の指数枝を未処理の50%以下、実効第2移動を50 ps以下、初期MEG生成確率を未処理以上とした。負荷時の寿命・移動時間は未測定のため、50 psは前回の速度モデルで定義した短絡側の制約を使用。さらにオン・オフ両方の開放電圧が元の回路フィット範囲内に入ることを要求した。 [三条件の定義](interface-architecture-study.md)
+## Evaluation method
 
-今回は「接合内部電圧が100 mV上がったときの保持率」を使った前回の感度とは定義を変えた。**各設計・各モデル・各改善条件で、MEGありの最大電力点そのものにおける内部の追加光電流源の短絡比を100%、90%、80%に合わせた。** 短絡から接合内部電圧に対し直線で低下する形を主モデルとし、一次光電流源と初期生成には同じ電圧依存を課していない。保持率は旧モデルの直列抵抗補正を施した内部追加源に対する比であり、端子の追加電流比とは区別する。
+The gain compares maximum power with MEG on and off for the same optics, material and junction, expressed as a difference in PCE. The [three original criteria](interface-architecture-study.md) require the exponential forward branch at the same internal voltage to fall to at most 50% of the untreated value, the effective second transfer time to stay at or below 50 ps, and the initial MEG generation probability to equal or exceed its untreated value. The 50 ps constraint applies at short circuit in the earlier kinetic model because lifetimes and transfer times under load remain unmeasured. Both MEG-on and MEG-off open-circuit voltages must also lie within the original circuit fit range.
 
-内部電圧を $u$、端子短絡時の内部電圧を $u_{sc}$、内部の一次・追加光電流源を $S_1,X$、順方向と並列の損失を $L(u)$、直列抵抗係数を $r$ とする。最大電力点では $J=S_1+\rho X-L(u)$、端子電圧は $u-rJ$。最大電力点での追加源の傾き $-X(1-\rho)/(u-u_{sc})$ を含め、$d[(u-rJ)J]/du=0$ を解いた。短絡と開放電圧の境界も再確認した。既存J–Vソルバーで再最適化した動作点と比較して、指定した保持率と電力を検証した。 [計算コード](meg_sim/fourth_pareto.py) · [数値検証](results/fourth-pareto/validation.csv)
+The previous study specified retention after a 100 mV rise in internal junction voltage. Here **each design, scenario and intervention has an internal extra photocurrent source set to 100%, 90% or 80% of its short-circuit value at its own MEG-on maximum power point (MPP)**. The main model assumes a linear decline with internal voltage from short circuit. It leaves the primary source and initial generation independent of this decline. Retention refers to the internal extra source after the earlier series-resistance correction. The corresponding ratio of extra currents at the terminals can differ.
 
-| 改善軸 | 今回の最大変更 | 独立モデルで動かす量 |
+Let $u$ be internal voltage, $u_{sc}$ its value at terminal short circuit, $S_1$ and $X$ the primary and extra internal photocurrent sources at short circuit, $L(u)$ the forward and shunt losses, and $r$ the series-resistance coefficient. At the MPP with retention $\rho$, current density is $J=S_1+\rho X-L(u)$ and terminal voltage is $u-rJ$. The solver finds $d[(u-rJ)J]/du=0$, including the extra source slope $-X(1-\rho)/(u-u_{sc})$ at the MPP. It checks the short- and open-circuit boundaries again. An independent reoptimization with the existing J–V solver verifies the requested retention and power. [Calculation](meg_sim/fourth_pareto.py) · [Numerical checks](results/fourth-pareto/validation.csv)
+
+| Property | Maximum change | Independent model |
 | --- | ---: | --- |
-| 初期MEG生成速度 $k_M$ | +100% | 冷却とホット流出を固定して生成と競合させる。確率は飽和する。 |
-| 正トリオンに対応する寿命 $\tau_+$ | +100% | 第1移動後の有効消滅率の逆数。PbSe側の別の欠陥捕獲は固定。 |
-| 第2局所移動時間 | −40% | PbSeから受容状態に達するまでの時間を短縮。酸化物からの脱出時間は固定。 |
-| 直列抵抗 $R_s$ | −60% | 接合と酸化物を含む総直列抵抗を削減。 |
-| 順方向損失係数 $D$ | −60% | 各ケースの残留床を超える指数枝の成分を削減。 |
+| Initial MEG generation rate $k_M$ | +100% | Generation competes with fixed cooling and hot-carrier escape rates. The probability saturates. |
+| Lifetime $\tau_+$ associated with the positive trion | +100% | Inverse effective decay rate after the first transfer. Separate defect trapping in PbSe stays fixed. |
+| Second local transfer time | −40% | Shorten transfer from PbSe to the accepting state at fixed oxide escape time. |
+| Series resistance $R_s$ | −60% | Reduce total series resistance, including the junction and oxide. |
+| Forward-loss coefficient $D$ | −60% | Reduce the exponential component above each scenario's residual floor. |
 
-連動モデルでは同じ5つの名目入力を使い、次の物理仮説を適用した。
+The coupled model takes the same five nominal inputs and applies three physical hypotheses.
 
-- **接触結合とホット流出。** 第2注入を速める変更は第1注入も弱く速め、初期MEGと競合するホット流出を増やす。基準のホット流出率に、名目第2局所時間の残存比の逆数の4乗を掛けた。正トリオン寿命を延ばす場合には、波動関数重なりの低下を想定し、寿命が2倍のとき局所移動時間に20%の代償を加えた。生成速度2倍のとき中性Auger率を25%上げる弱い競合も試した。
-- **欠陥活性と帯裾。** 順方向損失の床より上を下げる操作を、界面と膜の欠陥活性の共通低減に対応させた。捕獲、並列損失と通常電荷の損失も減る。浅い帯裾が界面欠陥活性と共有されるモデルでは、有用な注入経路も弱まる。一次光電流源を再計算した。
-- **勾配の直列抵抗。** 連動モデルの抵抗削減は基材・電極側に作用する。機能分離型の勾配通過に伴う追加の直列抵抗は残る。勾配の寸法と帯端分布は固定した。
+- **Contact coupling and hot-carrier escape.** Faster second injection also accelerates first injection slightly and increases hot-carrier escape, which competes with MEG. The baseline hot-escape rate is multiplied by the inverse fourth power of the fraction of nominal second local transfer time remaining. A longer trion lifetime is assumed to reduce wavefunction overlap, increasing local transfer time by 20% when the lifetime doubles. A weaker competing effect raises the neutral Auger rate by 25% when the generation rate doubles.
+- **Defect activity and band tails.** A reduction in above-floor forward loss represents a common decrease in interface and film defect activity. Trapping, shunt losses and conventional charge losses fall as well. Where interface defects share the shallow band tail, useful injection paths also weaken. The model recalculates the primary photocurrent source.
+- **Resistance of the graded region.** The resistance reduction affects the substrate and electrodes. The function-separated interface retains the extra series resistance of transport through its graded region. The grading dimensions and band-edge profile remain fixed.
 
-これらは競合を明示する連動仮説。指数4、寿命延長に対する移動の20%変化、Auger率の25%変化は対象接合の実測から決められない。初期生成、浅い帯裾を経由する輸送、接合電力変換を独立に動かした解との差を、その仮定への感度として読む。 [先行する連動解析](fourth-condition-study.md) · [ZnO帯裾と光電圧の実測例](https://doi.org/10.1002/aenm.201301544) · [浅い帯裾を介する移動の実測例](https://doi.org/10.1039/C8NH00030A)
+The exponent of 4, the 20% transfer-time penalty for a longer lifetime and the 25% change in Auger rate are assumptions. Measurements on this junction do not establish their values. Comparing with independent changes in generation, shallow-tail transport and junction power conversion tests sensitivity to these couplings. [Earlier coupled analysis](fourth-condition-study.md) · [Measurements of ZnO band tails and photovoltage](https://doi.org/10.1002/aenm.201301544) · [Transfer through shallow band tails](https://doi.org/10.1039/C8NH00030A)
 
-## 四つの目標の成立境界
+## Feasibility boundaries for four targets
 
-5軸をそれぞれ上限の0、25、50、75、100%で走査した。各構造、各保持率、各目標に対し、ほかの成立点が全5軸で同等以下、かつ少なくとも1軸で小さい点を除いた。残る点が格子上のPareto境界。表はその中で**最大の正規化改善量**を最小にした値で、例えば0.50は、どの軸も個別の上限の半分以下で成立することを示す。各軸の物理的難しさを同等とする尺度であり、実験コストの推定ではない。 [格子Pareto点](results/fourth-pareto/pareto_front.csv)
+The grid samples each change at 0%, 25%, 50%, 75% and 100% of its cap. For each model, architecture, retention and target, a feasible point is discarded if another feasible point requires no more change on any axis and less change on at least one. The remaining points form the [grid Pareto frontier](results/fourth-pareto/pareto_front.csv).
 
-| モデル・界面 | MPP保持率 | ＋0.05 | ＋0.10 | ＋0.15 | ＋0.20 | 相対改善上限内の最大利得 |
+Each target column gives the smallest attainable value of the **largest normalized change** on that frontier. For example, 0.50 means that all changes can stay at or below half of their respective caps. This measure gives equal weight to the normalized changes. It does not estimate experimental cost. The last column gives the best minimum gain within the caps.
+
+| Model and interface | MPP retention | +0.05 pp | +0.10 pp | +0.15 pp | +0.20 pp | Best minimum gain |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 独立・均質 | 100% | 0 | 0.25 | 0.75 | 1.00 | ＋0.24791 pp |
-| 独立・均質 | 90% | 0 | 0.25 | 0.75 | 1.00 | ＋0.22278 pp |
-| 独立・均質 | 80% | 0 | 0.50 | 0.75 | 成立点なし | ＋0.19763 pp |
-| 独立・機能分離 | 100% | 0 | 0.25 | 0.75 | 1.00 | ＋0.24293 pp |
-| 独立・機能分離 | 90% | 0 | 0.50 | 0.75 | 1.00 | ＋0.21831 pp |
-| 独立・機能分離 | 80% | 0 | 0.50 | 0.75 | 成立点なし | ＋0.19365 pp |
-| 連動・均質 | 100% | 0 | 0.25 | 0.75 | 1.00 | ＋0.22399 pp |
-| 連動・均質 | 90% | 0 | 0.50 | 0.75 | 1.00 | ＋0.20132 pp |
-| 連動・均質 | 80% | 0 | 0.50 | 1.00 | 成立点なし | ＋0.17863 pp |
-| 連動・機能分離 | 100% | 0 | 0.25 | 0.75 | 1.00 | ＋0.21893 pp |
-| 連動・機能分離 | 90% | 0 | 0.50 | 0.75 | 成立点なし | ＋0.19678 pp |
-| 連動・機能分離 | 80% | 0 | 0.50 | 1.00 | 成立点なし | ＋0.17461 pp |
+| Independent, uniform | 100% | 0 | 0.25 | 0.75 | 1.00 | +0.24791 pp |
+| Independent, uniform | 90% | 0 | 0.25 | 0.75 | 1.00 | +0.22278 pp |
+| Independent, uniform | 80% | 0 | 0.50 | 0.75 | None | +0.19763 pp |
+| Independent, function-separated | 100% | 0 | 0.25 | 0.75 | 1.00 | +0.24293 pp |
+| Independent, function-separated | 90% | 0 | 0.50 | 0.75 | 1.00 | +0.21831 pp |
+| Independent, function-separated | 80% | 0 | 0.50 | 0.75 | None | +0.19365 pp |
+| Coupled, uniform | 100% | 0 | 0.25 | 0.75 | 1.00 | +0.22399 pp |
+| Coupled, uniform | 90% | 0 | 0.50 | 0.75 | 1.00 | +0.20132 pp |
+| Coupled, uniform | 80% | 0 | 0.50 | 1.00 | None | +0.17863 pp |
+| Coupled, function-separated | 100% | 0 | 0.25 | 0.75 | 1.00 | +0.21893 pp |
+| Coupled, function-separated | 90% | 0 | 0.50 | 0.75 | None | +0.19678 pp |
+| Coupled, function-separated | 80% | 0 | 0.50 | 1.00 | None | +0.17461 pp |
 
-＋0.05の追加改善ゼロは、未変更で全設計が成立するという意味ではない。均質では各保持率で8/8。機能分離では100%、90%、80%の順に104/104、100/104、88/104だった。格子で＋0.20を達成した連動・均質90%には2つのPareto点しかなく、最大利得の余裕も0.00132ポイント。機能分離90%は0.00322ポイント不足する。低い保持率での＋0.20を判断するには、特に負荷時の回収に対する仮定が結果を左右する。 [設計別の境界](results/fourth-pareto/boundary_summary.csv)
+A zero for +0.05 pp means at least one design needs no further change. All 8/8 uniform designs qualify at each retention. Among function-separated designs, 104/104, 100/104 and 88/104 qualify at 100%, 90% and 80% retention, respectively. At 90% retention the coupled uniform model has just two grid Pareto points for +0.20 pp, with a maximum margin of 0.00132 pp. The corresponding function-separated model falls short by 0.00322 pp. Assumptions about collection under load thus matter especially near the +0.20 pp boundary. [Boundaries by design](results/fourth-pareto/boundary_summary.csv)
 
-探索の最初に9ケースから全720の利得下限の上界を得て、残る候補を720ケースで再評価した。上界が目標に届かない候補は真の最小値も目標に達しない。格子の全Pareto点の成立と最大利得をこの方法で確認した。格子間の連続空間や、ここで指定した物性上限を超える点には同じ証明を適用しない。 [探索件数](results/fourth-pareto/screening.csv)
+The search first uses nine scenarios to bound the minimum gain over all 720 from above. If that bound falls short of the target, the full minimum must also fall short. The search reevaluates surviving candidates across all 720 scenarios. This procedure checks the feasibility of every reported grid Pareto point and the maximum grid gain. Its guarantees apply only to the tested grid and property caps. [Screening counts](results/fourth-pareto/screening.csv)
 
-![90%のMPP保持率での物性改善トレードオフ](results/fourth-pareto/pareto_lever_tradeoffs.png)
+![Trade-offs among physical changes at 90% MPP retention](results/fourth-pareto/pareto_lever_tradeoffs.png)
 
-### 格子間で改善を分担した成立例
+### Feasible combinations between grid points
 
-格子の代表Pareto方向と、5軸のうち任意の組を同じ正規化率で改善する496点を調べ、通過した方向に沿って720ケースで境界を絞った。以下はその範囲で最大正規化改善量を小さくした成立例。連続空間すべてでの最小値を示すものではない。百分率は丸め表示であり、境界の再計算にはCSVの値を使う。 [全43組の精密化例](results/fourth-pareto/refined_profiles.csv)
+The refinement examined representative directions from the grid Pareto frontier and 496 points that apply equal normalized changes to selected subsets of the five properties. The search narrowed each successful direction using all 720 scenarios. The examples below keep the largest normalized change small among the directions examined. Global optimality over the continuous space remains open. Percentages are rounded for display. Use the full values in the [43 refined profiles](results/fourth-pareto/refined_profiles.csv) to reproduce the boundaries.
 
-| ＋0.10の連動モデル | MPP保持率 | 生成速度 | トリオン寿命 | 局所第2移動時間 | 直列抵抗操作 | 順方向損失の床超過分 |
+| Coupled design for +0.10 pp | MPP retention | Generation rate | Trion lifetime | Second local transfer time | Series resistance adjustment | Above-floor forward loss |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 均質868 | 100% | ＋17.6% | ＋17.6% | −7.0% | −10.5% | −10.5% |
-| 均質868 | 90% | ＋26.9% | ＋26.9% | −10.7% | −16.1% | −16.1% |
-| 均質868 | 80% | ＋37.9% | ＋37.9% | −15.1% | −22.7% | −22.7% |
-| 機能分離2888 | 100% | ＋20.1% | 0 | −8.1% | −12.1% | −12.1% |
-| 機能分離2888 | 90% | ＋28.3% | ＋28.3% | −11.3% | −17.0% | −17.0% |
-| 機能分離2888 | 80% | ＋39.4% | ＋39.4% | −15.8% | −23.7% | −23.7% |
+| Uniform 868 | 100% | +17.6% | +17.6% | −7.0% | −10.5% | −10.5% |
+| Uniform 868 | 90% | +26.9% | +26.9% | −10.7% | −16.1% | −16.1% |
+| Uniform 868 | 80% | +37.9% | +37.9% | −15.1% | −22.7% | −22.7% |
+| Function-separated 2888 | 100% | +20.1% | 0 | −8.1% | −12.1% | −12.1% |
+| Function-separated 2888 | 90% | +28.3% | +28.3% | −11.3% | −17.0% | −17.0% |
+| Function-separated 2888 | 80% | +39.4% | +39.4% | −15.8% | −23.7% | −23.7% |
 
-連動モデルの表は名目入力。機能分離2888の90%行では、実効第2移動の最大値48.15 ps、最大順方向残存比0.314、律速ケースでのトリオン寿命385 ps、総直列抵抗1.171 Ω·cm²。均質868の対応値は26.29 ps、0.379、381 ps、1.090 Ω·cm²。機能分離例は50 psへの余裕が約1.85 psで、名目11.3%の時間短縮が全体の移動時間にそのまま反映されるわけではない。同じ90%で独立モデルの最大正規化改善量は均質0.248、機能分離0.260。連動では0.269、0.283が必要になった。 [改善後の実効値](results/fourth-pareto/refined_profiles.csv)
+The coupled-model table gives nominal inputs. At 90% retention, function-separated design 2888 has a maximum effective second transfer time of 48.15 ps and a maximum retained forward-loss fraction of 0.314. In the limiting scenario its trion lifetime is 385 ps and its total series resistance is 1.171 Ω·cm². The corresponding values for uniform design 868 are 26.29 ps, 0.379, 381 ps and 1.090 Ω·cm². The function-separated example has only about 1.85 ps of margin to the 50 ps limit. The nominal 11.3% reduction applies to local transfer, so its effect on overall transfer time differs. At 90% retention the largest normalized changes in the independent model are 0.248 for the uniform and 0.260 for the function-separated design. Coupling raises them to 0.269 and 0.283. [Effective properties after intervention](results/fourth-pareto/refined_profiles.csv)
 
-接触の高速化と寿命延長を直接要求しない選択肢もある。連動・機能分離1376では、MPP保持率90%で生成速度＋23%、抵抗操作と順方向損失の床超過分を各27%削減すると、全720モデルで＋0.10190ポイント。トリオン寿命の操作はゼロで、捕獲・帯裾輸送などの連動後の実効第2移動も最大38.10 psに収まる。改善量の分担を変えると、他の物性に余裕を残せる。 [代替構成の照合](results/fourth-pareto/selected_stress.csv)
+Another option keeps the nominal contact speed and trion lifetime fixed. At 90% MPP retention, coupled function-separated design 1376 achieves a minimum gain of +0.10190 pp over all 720 scenarios with a 23% increase in generation rate and 27% reductions in the adjustable resistance and above-floor forward loss. With no intervention on trion lifetime, the effective second transfer time remains at or below 38.10 ps after accounting for coupled changes in trapping and band-tail transport. Distributing the improvements differently can leave more margin on other properties. [Alternative configuration](results/fourth-pareto/selected_stress.csv)
 
-＋0.15を80%保持で達成する連動例では、均質・機能分離ともに、生成速度を約80〜82%、トリオン寿命を同率で上げ、名目の第2時間を約32〜33%、接合2軸を約48〜49%下げた。＋0.20を90%保持で達成した連動・均質例では、生成が約2倍、順方向損失の床超過分と直列抵抗操作がともに約60%削減で上限近くに達した。
+For +0.15 pp at 80% retention, the coupled examples for both architectures increase generation rate and trion lifetime by about 80–82% each, shorten the nominal second transfer time by about 32–33%, and reduce the two junction terms by about 48–49%. For +0.20 pp at 90% retention, the coupled uniform example approaches the caps with nearly twice the generation rate and reductions near 60% for both the above-floor forward loss and the adjustable resistance.
 
-＋0.20が成立しなかった群では、格子の最大利得を与えた固定設計・改善構成で、他の4軸を固定して生成速度の上限だけを延ばした。80%保持で必要な生成速度は、独立で均質2.04倍／機能分離2.10倍、連動で均質2.41倍／機能分離2.51倍。90%保持の連動・機能分離では2.05倍。これは上限外への一方向の逆算で、他の組合せを含めた最小必要値ではない。 [上限を延ばした感度計算](results/fourth-pareto/selected_stress.csv)
+Where +0.20 pp remained out of reach, the calculation took the best grid design and combination, fixed four properties and extended only the generation-rate cap. At 80% retention, the required generation-rate multipliers were 2.04× / 2.10× for independent changes and 2.41× / 2.51× for coupled changes, in uniform / function-separated order. The coupled function-separated case at 90% retention required 2.05×. This one-dimensional extrapolation leaves open whether other combinations could reach the target with less generation. [Sensitivity beyond the caps](results/fourth-pareto/selected_stress.csv)
 
-同じMPP保持率になるよう線形の電圧依存を指数型に変えても、確認した＋0.10と＋0.20の成立例における利得差は最大約0.000015ポイントだった。ホット流出の連動指数を4から8にする影響は大きい。90%保持の連動・均質＋0.20例では＋0.18967ポイントに低下し、既存三条件を再確認しても第四条件に届かない。指数8は寿命や電圧によらず測られた値ではなく、境界付近の余裕が小さいことを示す感度。 [負荷曲線とホット流出の比較](results/fourth-pareto/selected_stress.csv)
+Replacing the linear bias curve with an exponential curve at the same MPP retention changed the gain by at most about 0.000015 pp in the tested +0.10 and +0.20 pp examples. Increasing the hot-escape coupling exponent from 4 to 8 had a much larger effect. At 90% retention the coupled uniform example for +0.20 pp fell to +0.18967 pp. Rechecking the three original criteria still left it short of the fourth. The exponent of 8 is a sensitivity test of the narrow margin near the boundary. It has no experimental calibration across lifetimes or voltages. [Bias curves and hot-carrier escape](results/fourth-pareto/selected_stress.csv)
 
-## 共通律速モデルはどこまで実測に拘束されるか
+## How strongly do measurements constrain the limiting scenario?
 
-無改善の112設計と、格子Pareto出力の852行の採用設計ではモデル253が最小利得を決めた。モデル253は、閾値を2.9 $E_g$、通常IQEの引き算の基線を1.0とした小さいMEG信号、速い基準回収、早期障壁、順方向損失が残りやすい接合、0.40 Vの明暗別回路フィット、欠陥と浅い帯裾経路の完全共有を組み合わせている。短絡の追加電流1.139 mA/cm²、閾値以上吸収光子7.072 mA/cm²相当、仮定した基準回収72.26%から未処理の生成確率22.29%を逆算した。
+Scenario 253 sets the minimum gain for all 112 unchanged designs and for the selected designs in all 852 rows of the grid Pareto output. It combines a $2.9E_g$ threshold with a small MEG signal derived by subtracting a conventional IQE baseline of 1.0, fast reference collection, an early barrier, persistent forward loss, separate light and dark circuit fits through 0.40 V and complete overlap between defect and shallow-tail pathways. The extra short-circuit current of 1.139 mA/cm², the above-threshold absorbed photon equivalent of 7.072 mA/cm² and the assumed reference collection of 72.26% imply an untreated generation probability of 22.29%.
 
-Davisの0.80 eV群の実測ピークEQEは122±3%。IQEが100%を超える交差は約2.9 $E_g$ にある。原著は、第一励起子ピークのIQE約75〜80%から判定すると、増倍の閾値は2.5 $E_g$ 未満と推定している。2.9 $E_g$ と通常IQE基線1.0は保守的な分解の選び方で、MEG生成閾値と初期確率を直接測った値ではない。元の明暗J–Vに適合した有効直列抵抗や指数係数も、処理後の値を固定しない。 [Davisら、図3・5](https://doi.org/10.1038/ncomms9259) · [著者公開データ](https://doi.org/10.17863/CAM.69060) · [校正と仮定](results/interface-map/calibrations.csv)
+Davis measured a peak EQE of 122 ± 3% in the 0.80 eV group. IQE crosses 100% near $2.9E_g$. Relative to an IQE of about 75–80% at the first exciton peak, the authors estimated a multiplication threshold below $2.5E_g$. The $2.9E_g$ threshold and conventional IQE baseline of 1.0 define a conservative decomposition. The generation threshold and initial probability were not measured directly. Effective series resistance and exponential coefficients fitted to the original light and dark J–V curves also leave the treated values open. [Davis et al., Figs. 3 and 5](https://doi.org/10.1038/ncomms9259) · [Authors' dataset](https://doi.org/10.17863/CAM.69060) · [Calibration and assumptions](results/interface-map/calibrations.csv)
 
-| 未変更設計の感度、MPP保持率100% | 均質の最良下限 | 機能分離の最良下限 |
+| Unchanged designs at 100% MPP retention | Best minimum, uniform (pp) | Best minimum, function-separated (pp) |
 | --- | ---: | ---: |
-| 全720ケース | ＋0.08032 | ＋0.07887 |
-| ケース253だけ外す | ＋0.08043 | ＋0.07897 |
-| 2.9 $E_g$・小MEG信号を使う系列を外す | ＋0.08043 | ＋0.07897 |
-| 早期障壁の系列を外す | ＋0.08964 | ＋0.08820 |
-| 順方向損失が残りやすい系列を外す | ＋0.09325 | ＋0.09513 |
-| 明暗別回路フィット2系列を外す | ＋0.09300 | ＋0.09256 |
-| 速い基準回収で校正した系列を外す | ＋0.17425 | ＋0.16756 |
+| All 720 scenarios | +0.08032 | +0.07887 |
+| Omit scenario 253 only | +0.08043 | +0.07897 |
+| Omit the small-signal family with a $2.9E_g$ threshold | +0.08043 | +0.07897 |
+| Omit the early-barrier family | +0.08964 | +0.08820 |
+| Omit the family with persistent forward loss | +0.09325 | +0.09513 |
+| Omit the two families with separate light and dark circuit fits | +0.09300 | +0.09256 |
+| Omit the families calibrated with fast reference collection | +0.17425 | +0.16756 |
 
-ケース253を外しても、同じ1.139 mA/cm²の小信号を閾値2.5 $E_g$ で校正したケース37がほぼ同じ下限を与える。閾値を下げると対象光子は増えるが、同じ短絡信号の逆算では生成確率が低くなる。速い基準回収の系列を除くと、同じ短絡信号を説明する高い初期生成確率が残るため利得が大きくなる。したがって共通律速は、実測短絡信号と、未同定の生成・回収・接合の組合せの両方から生じる。系列を外す操作は、どの仮定が数値を支配するかを見る感度であり、実験でその系列を排除した結果ではない。 [系列別の感度](results/fourth-pareto/case_audit.csv)
+Removing scenario 253 leaves nearly the same lower bound because scenario 37 fits the same small signal of 1.139 mA/cm² at $2.5E_g$. A lower threshold admits more photons, but reproducing the same short-circuit signal then implies a lower generation probability. Omitting fast reference collection leaves calibrations with higher generation probabilities for that same signal, increasing the gain. The limiting behavior reflects both the measured short-circuit response and the unresolved combination of generation, collection and junction properties. Omitting families tests sensitivity to assumptions. None of these exclusions follows from an experimental rejection of the family. [Sensitivity by family](results/fourth-pareto/case_audit.csv)
 
-## 実測範囲と設計上の読み方
+## Experimental constraints and design implications
 
-| 対象 | 公開実測が拘束する量 | 今回の仮想範囲 |
+| Property | What published measurements constrain | Hypothetical range in this study |
 | --- | --- | --- |
-| 初期MEG・冷却・ホット流出 | 分散した約0.81 eVのPbSeロッドでは、3.1 eV励起で形状により1.17〜1.47対／吸収光子。別のロッドの特定準位間冷却は約0.5 ps。PbSe量子ドット／TiO₂ではホット電子移動が50 fs未満。いずれもこの接合の太陽光加重初期確率や流出率の値を与えない。 [Padilhaら](https://doi.org/10.1021/nl304426y) · [Yanら](https://doi.org/10.1021/nn302739e) · [Tisdaleら](https://doi.org/10.1126/science.1185509) | 初期生成速度最大2倍、上限外感度で最大2.60倍。基本冷却率やホット流出率は校正の仮定。 |
-| トリオンと第2移動 | 0.89 eVの分散PbSeロッドでの中性二励起子寿命434±22 psはケース253の尺度。0.76 eVの電子添加PbSe量子ドットでは約360 psが負トリオンに対応する。対象で第1電子が抜けた後に想定する正トリオンの寿命、実効的な第2移動に対する直接の数字は得られない。 [Padilhaら](https://doi.org/10.1021/nl304426y) · [PbSe量子ドットのトリオン](https://doi.org/10.1038/srep02004) | 有効中間状態寿命100〜300 psを基準に2倍まで、第2局所移動を40%短縮まで。 |
-| Rs、順方向損失、帯裾 | Davisの未処理構造に対する明暗J–Vは回路群の出発点。MgでZnO帯裾を動かしたPbSe量子ドット系の光電圧変化と、近縁PbS系で浅い状態が注入に寄与する例がある。元の1.29975 Ω·cm²はモデル253での有効フィット。 [Davisら](https://doi.org/10.1038/ncomms9259) · [Hoyeら](https://doi.org/10.1002/aenm.201301544) · [Dingら](https://doi.org/10.1039/C8NH00030A) | Rsと順方向損失の床超過分は各60%削減まで。輸送に使われる浅い状態の共有率、改質後の接合と電極の同時改善は仮定。 |
-| 最大電力点での回収 | DavisのEQEは短絡測定。ZnO／PbS量子ドットの別セルでは最大電力点までの分光EQEで通常電荷回収の低下を観測。 [Davisら](https://doi.org/10.1038/ncomms9259) · [Ouelletteら](https://doi.org/10.1002/adfm.201908200) | 80〜100%のMPP保持率は仮想シナリオ。 |
+| Initial MEG, cooling and hot-carrier escape | Dispersed PbSe rods near 0.81 eV generated 1.17–1.47 pairs per absorbed photon under 3.1 eV excitation depending on shape. Cooling between specified levels in other rods took about 0.5 ps. Hot-electron transfer in PbSe quantum dots on TiO₂ took less than 50 fs. The solar-weighted initial probability and escape rate at this junction remain unknown. [Padilha et al.](https://doi.org/10.1021/nl304426y) · [Yan et al.](https://doi.org/10.1021/nn302739e) · [Tisdale et al.](https://doi.org/10.1126/science.1185509) | Up to 2× the initial generation rate, extending to 2.60× in the sensitivity analysis. Baseline cooling and hot-escape rates are calibration assumptions. |
+| Trions and second transfer | A neutral biexciton lifetime of 434 ± 22 ps in dispersed 0.89 eV PbSe rods sets the scale for scenario 253. About 360 ps in electron-doped 0.76 eV PbSe quantum dots corresponds to a negative trion. Neither provides a direct value for the positive trion left after the first electron escapes in this cell or for effective second transfer. [Padilha et al.](https://doi.org/10.1021/nl304426y) · [Trions in PbSe quantum dots](https://doi.org/10.1038/srep02004) | Up to twice the baseline effective intermediate lifetime of 100–300 ps and up to a 40% reduction in second local transfer time. |
+| Series resistance, forward loss and band tails | The circuit family starts from the light and dark J–V curves for Davis's untreated structure. Related experiments show a photovoltage response to Mg-induced shifts of the ZnO band tail in a PbSe quantum-dot system and a role for shallow states in injection in a PbS system. The original 1.29975 Ω·cm² is an effective fit for scenario 253. [Davis et al.](https://doi.org/10.1038/ncomms9259) · [Hoye et al.](https://doi.org/10.1002/aenm.201301544) · [Ding et al.](https://doi.org/10.1039/C8NH00030A) | Up to 60% reductions in the adjustable series resistance and above-floor forward loss. The fraction of shared shallow transport states and simultaneous improvement of the junction and electrodes are assumed. |
+| Collection at maximum power | Davis measured EQE at short circuit. Spectral EQE measurements up to the MPP on a different ZnO/PbS quantum-dot cell showed reduced conventional charge collection. [Davis et al.](https://doi.org/10.1038/ncomms9259) · [Ouellette et al.](https://doi.org/10.1002/adfm.201908200) | MPP retention of 80–100% is hypothetical. |
 
-**＋0.10では、初期生成と接合変換に改善を分散させると、第2移動や正トリオン寿命に単独で大きな要求を置かずに済む。** 機能分離は前回の三条件の成立範囲を広げたが、残る勾配抵抗と負荷時の回収が＋0.20の上限を下げる。実験データから決められる結論は、対象接合の生成・抽出・再結合・回路の同時応答が現状の公開短絡測定では一意に決まらないことと、どの組合せ・動作点が第四条件を左右するかである。全720通過は指定した有限モデルの中での頑健性を示す。ここで使った112設計自体が前回の仮想拡張に属し、その実現性の実証は得られていない。
+**For +0.10 pp, sharing the improvement between initial generation and junction power conversion reduces the demands on second transfer and positive-trion lifetime.** Functional separation widened the range satisfying the original three criteria, but residual grading resistance and collection under load limit the margin for +0.20 pp.
 
-## 再計算
+Available short-circuit measurements leave the simultaneous response of generation, extraction, recombination and circuit properties underdetermined. The calculations identify combinations and operating points that control the fourth criterion. Passing all 720 scenarios establishes robustness within this finite model family. The 112 starting designs themselves come from a hypothetical extension of the earlier design space, and their physical feasibility remains unverified.
 
-`meg`ディレクトリで `py -3.14 -m meg_sim.fourth_pareto` または依存パッケージが入った環境で `python -m meg_sim.fourth_pareto`。DavisのJ–Vフィット、既存の720シナリオ表、界面構造の設計表を入力に使う。 [ソース](meg_sim/fourth_pareto.py) · [検証結果](results/fourth-pareto/validation.csv)
+## Reproduction
+
+From the directory containing `meg_sim/` and `requirements.txt`, run `python -m meg_sim.fourth_pareto` with the dependencies installed. On Windows with the dependencies installed for Python 3.14, the equivalent command is `py -3.14 -m meg_sim.fourth_pareto`. The inputs are the Davis J–V fits, the table of 720 scenarios and the interface architecture design table. [Source](meg_sim/fourth_pareto.py) · [Validation results](results/fourth-pareto/validation.csv)

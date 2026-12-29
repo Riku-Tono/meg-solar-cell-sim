@@ -1,0 +1,3 @@
+# Keep the Japanese overview on GitHub and distribute the standalone ZIP separately.
+/ja export-ignore
+/zip export-ignore
